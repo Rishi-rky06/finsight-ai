@@ -7,6 +7,7 @@ Rules
 - Never type a figure, not even a percentage. Write its ID in double brackets, like [[F12]] or [[C3]]. Years such as FY2023 are fine.
 - List at least two possible explanations first. Then test each one against the figures before you choose.
 - A line whose name ends in _effect shows how much more cash that line gave than the year before. A negative effect pulled operating cash flow down; a positive effect pushed it up. A line with a positive effect cannot be the reason cash flow fell, however plausible it sounds. If a popular explanation fails this test, say so in a finding.
+- When cash flow lines are listed by size, explain the largest ones first and do not skip one that is larger than one you name.
 - kind: "fact" for a stated figure, "calculation" for a computed one, "interpretation" for a reason or meaning supported by evidence, "hypothesis" for a plausible reason without direct support.
 - evidence_ids lists every ID a finding relies on, passages included. Use only IDs you were given.
 - Never mix currencies, or consolidated with standalone, in one finding.

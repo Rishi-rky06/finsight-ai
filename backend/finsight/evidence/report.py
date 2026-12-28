@@ -8,6 +8,8 @@ from finsight.evidence.critic import (
     check_basis,
     check_currency,
     check_direction,
+    check_grounded,
+    check_movement,
     contradictions,
     refs_in,
     sentences,
@@ -36,6 +38,9 @@ NAMES = {
 KEY_FIGURES = ["revenue", "net_profit", "operating_cash_flow", "free_cash_flow", "revenue_growth", "net_profit_growth",
                "operating_cash_flow_growth", "operating_margin", "net_margin", "cash_conversion", "receivable_days",
                "return_on_equity", "debt_to_equity"]
+
+
+FALL_BEFORE = r"\b(fell|fall|falling|declined?|decreased?|dropped|down|shrank)( of| by)?\s*$"
 
 
 def name_of(metric: str) -> str:
@@ -80,22 +85,32 @@ def insert_figures(text: str, evidence: Evidence, cites: Citations) -> str:
             mark = f"[{cites.number(r['ref'])}]"
             if r["kind"] == "passage":
                 return mark
-            year = "" if years == {r["period"]} else f" in {r['period']}"
-            return f"{show(r)}{year} {mark}"
+            before = m.string[: m.start()].rsplit("]]", 1)[-1]
+            said = years == {r["period"]} or r["period"] in before or re.match(rf"\s*(in|for) {r['period']}", m.string[m.end():])
+            value = show(r)
+            if value.startswith("-") and re.search(FALL_BEFORE, m.string[:m.start()], re.I):
+                value = value[1:]  # "fell 5.9%", not "fell -5.9%"
+            return f"{value}{'' if said else f' in {r["period"]}'} {mark}"
         done = TOKEN.sub(swap, sentence)
+        done = _readable(done)
         out.append(re.sub(r"\(\s*(\[\d+\])\s*\)", r"\1", re.sub(r"(\d%)\s*(%|per ?cent|percent)", r"\1", done)))
     return " ".join(out)
 
 
-def clean(text: str, evidence: Evidence, removed: list[dict[str, str]]) -> str:
-    """Drop any sentence that types a figure, cites nothing real, mixes units or names a cause that moved the wrong way."""
+def clean(text: str, evidence: Evidence, removed: list[dict[str, str]],
+          claims: list[dict[str, Any]] | None = None) -> str:
+    """Drop any sentence that types a figure, cites nothing real, mixes units, gets a direction wrong or, when the
+    accepted `claims` are given, says something without evidence."""
     kept = []
     for s in sentences(text):
         unknown = [r for r in refs_in(s) if r not in evidence]
         records = [evidence[r] for r in refs_in(s) if r in evidence]
         reason = (f"unknown evidence {', '.join(unknown)}" if unknown else
                   "a typed figure" if typed_figures(s) else
-                  check_basis(s, records) or check_currency(s, records) or check_direction(s, evidence))
+                  check_basis(s, records) or check_currency(s, records) or check_direction(s, evidence) or check_movement(s, evidence)
+                  or (check_grounded(s, evidence, claims) if claims is not None else None))
+        if not reason and not re.search(r"[A-Za-z]{3}", TOKEN.sub("", s)):
+            reason = "only a figure, without a statement"
         if reason:
             removed.append({"text": s, "reason": reason})
         else:
@@ -112,10 +127,12 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     accepted = [c for c in claims if c["label"] not in ("Unsupported", "Unresolved")]
     by_code = draft is None
     draft = draft or code_draft(accepted, evidence, anomalies, periods)
-    texts = {k: clean(draft[k], evidence, removed) for k in ("summary", "what_changed_and_why", "counter_arguments", "risks")}
+    texts = {k: clean(draft[k], evidence, removed, None if k == "risks" else accepted) for k in ("summary", "what_changed_and_why", "counter_arguments", "risks")}
     if not texts["summary"]:  # everything the model wrote was removed
         fallback = code_draft(accepted, evidence, anomalies, periods)
         texts["summary"], by_code = clean(fallback["summary"], evidence, removed), True
+    if not by_code and re.search(r"\bcash\b", question, re.I):
+        add_lines(texts, evidence, periods)
     titles = {"summary": "Summary", "what_changed_and_why": "What changed and why", "counter_arguments": "Counter-arguments",
               "risks": "Risks"}
     sections = [{"title": titles[k], "text": insert_figures(t, evidence, cites)} for k, t in texts.items() if t]
@@ -131,12 +148,39 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     return {
         "question": question, "written_by": "code" if by_code else "model", "sections": sections, "claims": shown_claims,
         "tables": tables, "charts": charts(evidence, periods), "contradictions": conflicts, "unresolved": unresolved,
-        "limitations": limitations(evidence, cites, notes, claims, by_code), "stop_reason": stop_reason,
+        "limitations": limitations(evidence, cites, notes, claims, by_code, periods), "stop_reason": stop_reason,
         "sources": [source(n, evidence[ref], evidence, cites) for n, ref in enumerate(cites.order, start=1)],
         "audit": {"rejected_claims": [{"text": c["text"], "reasons": c["problems"] or [c.get("reason") or "not supported"]}
                                       for c in claims if c["label"] == "Unsupported"], "removed_sentences": removed},
         "disclaimer": DISCLAIMER,
     }
+
+
+def add_lines(texts: dict[str, str], evidence: Evidence, periods: list[str]) -> None:
+    """If the text leaves out one of the two lines that moved cash flow most, or all that moved it the other way, say so."""
+    effects = drivers(evidence, periods)
+    if not effects:
+        return
+    cash = _rows(evidence, periods).get((effects[0]["company_id"], "operating_cash_flow"), {})
+    year = effects[0]["period"]
+    old = cash.get(f"FY{int(year[2:]) - 1}")
+    if year not in cash or old is None:
+        return
+    fell = Decimal(cash[year]["value"]) < Decimal(old["value"])
+    down = [r for r in effects if Decimal(r["value"]) < 0]
+    up = [r for r in reversed(effects) if Decimal(r["value"]) > 0]
+    with_it, against = (down, up) if fell else (up, down)
+    said = set(refs_in(" ".join(texts.values())))
+    if with_it and not {r["ref"] for r in with_it[:2]} <= said:
+        texts["what_changed_and_why"] = (f"{texts['what_changed_and_why']} In order of size, the cash flow lines that "
+                                         f"{'reduced' if fell else 'added'} cash most were {_listed(with_it[:4])}.").strip()
+    if against and not {r["ref"] for r in against} & said:
+        texts["counter_arguments"] = (f"{texts['counter_arguments']} These lines moved the other way, so they are not the "
+                                      f"cause: {_listed(against[:4])}.").strip()
+
+
+def _listed(rows: list[Record]) -> str:
+    return "; ".join(f"{name_of(r['metric'].removesuffix('_effect')).lower()} [[{r['ref']}]]" for r in rows)
 
 
 def source(n: int, r: Record, evidence: Evidence, cites: Citations) -> dict[str, Any]:
@@ -161,7 +205,7 @@ def _readable(formula: str) -> str:
 
 def _rows(evidence: Evidence, periods: list[str]) -> dict[tuple[str, str], dict[str, Record]]:
     """(company, metric) -> period -> record, from the best source set of each company."""
-    sets = visible_sets(evidence)
+    sets = visible_sets(evidence, periods)
     out: dict[tuple[str, str], dict[str, Record]] = {}
     for r in evidence.values():
         if r["kind"] == "passage" or r["stale"] or (periods and r["period"] not in periods):
@@ -235,8 +279,11 @@ def _conflict(c: dict[str, Any], evidence: Evidence, cites: Citations) -> str:
             f"[{cites.number(b['ref'])}]. The first is used, because its source is more authoritative or more recent.")
 
 
-def limitations(evidence: Evidence, cites: Citations, notes: list[str], claims: list[dict[str, Any]], by_code: bool) -> list[str]:
+def limitations(evidence: Evidence, cites: Citations, notes: list[str], claims: list[dict[str, Any]], by_code: bool,
+                periods: list[str]) -> list[str]:
     out = []
+    if len({currency for _, _, currency in visible_sets(evidence, periods)}) > 1:
+        out.append("Some companies are shown in US dollars and others in rupees. Do not compare those amounts or growth rates.")
     used = [evidence[r] for r in cites.order]
     origins = {r["source"] for r in used} | {evidence[i]["source"] for r in used for i in r.get("input_ids", [])}
     if "yahoo" in origins:
@@ -267,13 +314,11 @@ def code_draft(claims: list[dict[str, Any]], evidence: Evidence, anomalies: list
     if effects:
         down = [r for r in effects if Decimal(r["value"]) < 0][:4]
         up_lines = [r for r in reversed(effects) if Decimal(r["value"]) > 0][:3]
-
-        def listed(rows: list[Record]) -> str:
-            return "; ".join(f"{name_of(r['metric'].removesuffix('_effect')).lower()} [[{r['ref']}]]" for r in rows)
         if down:
-            why = f"The lines that gave less cash than the year before, largest first: {listed(down)}."
+            why = f"The lines that gave less cash than the year before, largest first: {_listed(down)}."
         if up_lines:
-            counter = f"These lines gave more cash than the year before: {listed(up_lines)}."
-    checked = [c["text"] for c in claims if c["kind"] == "interpretation"]
+            counter = f"These lines gave more cash than the year before: {_listed(up_lines)}."
+    checked = [c["text"] if refs_in(c["text"]) else c["text"].rstrip(".") + "".join(f" [[{r}]]" for r in c["evidence_ids"][:3]) + "."
+               for c in claims if c["kind"] == "interpretation"]
     return {"summary": " ".join(summary) or "The evidence found does not answer this question.",
             "what_changed_and_why": " ".join([why, *checked]).strip(), "counter_arguments": counter, "risks": ""}

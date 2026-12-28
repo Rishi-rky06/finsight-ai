@@ -174,16 +174,26 @@ class Nodes:
                                           for d in data.get("documents", []) if d.get("decision")][:8])
                 return s, result
         anomalies = list(state["anomalies"])
-        for s, result in await asyncio.gather(*(run(s) for s in todo)):
-            if not result["ok"]:
-                notes.append(f"{s.tool} failed: {result['error']}")
-                continue
-            data = result["data"]
-            await store.add_result(self.deps.db, state["session_id"], data)
-            notes += data.get("notes", [])
-            seen = {(a["rule"], a["company_id"], a["period"]) for a in anomalies}
-            anomalies += [{k: a[k] for k in ("rule", "company_id", "period", "message")} for a in data.get("anomalies", [])
-                          if (a["rule"], a["company_id"], a["period"]) not in seen and a["period"] in plan["periods"]]
+
+        async def run_all(batch: list[PlanStep]) -> None:
+            for s, result in await asyncio.gather(*(run(s) for s in batch)):
+                if not result["ok"]:
+                    notes.append(f"{s.tool} failed: {result['error']}")
+                    continue
+                data = result["data"]
+                await store.add_result(self.deps.db, state["session_id"], data)
+                notes.extend(data.get("notes", []))
+                seen = {(a["rule"], a["company_id"], a["period"]) for a in anomalies}
+                anomalies.extend({k: a[k] for k in ("rule", "company_id", "period", "message")} for a in data.get("anomalies", [])
+                              if (a["rule"], a["company_id"], a["period"]) not in seen and a["period"] in plan["periods"])
+        await run_all(todo)
+        missing = _missing_figures(plan, await store.load(self.deps.db, state["session_id"]))
+        if missing and "extract_financial_tables" in allowed and not state["options"].get("no_documents") \
+                and not any(s.tool == "extract_financial_tables" for s in todo) and budget.tool_calls < budget.max_tool_calls:
+            # Data providers lack some years. The filing has them, and reading it needs no model call.
+            budget.tool_calls += 1
+            await run_all([_step("missing", "extract_financial_tables", f"Read figures the data provider lacks: {_years(missing)}",
+                                 company_ids=sorted({c for c, _ in missing}), periods=plan["periods"], basis=_basis(plan))])
         return {"call_hashes": hashes, "observations": list(dict.fromkeys(notes)), "anomalies": anomalies}
 
     # ---- Analyst ------------------------------------------------------------------------------
@@ -193,8 +203,9 @@ class Nodes:
         evidence = await store.load(self.deps.db, state["session_id"])
         plan = state["plan"]
         body = [f"Intent: {plan['intent']}. Years: {', '.join(plan['periods'])}.",
-                "FIGURES\n" + store.table(evidence, state["question"]),
+                "FIGURES\n" + store.table(evidence, state["question"], plan["periods"]),
                 "UNEXPECTED MOVEMENTS\n" + ("\n".join(f"- {a['company_id']} {a['period']}: {a['message']}" for a in state["anomalies"]) or "none"),
+                *_ranked_lines(evidence, plan),
                 "Gaps already tried: " + (", ".join(state["tried_gaps"]) or "none")]
         if plan["intent"] == "overview":
             body.append("This is an overview: give facts and calculations only. Give a critical gap only if the evidence does not answer the question.")
@@ -222,10 +233,9 @@ class Nodes:
                          "why_it_matters": "The figures show the movement but not its cause", "suggested_source": "filing",
                          "critical": True})
         missing = _missing_figures(plan, evidence)
-        if missing and plan["intent"] != "overview" and not state["options"].get("no_documents") \
-                and MISSING_GAP not in state["tried_gaps"]:
-            gaps.append({"key": MISSING_GAP, "question": f"What are the official figures for {', '.join(missing)}?",
-                         "why_it_matters": "The data provider does not cover them", "suggested_source": "filing", "critical": True})
+        if missing:  # the filings were tried too, so the report says what is missing
+            gaps.append({"key": MISSING_GAP, "question": f"No {'rupee ' if len(plan['company_ids']) > 1 else ''}figures were found for {_years(missing)}.", "why_it_matters": "",
+                         "suggested_source": "filing", "critical": False, "unresolved": True})
         findings = [{"id": f"c{i}", **f.model_dump()} for i, f in enumerate(out.findings[:6], start=1)]
         await self.log(state, "analyst", f"Findings: {len(findings)}. Open questions: {sum(g['critical'] for g in gaps)}",
                        explanations=out.possible_explanations[:5], gaps=gaps)
@@ -247,7 +257,8 @@ class Nodes:
                          "problems": checks.check_claim(f, evidence, stored, lambda d, n: pages.get((d, n)))}
                         for f in state["findings"]]
         by_id = {v["claim_id"]: v for v in verdicts}
-        judge = [f for f in state["findings"] if f["kind"] == "interpretation" and not by_id[f["id"]]["problems"]]
+        judge = [f for f in state["findings"] if not by_id[f["id"]]["problems"] and (f["kind"] == "interpretation" or any(
+            r[0] == "P" for r in [*checks.refs_in(f["text"]), *f["evidence_ids"]]))]
         # The last call is kept for the writer, and an overview is not worth one.
         if judge and budget.calls_left >= 2 and state["plan"]["intent"] != "overview" \
                 and not state["options"].keys() & {"no_critic", "single_agent"}:
@@ -327,7 +338,8 @@ class Nodes:
                  if c["label"] not in ("Unsupported", "Unresolved")]
         alternatives = [v["alternative"] for v in state["verdicts"] if v.get("alternative")]
         unresolved = [g["question"] for g in state["gaps"] if g["critical"] or g.get("unresolved")] + [c["text"] for c in claims if c["label"] == "Unresolved"]
-        body = ["CHECKED CLAIMS\n" + ("\n".join(lines) or "none"), "FIGURES\n" + store.table(evidence, state["question"], 3_000),
+        body = ["CHECKED CLAIMS\n" + ("\n".join(lines) or "none"), "FIGURES\n" + store.table(evidence, state["question"], state["plan"]["periods"], 3_000),
+                *_ranked_lines(evidence, state["plan"]),
                 "Explanations considered: " + ("; ".join(state["explanations"]) or "none"),
                 "Other explanations that would fit: " + ("; ".join(alternatives) or "none"),
                 "Unresolved: " + ("; ".join(unresolved) or "none")]
@@ -378,7 +390,7 @@ def _claims(state: ResearchState) -> list[dict[str, Any]]:
 
 def _stop_reason(state: ResearchState) -> str:
     open_gaps = [g for g in state["gaps"] if g["critical"]]
-    if any(g.get("unresolved") for g in state["gaps"]):
+    if any(g.get("unresolved") and g["key"] != MISSING_GAP for g in state["gaps"]):
         return "The evidence found does not answer the question."
     if not open_gaps and not state["failed_critical"]:
         return "The evidence was sufficient."
@@ -389,10 +401,23 @@ def _stop_reason(state: ResearchState) -> str:
     return "The remaining questions had already been tried."
 
 
-def _missing_figures(plan: dict[str, Any], evidence: store.Evidence) -> list[str]:
-    """Company years that were asked for, have been reported by now, and still have no revenue figure."""
-    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact" and r["metric"] == "revenue"}
-    return [f"{c} {p}" for c in plan["company_ids"] for p in plan["periods"] if (c, p) not in have and p <= latest_period()]
+def _years(missing: list[tuple[str, str]]) -> str:
+    return ", ".join(f"{load_companies()[c].name} {p}" for c, p in missing)
+
+
+def _missing_figures(plan: dict[str, Any], evidence: store.Evidence) -> list[tuple[str, str]]:
+    """Company years that were asked for, have been reported by now, and still have no revenue figure.
+
+    Companies are compared in rupees, so with several of them a dollar figure does not count."""
+    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact" and r["metric"] == "revenue"
+            and (len(plan["company_ids"]) < 2 or r["currency"] == "INR")}
+    return [(c, p) for c in plan["company_ids"] for p in plan["periods"] if (c, p) not in have and p <= latest_period()]
+
+
+def _ranked_lines(evidence: store.Evidence, plan: dict[str, Any]) -> list[str]:
+    rows = report.drivers(evidence, plan["periods"]) if plan["intent"] == "investigate" else []
+    return ["CASH FLOW LINES by effect on operating cash flow, most negative first\n" + "\n".join(
+        f"- {r['metric']} {store.show_number(r['value'])} [[{r['ref']}]]" for r in rows)] if rows else []
 
 
 def _describe(data: dict[str, Any]) -> str:

@@ -35,6 +35,12 @@ _NUMBER_WORDS = (r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|tw
                  r"double[ds]?|tripled?)\b[\w\s-]{0,20}\b(per ?cent|percent|crore|million|billion|times)\b")
 
 
+# Saying that something is missing, or that the question is wrong, needs no source of its own.
+ABSENCE = (r"\b(unresolved|premise|no (mention|evidence|figures?|information|data)|not (mention|answer|contain|found|available|"
+           r"provide|disclose|state)\w*|absent|missing)\b")
+REASON = CAUSE[:-3] + r"|help\w* by|boosted|thanks to|amid|on the back of|supported by|demand|efficienc\w*)\b"
+
+
 def sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\[\"“])", text.strip()) if s.strip()]
 
@@ -185,6 +191,40 @@ def _cash_went_down(text: str) -> bool | None:
     return min(words)[1] if words else None
 
 
+def check_movement(text: str, evidence: Evidence) -> str | None:
+    """`revenue rose to [[F9]]` must agree with the year before, and `grew [[C7]]` with the sign of the change."""
+    pattern = rf"(?P<word>{FELL}|{ROSE})(?:\s+\w+ly)?(?:\s+(?:to|by))?\s+\[\[(?P<ref>[FC]\d+)\]\]"
+    for m in re.finditer(pattern, text, re.I):
+        word, ref = m["word"], m["ref"]
+        r = evidence.get(ref)
+        if r is None or r["kind"] == "passage":
+            continue
+        if r["kind"] == "calculation":
+            change = Decimal(r["value"]) if r["metric"].endswith("_growth") else None
+        else:
+            old = next((o for o in evidence.values() if o["kind"] == "fact" and o["period"] == metrics.previous(r["period"]) and all(
+                o[k] == r[k] for k in ("company_id", "metric", "basis", "currency", "source"))), None)
+            change = Decimal(r["value"]) - Decimal(old["value"]) if old else None
+        if change and (change > 0) != bool(re.fullmatch(ROSE, word, re.I)):
+            return f"direction mismatch: {r['metric'].replace('_', ' ')} moved the other way"
+    return None
+
+
+def check_grounded(sentence: str, evidence: Evidence, claims: list[dict[str, Any]]) -> str | None:
+    """A report sentence needs evidence, and a reason needs a passage or a claim that passed the checks."""
+    if re.search(ABSENCE, sentence, re.I):
+        return None
+    refs = set(refs_in(sentence))
+    if not refs:
+        return "no evidence is cited"
+    if not re.search(REASON, sentence, re.I) or any(r[0] == "P" for r in refs):
+        return None
+    reasoned = {r for c in claims if c["kind"] != "fact" and c["kind"] != "calculation"
+                for r in [*refs_in(c["text"]), *c["evidence_ids"]]}
+    effects = all(evidence[r].get("metric", "").endswith("_effect") for r in refs if r in evidence)
+    return None if refs & reasoned or effects else "a reason is given without a source"
+
+
 def _effect(metric: str, text: str, evidence: Evidence) -> Decimal | None:
     """The year-on-year cash effect of a line, for the year in the text or the latest one, best source first."""
     rows = [r for r in evidence.values() if r["kind"] == "calculation" and r["metric"] == f"{metric}_effect"]
@@ -208,7 +248,7 @@ def check_claim(finding: dict[str, Any], evidence: Evidence, stored: dict[str, F
         return ["no evidence was given"] if finding["kind"] != "hypothesis" else []
     records = [evidence[r] for r in refs]
     problems = [check_digits(text), check_period(text, records), check_basis(text, records), check_currency(text, records),
-                check_fresh(records), check_quotes(text, records), check_direction(text, evidence)]
+                check_fresh(records), check_quotes(text, records), check_direction(text, evidence), check_movement(text, evidence)]
     for r in records:
         if r["kind"] == "fact":
             problems.append(check_fact(r, stored))
@@ -243,6 +283,11 @@ def label(finding: dict[str, Any], evidence: Evidence, verdict: str | None) -> s
     records = [evidence[r] for r in refs if r in evidence]
     if finding["kind"] == "hypothesis":
         return "Hypothesis"
+    if re.search(ABSENCE, finding["text"], re.I) and "premise" not in finding["text"].lower():
+        return "Not found in the evidence read"
+    quoted = any(r["kind"] == "passage" for r in records)
+    if quoted and verdict in ("partly", "insufficient", "contradicts"):
+        return {"partly": "Hypothesis", "insufficient": "Unresolved", "contradicts": "Unsupported"}[verdict]
     if finding["kind"] == "interpretation":
         return {"supports": "Interpretation", "partly": "Hypothesis", "insufficient": "Unresolved",
                 "contradicts": "Unsupported"}.get(verdict or "", "Interpretation, meaning not checked")

@@ -61,21 +61,21 @@
 - Real app started with uvicorn and the stdio MCP server: health `ok`, 11 tools. A dummy key was used and no model was called.
 - Killed the server process during a replan and restarted it: status `paused`, resumed at the interrupted tools step, finished with 6 model calls, Planner not repeated. Scripted model.
 - Live filings with a scripted model: Infosys, Wipro and the three-company comparison all finished, in 6, 5 and 5 calls.
-- **Live model calls used: 0 of 60. The demo question has not been answered by a real model.**
+- At that time no live model call had been made. See "Live test" below.
 
 ### Acceptance criteria (architecture, section 27)
 
 | Criterion | Result | Evidence |
 | --- | --- | --- |
-| Infosys cash flow question gives a cited report within 8 calls, on free tiers | **Not tested** with a real model | Scripted model on live filings: 6 calls, 23,885 to 22,467 crore, cited |
-| That run includes a replan caused by evidence, visible on screen | **Not tested** with a real model | Scripted: browser test, `test_demo_question_replans...`; code forces the gap |
-| Simple overview: 3 calls, no replan | **Not tested** with a real model | Scripted: `test_overview_uses_3_calls_and_no_replan`; the router allows no replan for overviews |
-| Tools discovered at runtime, work from MCP Inspector | Passed | Inspector CLI lists 11 tools; calling tools from it was not tried |
+| Infosys cash flow question gives a cited report within 8 calls, on free tiers | Passed | Live on Gemini, twice: 6 calls, 23,885 to 22,467 crore, page 77 cited, receivables not blamed |
+| That run includes a replan caused by evidence, visible on screen | Passed | Live run replanned to the annual report; shown on screen in the browser test |
+| Simple overview: 3 calls, no replan | Passed | Live: TCS FY2023, 3 calls, no replan |
+| Tools discovered at runtime, work from MCP Inspector | Passed | Inspector lists 11 tools; `resolve_company` called from it |
 | Every figure opens its source | Passed | `test_full_path` opens every source; browser test |
 | Planted wrong figure, false quote and mismatched period are caught | Passed | `test_planted_errors.py` |
-| No evidence gives "unresolved" | Passed in code, model behaviour not tested | `test_a_year_without_results_is_unresolved` |
+| No evidence gives "unresolved" | Passed | Live: Infosys FY2035 and Wipro cryptocurrency were both unresolved |
 | Repeating a question downloads no PDF again | Passed | `test_second_run_downloads_nothing`; live: 0 downloads |
-| Blocked primary provider switches to the fallback | Passed with scripted providers | `test_run_continues_on_the_fallback_provider` |
+| Blocked primary provider switches to the fallback | Passed | Live: invalid Gemini key, Groq finished the run |
 | Stop mid-run and resume repeats at most one step | Passed | Real process kill, above |
 | PDFs older than 24 hours are removed | Passed | `test_cache.py`; runs at start, after sessions and every 30 minutes when idle |
 | Evaluation and ablations come from one command, saved in git | **Not tested** | Ready, not run |
@@ -84,5 +84,24 @@
 After the last extraction and label changes, the live search test passed again and the statement tables of the real filings still reconcile, with Wipro FY2026 refused as before. A fresh clone installs, builds and passes: `160 passed`. That check found that the test data had been left out of git; it is now tracked.
 
 ## Added on request: NVIDIA provider
-- `nvidia:provider/model` works in `LLM_PRIMARY`, `LLM_FALLBACK` and `LLM_WRITER`; `LLM_FALLBACK` is now an ordered list. Default model: `qwen/qwen4-35b-a3b`, whose hosted endpoint documents JSON-schema output.
-- Tested with mocked HTTP only. **Not tried live: no key.** Check with `uv run --project backend python scripts/smoke_llm.py`.
+- `nvidia:provider/model` works in `LLM_PRIMARY`, `LLM_FALLBACK` and `LLM_WRITER`; `LLM_FALLBACK` is now an ordered list. Default model: `nvidia/nemotron-3.5-lightning-30b-a3b`.
+- Live: Nemotron 3.5 Lightning answers in about 6 s with valid JSON. Qwen4 35B never answered (75 s) and Nemotron 3 Ultra is not available to this account. Check with `uv run --project backend python scripts/smoke_llm.py`.
+
+## Live test (2026-12-29)
+All 60 allowed live model calls are used. pytest `171 passed`, Playwright `3 passed`, ruff and mypy clean.
+
+- Keys: Gemini, Groq, NVIDIA and Tavily all work. A real web search ran through the MCP server.
+- Eight dataset questions were tried once or twice. Together with the demo they covered every question type. This is not the evaluation.
+- One question was asked through the real website, backend and MCP server.
+
+Faults that only real models or a used database showed, all fixed with a test:
+- The Writer invented reasons in sentences without figures. A sentence without evidence, or a reason without a source, is now removed.
+- "Revenue increased to ..." when it had fallen. Direction words are now checked against the year before.
+- The largest driver and the counter-evidence could be left out. Code adds them.
+- A stored filing hid a newer year fetched from the SEC. The source shown now has to cover the years asked for.
+- A year the data provider lacks was dropped. Code now reads the filing for it, without a model call.
+- Comparisons could show dollars beside rupees. Companies are now compared in rupees.
+
+**Not checked live after these fixes:** only the Wipro FY2025 question was repeated with a real model. The others were repeated with the scripted model on live filings.
+
+Known weakness: Nemotron 3.5 Lightning typed figures instead of referring to them, so most of its claims were rejected. The report stays correct but thin. Use it as the last fallback.

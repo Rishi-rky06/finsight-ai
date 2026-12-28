@@ -175,7 +175,7 @@ async def test_nvidia_answers_when_gemini_and_groq_cannot(gateway, db, settings)
 def test_nvidia_alone_is_enough(settings):
     settings.nvidia_api_key = SecretStr("fake-n")
     settings.require_llm()
-    assert list(build_gateway(None, settings).quota()) == ["nvidia:qwen/qwen4-35b-a3b"]
+    assert list(build_gateway(None, settings).quota()) == ["nvidia:nvidia/nemotron-3.5-lightning-30b-a3b"]
 
 
 def test_nvidia_key_is_redacted():

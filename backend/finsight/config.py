@@ -25,7 +25,7 @@ class ToolSettings(BaseSettings):
 
 class Settings(ToolSettings):
     llm_primary: str = "gemini:gemini-3.5-flash-lite"
-    llm_fallback: str = "groq:openai/gpt-oss-120b,nvidia:qwen/qwen4-35b-a3b"  # tried in this order
+    llm_fallback: str = "groq:openai/gpt-oss-120b,nvidia:nvidia/nemotron-3.5-lightning-30b-a3b"  # tried in this order
     llm_writer: str = ""
     gemini_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None

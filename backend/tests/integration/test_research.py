@@ -56,7 +56,9 @@ async def test_overview_uses_3_calls_and_no_replan(make_service, db):
 async def test_comparison_keeps_companies_apart(make_service):
     _, status, session = await run(make_service(), "Compare TCS, Infosys and Wipro in FY2023")
     assert status == "done" and session["plan"]["intent"] == "compare"
-    assert {r["company"] for r in session["report"]["tables"][0]["rows"]} == {"infosys", "tcs", "wipro"}
+    rows = session["report"]["tables"][0]["rows"]
+    assert {r["company"] for r in rows} == {"infosys", "tcs", "wipro"}
+    assert not any("US$" in c["text"] for r in rows for c in r["cells"] if c)  # Infosys files in dollars with the SEC
 
 
 async def test_missing_year_in_a_comparison_leads_to_the_filing(make_service, db, monkeypatch):
@@ -67,9 +69,11 @@ async def test_missing_year_in_a_comparison_leads_to_the_filing(make_service, db
     def one_year(symbol):
         return {k: v if isinstance(v, str) else v.iloc[:, 1:] for k, v in scripted_yahoo(symbol).items()}
     monkeypatch.setattr(yahoo, "_download", one_year)
-    sid, status, _ = await run(make_service(), "Compare TCS and Infosys in FY2023")
-    (replan,) = await events(db, sid, "replan")
-    assert status == "done" and "tcs FY2022" in replan["data"]["gaps"][0]["question"]
+    sid, status, session = await run(make_service(), "Compare TCS and Infosys in FY2023")
+    assert status == "done" and session["budget"]["calls"] == 3 and await events(db, sid, "replan") == []
+    looked = [e for e in await events(db, sid, "tool_start") if e["data"]["tool"] == "extract_financial_tables"]
+    assert len(looked) == 1 and "tcs" in looked[0]["data"]["args"]["company_ids"]
+    assert any("Tata Consultancy Services Limited FY2022" in u for u in session["report"]["unresolved"])  # no TCS filing on the test site
 
 
 @pytest.mark.parametrize("critic", ["contradicts", "insufficient", "supports"])

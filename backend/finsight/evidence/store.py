@@ -81,22 +81,24 @@ PRIORITY = ["revenue", "operating_cash_flow", "net_profit", "operating_margin", 
             "revenue_growth", "operating_cash_flow_growth", "net_profit_growth", "receivable_days", "net_margin"]
 
 
-def visible_sets(evidence: Evidence) -> set[tuple]:
-    """One comparable set per company and basis: the one from the most authoritative source.
-
-    Showing rupee filing figures next to dollar provider figures only invites mixing them up."""
-    best: dict[tuple, tuple] = {}
+def visible_sets(evidence: Evidence, periods: list[str]) -> set[tuple]:
+    """One comparable set per company and basis: the one that covers most of the years asked for, then the most
+    authoritative. Showing rupee filing figures next to dollar provider figures only invites mixing them up."""
+    years: dict[tuple, dict[tuple, set[str]]] = {}
     for r in evidence.values():
-        if r["kind"] == "fact" and r["metric"] in ("revenue", "operating_cash_flow", "total_assets"):
-            place, rank = (r["company_id"], r["basis"].replace("unknown", "consolidated")), (r["authority"], r["currency"])
-            best[place] = max(best.get(place, (0, "")), rank)
-    levels = {v: k for k, v in AUTHORITY.items()}
-    return {(company, levels[rank[0]], rank[1]) for (company, _), rank in best.items()}
+        if r["kind"] == "fact" and not r["stale"] and r["metric"] in ("revenue", "operating_cash_flow", "total_assets"):
+            place = (r["company_id"], r["basis"].replace("unknown", "consolidated"))
+            years.setdefault(place, {}).setdefault((r["authority"], r["currency"], r["source"]), set()).add(r["period"])
+    out = set()
+    for (company, _), sets in years.items():
+        best = max(sets, key=lambda k: (len(sets[k] & set(periods)), k))
+        out.add((company, best[2], best[1]))
+    return out
 
 
-def table(evidence: Evidence, question: str, max_chars: int = 3_600) -> str:
+def table(evidence: Evidence, question: str, periods: list[str], max_chars: int = 3_600) -> str:
     """Figures and calculations as short lines, most relevant to the question first."""
-    shown = visible_sets(evidence)
+    shown = visible_sets(evidence, periods)
     words = set(re.findall(r"[a-z]{4,}", question.lower()))
 
     def relevance(metric: str) -> tuple:

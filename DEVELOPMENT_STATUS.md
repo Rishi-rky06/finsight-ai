@@ -82,3 +82,7 @@
 | New user can set up from the README alone | Partly | Fresh clone installs, builds and passes the tests; no person has tried it |
 
 After the last extraction and label changes, the live search test passed again and the statement tables of the real filings still reconcile, with Wipro FY2026 refused as before. A fresh clone installs, builds and passes: `160 passed`. That check found that the test data had been left out of git; it is now tracked.
+
+## Added on request: NVIDIA provider
+- `nvidia:provider/model` works in `LLM_PRIMARY`, `LLM_FALLBACK` and `LLM_WRITER`; `LLM_FALLBACK` is now an ordered list. Default model: `qwen/qwen4-35b-a3b`, whose hosted endpoint documents JSON-schema output.
+- Tested with mocked HTTP only. **Not tried live: no key.** Check with `uv run --project backend python scripts/smoke_llm.py`.

@@ -29,7 +29,7 @@ DB = os.environ.get("SCRIPTED_DB", "finsight_scripted")
 async def lifespan(app):
     with tempfile.TemporaryDirectory() as folder:
         settings = Settings(_env_file=None, mongo_db=DB, cache_dir=Path(folder), gemini_api_key=None, groq_api_key=None,
-                            tavily_api_key=None, openrouter_api_key=None)
+                            tavily_api_key=None, openrouter_api_key=None, nvidia_api_key=None)
         offline.install(setattr)
         offline.fill_edgar(Cache(settings.cache_dir))
         client, db = connect(settings)

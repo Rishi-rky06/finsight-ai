@@ -23,7 +23,7 @@ MESSAGES = [
 async def main() -> int:
     settings = get_settings()
     failed = 0
-    for spec in filter(None, [settings.llm_primary, settings.llm_fallback]):
+    for spec in settings.llm_specs:
         provider = build_provider(spec, settings)
         if provider is None:
             print(f"SKIP {spec}: no API key set")

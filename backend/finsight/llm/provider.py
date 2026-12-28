@@ -55,6 +55,7 @@ class ProviderConfig:
     tpd: int
     timezone: str
     extra: dict[str, Any]
+    output_limit_field: str = "max_completion_tokens"
 
 
 # Free-tier limits from docs/ARCHITECTURE.md section 13. The Gemini figures are third-party
@@ -65,6 +66,10 @@ PROVIDERS: dict[str, ProviderConfig] = {
     "groq": ProviderConfig("https://api.groq.com/openai/v1/",
                            10, 100, 8_000, 200_000, "UTC", {"reasoning_effort": "low"}),
     "openrouter": ProviderConfig("https://openrouter.ai/api/v1/", 20, 50, 10**9, 10**9, "UTC", {}),
+    # NVIDIA publishes no daily figure and says limits vary by model. 40 a minute is what users report;
+    # 500 a day is our own guard. Thinking is off because it would use up the 1,500 output tokens.
+    "nvidia": ProviderConfig("https://integrate.api.nvidia.com/v1/", 30, 500, 10**9, 10**9, "UTC",
+                             {"chat_template_kwargs": {"enable_thinking": False}}, "max_tokens"),
 }
 
 
@@ -101,7 +106,7 @@ class ChatProvider:
         body = {
             "model": self.model,
             "messages": messages,
-            "max_completion_tokens": max_output_tokens,
+            self.config.output_limit_field: max_output_tokens,
             "temperature": 0.1,
             "response_format": {"type": "json_schema", "json_schema": {
                 "name": schema.__name__, "strict": True, "schema": json_schema(schema)}},

@@ -197,6 +197,6 @@ def _short_errors(error: ValidationError) -> str:
 
 
 def build_gateway(db: AsyncDatabase, settings: Settings) -> Gateway:
-    providers = [p for s in (settings.llm_primary, settings.llm_fallback) if s and (p := build_provider(s, settings))]
+    providers = [p for s in settings.llm_specs if (p := build_provider(s, settings))]
     writer = build_provider(settings.llm_writer, settings) if settings.llm_writer else None
     return Gateway(db, list(providers), writer)

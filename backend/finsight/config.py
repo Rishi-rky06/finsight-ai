@@ -25,26 +25,32 @@ class ToolSettings(BaseSettings):
 
 class Settings(ToolSettings):
     llm_primary: str = "gemini:gemini-3.5-flash-lite"
-    llm_fallback: str = "groq:openai/gpt-oss-120b"
+    llm_fallback: str = "groq:openai/gpt-oss-120b,nvidia:qwen/qwen4-35b-a3b"  # tried in this order
     llm_writer: str = ""
     gemini_api_key: SecretStr | None = None
     groq_api_key: SecretStr | None = None
     openrouter_api_key: SecretStr | None = None
+    nvidia_api_key: SecretStr | None = None
 
     @model_validator(mode="after")
     def _known_providers(self) -> "Settings":
-        for spec in filter(None, [self.llm_primary, self.llm_fallback, self.llm_writer]):
+        for spec in filter(None, [*self.llm_specs, self.llm_writer]):
             name, _, model = spec.partition(":")
-            if name not in ("gemini", "groq", "openrouter") or not model:
+            if name not in ("gemini", "groq", "openrouter", "nvidia") or not model:
                 raise ValueError(f"LLM setting {spec!r} must look like provider:model")
         return self
+
+    @property
+    def llm_specs(self) -> list[str]:
+        """The primary model, then the fallbacks."""
+        return [s.strip() for s in f"{self.llm_primary},{self.llm_fallback}".split(",") if s.strip()]
 
     def key_for(self, provider: str) -> SecretStr | None:
         return getattr(self, f"{provider}_api_key")
 
     def require_llm(self) -> None:
         """The API refuses to start without a usable model; tests and MCP tools do not need one."""
-        specs = [s for s in (self.llm_primary, self.llm_fallback) if s]
+        specs = self.llm_specs
         if not any(self.key_for(s.split(":")[0]) for s in specs):
             names = " or ".join(f"{s.split(':')[0].upper()}_API_KEY" for s in specs)
             raise RuntimeError(f"No LLM key found. Set {names} in {ROOT / '.env'} (see .env.example).")

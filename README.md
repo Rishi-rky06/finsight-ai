@@ -23,7 +23,7 @@ React and Vite on the front, FastAPI and LangGraph behind it, a separate MCP ser
 
 You need Docker, [uv](https://docs.astral.sh/uv/) and Node 22 or newer.
 
-1. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey) or [Groq](https://console.groq.com/keys). With both, the second takes over when the first is unavailable. A [Tavily](https://app.tavily.com/) key is optional and turns on web search.
+1. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey), [Groq](https://console.groq.com/keys) or [NVIDIA](https://build.nvidia.com/settings/api-keys). One is enough. With several, the next takes over when one is unavailable. To use NVIDIA first, set `LLM_PRIMARY=nvidia:qwen/qwen4-35b-a3b`. NVIDIA offers its free endpoints for development and testing, not production. A [Tavily](https://app.tavily.com/) key is optional and turns on web search.
 2. Copy `.env.example` to `.env` and fill in the keys. The SEC asks automated clients for contact details, so you may put your own in `SEC_USER_AGENT`, or delete that line to use a generic name.
 3. Install and start:
 

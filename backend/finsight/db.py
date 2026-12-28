@@ -14,7 +14,7 @@ from finsight.schemas import now
 
 log = structlog.get_logger()
 EVENT_TTL_SECONDS = 30 * 24 * 3600
-_SECRET = re.compile(r"(AIza[\w-]{20,}|gsk_\w{20,}|sk-[\w-]{20,}|tvly-[\w-]{10,}|Bearer\s+\S+)")
+_SECRET = re.compile(r"(AIza[\w-]{20,}|gsk_\w{20,}|nvapi-[\w-]{20,}|sk-[\w-]{20,}|tvly-[\w-]{10,}|Bearer\s+\S+)")
 
 
 def redact(text: str) -> str:

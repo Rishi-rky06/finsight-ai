@@ -152,3 +152,32 @@ async def test_recordings_replay_by_prompt_hash(tmp_path):
     assert json.loads(replayed.text) == GOOD and inner.calls == 1
     with pytest.raises(LLMError):
         await RecordingProvider(tmp_path).complete([*messages, messages[0]], CriticOutput, 100)
+
+
+NVIDIA = "https://integrate.api.nvidia.com/v1/chat/completions"
+
+
+@respx.mock
+async def test_nvidia_answers_when_gemini_and_groq_cannot(gateway, db, settings):
+    settings.nvidia_api_key = SecretStr("fake-n")
+    trio = build_gateway(db, settings)
+    respx.post(GEMINI).mock(return_value=httpx.Response(401))
+    respx.post(GROQ).mock(return_value=httpx.Response(401))
+    nvidia = respx.post(NVIDIA).mock(return_value=reply(GOOD))
+    await trio.complete("s", "critic", Prompt("system", "body"), CriticOutput, Budget())
+    sent = json.loads(nvidia.calls[0].request.content)
+    assert sent["max_tokens"] == 1500 and "max_completion_tokens" not in sent
+    assert sent["response_format"]["type"] == "json_schema"
+    assert sent["chat_template_kwargs"] == {"enable_thinking": False}
+    assert [a["provider"].split(":")[0] for a in await events(db, "llm_attempt")] == ["gemini", "groq", "nvidia"]
+
+
+def test_nvidia_alone_is_enough(settings):
+    settings.nvidia_api_key = SecretStr("fake-n")
+    settings.require_llm()
+    assert list(build_gateway(None, settings).quota()) == ["nvidia:qwen/qwen4-35b-a3b"]
+
+
+def test_nvidia_key_is_redacted():
+    from finsight.db import redact
+    assert redact("key nvapi-" + "a-B_" * 10) == "key [redacted]"

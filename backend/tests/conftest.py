@@ -32,7 +32,7 @@ def test_database():
 def settings(tmp_path) -> Settings:
     """Settings that ignore the developer's .env, so no test can reach a live LLM."""
     return Settings(_env_file=None, mongo_db=TEST_DB, cache_dir=tmp_path / "cache", mongo_url=MONGO,
-                    gemini_api_key=None, groq_api_key=None, tavily_api_key=None, openrouter_api_key=None)
+                    gemini_api_key=None, groq_api_key=None, tavily_api_key=None, openrouter_api_key=None, nvidia_api_key=None)
 
 
 @pytest.fixture

@@ -1,0 +1,17 @@
+# Development status
+
+## Blockers and decisions
+- **No `.env` and no LLM or Tavily keys were found (2026-12-29).** Live LLM runs, live web search and the evaluation are not tested. Everything else is.
+- The three documents were in the project root. Copies are tracked in `docs/`; the originals are untouched and ignored by git.
+- infosys.com and tcs.com answer curl with 403 but accept HTTPX with the honest `FinSightAI` user agent, which is what the app uses.
+- "Fail at startup if a key is missing" means at least one LLM provider key. Without Groq there is no fallback; without Tavily, web search is off.
+
+## Phase 0: contracts and checks
+- Works: schemas, three company profiles (8 TCS report links, each opened), CI file, `scripts/smoke_llm.py`, demo item `evaluation/dataset/q01_*.yaml` with page numbers from the filings.
+- EDGAR has annual cash flow figures for Infosys (USD only) and Wipro (INR and USD).
+- Not done: provider quotas not recorded and the smoke script not run, because there are no keys.
+
+## Phase 1: backend and LLM gateway
+- Works: budget, limits, fallback, one repair, event log, record and replay, `/api/health`.
+- Done when: `test_long_429_falls_back_and_logs_both_attempts` shows a faked Gemini 429 answered by Groq, with both attempts logged.
+- `ruff` and `mypy` clean; pytest: `27 passed in 5.98s`.

@@ -44,3 +44,39 @@
 - Works: evidence store, all code checks, contradiction check, one batched Critic call, cited report, code-only report, final digit check.
 - Done when: every planted error is caught by code, including "cash fell because receivables grew", which a direction check rejects without an LLM.
 - ruff and mypy clean; pytest: `127 passed in 16.14s`.
+
+## Phase 6: evaluation
+- Works: 20 questions (6 overview, 6 investigation, 4 comparison, 4 trap), nine metrics with tests, runner with resume and quota stop, four ablation switches, README table.
+- `--check-dataset`: all 54 expected figures and key sentences are printed on the pages named. All are marked `needs_human_review: true`.
+- **Not run: the baseline, the ablations and prompt tuning.** They need a model key. "Done when" is therefore not met yet. Command and steps: `docs/EVALUATION.md`.
+- Fixes found on the way: two-column pages no longer mix their columns; an overview question that the evidence cannot answer is now unresolved; a comparison with a missing year now replans to the filing (Yahoo has no TCS FY2022).
+
+## Phase 7: API and frontend
+- Works: start, list, read, evidence, events, resume, cancel; one session at a time; Ask, Live run and Report screens with evidence panel, replay, and loading, empty, error and paused states; light and dark; narrow screens.
+- The browser tests use the real API, graph, tools and MongoDB with a scripted model and cut filings: `3 passed`.
+- "Someone who has never seen it uses it without help" was not tested with a person.
+
+## Final test (2026-12-29)
+- ruff and mypy clean; pytest `160 passed`; frontend lint and build clean; Playwright `3 passed`.
+- Real app started with uvicorn and the stdio MCP server: health `ok`, 11 tools. A dummy key was used and no model was called.
+- Killed the server process during a replan and restarted it: status `paused`, resumed at the interrupted tools step, finished with 6 model calls, Planner not repeated. Scripted model.
+- Live filings with a scripted model: Infosys, Wipro and the three-company comparison all finished, in 6, 5 and 5 calls.
+- **Live model calls used: 0 of 60. The demo question has not been answered by a real model.**
+
+### Acceptance criteria (architecture, section 27)
+
+| Criterion | Result | Evidence |
+| --- | --- | --- |
+| Infosys cash flow question gives a cited report within 8 calls, on free tiers | **Not tested** with a real model | Scripted model on live filings: 6 calls, 23,885 to 22,467 crore, cited |
+| That run includes a replan caused by evidence, visible on screen | **Not tested** with a real model | Scripted: browser test, `test_demo_question_replans...`; code forces the gap |
+| Simple overview: 3 calls, no replan | **Not tested** with a real model | Scripted: `test_overview_uses_3_calls_and_no_replan`; the router allows no replan for overviews |
+| Tools discovered at runtime, work from MCP Inspector | Passed | Inspector CLI lists 11 tools; calling tools from it was not tried |
+| Every figure opens its source | Passed | `test_full_path` opens every source; browser test |
+| Planted wrong figure, false quote and mismatched period are caught | Passed | `test_planted_errors.py` |
+| No evidence gives "unresolved" | Passed in code, model behaviour not tested | `test_a_year_without_results_is_unresolved` |
+| Repeating a question downloads no PDF again | Passed | `test_second_run_downloads_nothing`; live: 0 downloads |
+| Blocked primary provider switches to the fallback | Passed with scripted providers | `test_run_continues_on_the_fallback_provider` |
+| Stop mid-run and resume repeats at most one step | Passed | Real process kill, above |
+| PDFs older than 24 hours are removed | Passed | `test_cache.py`; runs at start, after sessions and every 30 minutes when idle |
+| Evaluation and ablations come from one command, saved in git | **Not tested** | Ready, not run |
+| New user can set up from the README alone | Partly | Fresh clone installs, builds and passes the tests; no person has tried it |

@@ -22,6 +22,7 @@ from finsight.schemas import Budget, ResearchRequest, now
 from finsight_mcp.companies import load_companies
 
 ACTIVE = ("queued", "running")
+CLEANUP_SECONDS = 1800
 
 
 class ResearchService:
@@ -51,7 +52,11 @@ class ResearchService:
     async def work(self) -> None:
         """The queue. Free limits make parallel runs pointless, so there is one worker."""
         while True:
-            sid = await self.queue.get()
+            try:
+                sid = await asyncio.wait_for(self.queue.get(), CLEANUP_SECONDS)
+            except TimeoutError:  # nothing to do for a while: remove expired files
+                self.deps.cache.cleanup()
+                continue
             try:
                 await self.run(sid)
             except Exception as e:  # one broken session must not stop the queue

@@ -9,7 +9,7 @@ from pymongo import ASCENDING, DESCENDING, AsyncMongoClient
 from pymongo.asynchronous.database import AsyncDatabase
 from pymongo.errors import DuplicateKeyError
 
-from finsight.config import Settings, get_settings
+from finsight.config import ToolSettings, get_settings
 from finsight.schemas import now
 
 log = structlog.get_logger()
@@ -21,7 +21,7 @@ def redact(text: str) -> str:
     return _SECRET.sub("[redacted]", text)
 
 
-def connect(settings: Settings | None = None) -> tuple[AsyncMongoClient, AsyncDatabase]:
+def connect(settings: ToolSettings | None = None) -> tuple[AsyncMongoClient, AsyncDatabase]:
     s = settings or get_settings()
     client: AsyncMongoClient = AsyncMongoClient(s.mongo_url, tz_aware=True, serverSelectionTimeoutMS=4000)
     return client, client[s.mongo_db]

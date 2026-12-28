@@ -1,3 +1,4 @@
+import asyncio
 import os
 import uuid
 
@@ -5,6 +6,7 @@ import pytest
 
 from finsight.config import Settings
 from finsight.db import connect, create_indexes
+from finsight.tool_client import open_tools
 
 
 @pytest.fixture
@@ -22,3 +24,27 @@ async def db(settings):
     yield database
     await client.drop_database(settings.mongo_db)
     await client.close()
+
+
+@pytest.fixture
+async def open_server():
+    """Open an MCP client inside one task, because pytest sets up and tears down in different ones."""
+    stop, tasks = asyncio.Event(), []
+
+    async def start(server):
+        ready: asyncio.Future = asyncio.get_running_loop().create_future()
+
+        async def hold():
+            try:
+                async with open_tools(server) as tools:
+                    ready.set_result(tools)
+                    await stop.wait()
+            except Exception as e:
+                if not ready.done():
+                    ready.set_exception(e)
+                raise
+        tasks.append(asyncio.create_task(hold()))
+        return await ready
+    yield start
+    stop.set()
+    await asyncio.gather(*tasks)

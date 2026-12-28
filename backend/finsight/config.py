@@ -10,21 +10,26 @@ ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / "backend"
 
 
-class Settings(BaseSettings):
+class ToolSettings(BaseSettings):
+    """What the MCP server process needs. It has no LLM keys on purpose."""
+
     model_config = SettingsConfigDict(env_file=ROOT / ".env", extra="ignore", env_ignore_empty=True)
 
-    llm_primary: str = "gemini:gemini-3.5-flash-lite"
-    llm_fallback: str = "groq:openai/gpt-oss-120b"
-    llm_writer: str = ""
-    gemini_api_key: SecretStr | None = None
-    groq_api_key: SecretStr | None = None
-    openrouter_api_key: SecretStr | None = None
     tavily_api_key: SecretStr | None = None
     sec_user_agent: str = "FinSightAI/0.1 (research)"
     mongo_url: str = "mongodb://127.0.0.1:27017"
     mongo_db: str = "finsight"
     cache_dir: Path = ROOT / "data" / "cache"
     cache_max_bytes: int = 2 * 1024**3
+
+
+class Settings(ToolSettings):
+    llm_primary: str = "gemini:gemini-3.5-flash-lite"
+    llm_fallback: str = "groq:openai/gpt-oss-120b"
+    llm_writer: str = ""
+    gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
+    openrouter_api_key: SecretStr | None = None
 
     @model_validator(mode="after")
     def _known_providers(self) -> "Settings":

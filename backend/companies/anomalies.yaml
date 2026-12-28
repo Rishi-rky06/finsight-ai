@@ -1,0 +1,6 @@
+# Starting thresholds; tune them during evaluation.
+revenue_up_cash_down: {revenue_growth_pct: 5}
+weak_cash_conversion: {cash_conversion_below: 0.8}
+receivables_outgrow_revenue: {points: 10}
+operating_margin_move: {points: 2}
+debt_to_equity_jump: {increase_pct: 50}

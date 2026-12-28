@@ -15,3 +15,9 @@
 - Works: budget, limits, fallback, one repair, event log, record and replay, `/api/health`.
 - Done when: `test_long_429_falls_back_and_logs_both_attempts` shows a faked Gemini 429 answered by Groq, with both attempts logged.
 - `ruff` and `mypy` clean; pytest: `27 passed in 5.98s`.
+
+## Phase 2: MCP server and financial data
+- Works: `resolve_company`, `get_financial_statements`, `calculate_metrics`, `detect_anomalies` over a real MCP stdio server; EDGAR for Infosys and Wipro; Yahoo for TCS, stored with basis `unknown`.
+- Done when: MCP Inspector (`--cli --method tools/list`) lists the four tools. On live EDGAR data `detect_anomalies` flags Infosys FY2023 `revenue_up_cash_down`, with operating cash flow growth of -14.7% in USD.
+- The MCP child process gets a hand-picked environment without LLM keys (tested).
+- pytest: `54 passed in 12.64s`; ruff clean; mypy clean for these files.

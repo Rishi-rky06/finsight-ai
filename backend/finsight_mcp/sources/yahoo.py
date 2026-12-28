@@ -1,0 +1,69 @@
+"""Quick, unofficial figures from Yahoo Finance. Never treated as verified."""
+
+import asyncio
+from decimal import Decimal
+from typing import Any
+
+import yfinance
+
+from finsight.schemas import FinancialFact
+from finsight_mcp.companies import Company
+from finsight_mcp.facts import make_fact
+from finsight_mcp.sources.edgar import UNITS
+
+ROWS: dict[str, tuple[str, str]] = {
+    "revenue": ("income", "Total Revenue"),
+    "net_profit": ("income", "Net Income Including Noncontrolling Interests"),
+    "profit_before_tax": ("income", "Pretax Income"),
+    "operating_profit": ("income", "Operating Income"),
+    "finance_cost": ("income", "Interest Expense"),
+    "operating_cash_flow": ("cash", "Operating Cash Flow"),
+    "investing_cash_flow": ("cash", "Investing Cash Flow"),
+    "financing_cash_flow": ("cash", "Financing Cash Flow"),
+    "capex": ("cash", "Capital Expenditure"),
+    "income_taxes_paid": ("cash", "Taxes Refund Paid"),
+    "change_receivables": ("cash", "Change In Receivables"),
+    "change_payables": ("cash", "Change In Payable"),
+    "total_assets": ("balance", "Total Assets"),
+    "total_equity": ("balance", "Total Equity Gross Minority Interest"),
+    "current_assets": ("balance", "Current Assets"),
+    "current_liabilities": ("balance", "Current Liabilities"),
+    "trade_receivables": ("balance", "Accounts Receivable"),
+    "cash_and_equivalents": ("balance", "Cash And Cash Equivalents"),
+    "lease_liabilities": ("balance", "Capital Lease Obligations"),
+}
+
+
+async def get_statements(company: Company, periods: list[str]) -> list[FinancialFact]:
+    symbol = company.tickers["yahoo"]
+    return parse(company, periods, await asyncio.to_thread(_download, symbol))
+
+
+def _download(symbol: str) -> dict[str, Any]:
+    ticker = yfinance.Ticker(symbol)
+    return {"currency": ticker.info.get("financialCurrency"), "income": ticker.income_stmt,
+            "cash": ticker.cashflow, "balance": ticker.balance_sheet}
+
+
+def parse(company: Company, periods: list[str], data: dict[str, Any]) -> list[FinancialFact]:
+    """`financialCurrency` is the statement currency; the price currency can differ (INFY.NS)."""
+    currency = data["currency"]
+    if currency not in UNITS:
+        raise ValueError(f"Yahoo gave no usable statement currency for {company.id}")
+    unit, scale = UNITS[currency]
+    symbol, facts = company.tickers["yahoo"], []
+    for metric, (table, row) in ROWS.items():
+        frame = data[table]
+        if frame is None or row not in frame.index:
+            continue
+        for column in frame.columns:
+            period = f"FY{column.year}"
+            value = frame.at[row, column]
+            if column.month != 3 or period not in periods or value != value:  # NaN is not equal to itself
+                continue
+            facts.append(make_fact(
+                company_id=company.id, metric=metric, value=Decimal(str(value)) / scale, currency=currency, unit=unit,
+                period=period, basis="unknown", source="yahoo", source_ref=f"yahoo:{symbol}",
+                reported_value=Decimal(str(value)), reported_unit=currency, label=row,
+                url=f"https://finance.yahoo.com/quote/{symbol}/financials"))
+    return facts

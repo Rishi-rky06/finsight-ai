@@ -31,3 +31,16 @@
 - Statement tables were checked on 14 real filings (Infosys FY2022-26, TCS FY2023/24/26, Wipro FY2023/25/26). All reconcile except **Wipro FY2026**, whose wrapped labels fail the checks, so it is refused and EDGAR rupee figures are used.
 - Web search is tested only with a faked Tavily reply, because there is no key.
 - ruff and mypy clean; pytest: `81 passed`.
+
+## Phase 4: agent loop
+- Works: Planner, Analyst, Critic and Writer steps, code router, MongoDB checkpoints, resume, cancel, default plan, CLI.
+- **All runs so far used a scripted stand-in for the model** (`backend/tests/fakes.py`), because there are no keys. How well a real model plans and explains is not tested.
+- Done when, with the scripted model: the demo question replans to the filing (6 calls); "Give an overview of TCS" does not replan (3 calls); a stubborn model still stops within 8.
+- The scripted demo was also run against the real MCP server and live filings: 23,885 to 22,467 crore, 6 calls, page 77 of the annual report cited.
+- Decision: when an investigation finds an anomaly and no filing was read, code adds a critical gap. Code also always runs `detect_anomalies`. This does not depend on the demo question.
+- The router follows the plan (`critic` always runs, its LLM part only when 2 calls are left), not the slightly different version in the architecture.
+
+## Phase 5: evidence and Critic
+- Works: evidence store, all code checks, contradiction check, one batched Critic call, cited report, code-only report, final digit check.
+- Done when: every planted error is caught by code, including "cash fell because receivables grew", which a direction check rejects without an LLM.
+- ruff and mypy clean; pytest: `127 passed in 16.14s`.

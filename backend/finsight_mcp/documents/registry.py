@@ -19,7 +19,6 @@ from finsight_mcp.web.safe_fetch import FetchError, safe_fetch
 
 RECHECK_PAST, RECHECK_CURRENT = timedelta(days=30), timedelta(days=1)
 EXTRACT_SECONDS = 60
-_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)  # two tools may want the same filing at once
 
 
 # Each tool call sets its own list, so calls that run side by side count only their own downloads.
@@ -29,10 +28,11 @@ downloaded: ContextVar[list[str]] = ContextVar("downloaded")
 class Registry:
     def __init__(self, db: AsyncDatabase, cache: Cache):
         self.db, self.cache = db, cache
+        self.locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)  # two tools may want one filing at once
 
     async def documents(self, company: Company, periods: list[str], latest: str) -> tuple[list[DocumentRef], list[str]]:
         """Known filings for a company. Its site is visited only when the last look is too old."""
-        async with _locks[company.id]:
+        async with self.locks[company.id]:
             newest = await self.db.documents.find_one({"company_id": company.id, "source": "discovery"},
                                                       sort=[("last_verified_at", -1)])
             limit = RECHECK_CURRENT if latest in periods else RECHECK_PAST
@@ -62,7 +62,7 @@ class Registry:
 
     async def content(self, document_id: str) -> tuple[DocumentRef, dict[str, Any]]:
         """Extracted pages, from the cache when possible, else downloaded and read."""
-        async with _locks[document_id]:
+        async with self.locks[document_id]:
             record = await self.db.documents.find_one({"_id": document_id})
             if record is None:
                 raise ValueError(f"Unknown document {document_id!r}. Use discover_documents first.")

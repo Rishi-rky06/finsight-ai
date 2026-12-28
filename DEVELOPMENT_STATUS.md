@@ -80,3 +80,5 @@
 | PDFs older than 24 hours are removed | Passed | `test_cache.py`; runs at start, after sessions and every 30 minutes when idle |
 | Evaluation and ablations come from one command, saved in git | **Not tested** | Ready, not run |
 | New user can set up from the README alone | Partly | Fresh clone installs, builds and passes the tests; no person has tried it |
+
+After the last extraction and label changes, the live search test passed again and the statement tables of the real filings still reconcile, with Wipro FY2026 refused as before. A fresh clone installs, builds and passes: `160 passed`. That check found that the test data had been left out of git; it is now tracked.

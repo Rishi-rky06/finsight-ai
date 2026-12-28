@@ -4,6 +4,7 @@ It follows fixed rules: it reads evidence IDs out of the prompt and returns vali
 workflow around a model can be tested without spending quota.
 """
 
+import asyncio
 import json
 import re
 
@@ -22,13 +23,15 @@ def plan_step(id, tool, purpose, **kw):
 class ScriptedLLM:
     name, model = "scripted", "scripted-test-double"
 
-    def __init__(self, *, always_gap=False, critic="supports", blame_receivables=False, overrides=None):
+    def __init__(self, *, always_gap=False, critic="supports", blame_receivables=False, overrides=None, delay=0.0):
+        self.delay = delay
         self.always_gap, self.critic, self.blame = always_gap, critic, blame_receivables
         self.overrides = overrides or {}  # role schema name -> list of raw texts or exceptions, used first
         self.calls: list[str] = []
         self.prompts: list[str] = []
 
     async def complete(self, messages, schema, max_output_tokens):
+        await asyncio.sleep(self.delay)
         text = messages[1]["content"]
         self.calls.append(schema.__name__)
         self.prompts.append(text)

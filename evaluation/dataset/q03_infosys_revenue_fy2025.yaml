@@ -1,0 +1,10 @@
+id: q03
+type: overview
+question: "What was Infosys's consolidated revenue in FY2025?"
+company_ids: [infosys]
+periods: [FY2025]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: revenue, period: FY2025, value: 162990, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2025, page: 3}
+acceptable_documents: [infosys-statements-fy2025]

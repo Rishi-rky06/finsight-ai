@@ -1,0 +1,13 @@
+id: q08
+type: investigation
+question: "Why did Infosys's operating cash flow rise so much in FY2025?"
+company_ids: [infosys]
+periods: [FY2024, FY2025]
+expect_replan: true
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2025, value: 35694, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2025, page: 6}
+  - {metric: operating_cash_flow, period: FY2024, value: 25210, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2025, page: 6}
+acceptable_documents: [infosys-statements-fy2025, infosys-ar-fy2025]
+expected_drivers: [change_other_liabilities, income_taxes_paid]
+# Other liabilities: 2,322 against (1,334). Income taxes paid: (5,602) against (9,231).

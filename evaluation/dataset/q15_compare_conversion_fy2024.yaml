@@ -1,0 +1,13 @@
+id: q15
+type: comparison
+question: 'Which turned more of its profit into cash in FY2024, TCS or Infosys?'
+company_ids: [tcs, infosys]
+periods: [FY2024]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2024, value: 44338, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2024, page: 184}
+  - {metric: net_profit, period: FY2024, value: 46099, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2024, page: 181}
+  - {metric: operating_cash_flow, period: FY2024, value: 25210, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2024, page: 6}
+  - {metric: net_profit, period: FY2024, value: 26248, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2024, page: 3}
+acceptable_documents: [infosys-statements-fy2024, tcs-ar-fy2024]

@@ -1,0 +1,15 @@
+id: q10
+type: investigation
+question: "Why did Wipro's operating cash flow rise in FY2023 while its profit fell?"
+company_ids: [wipro]
+periods: [FY2022, FY2023]
+expect_replan: true
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2023, value: 130601, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 238}
+  - {metric: operating_cash_flow, period: FY2022, value: 110797, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 238}
+  - {metric: net_profit, period: FY2023, value: 113665, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 234}
+acceptable_documents: [wipro-ar-fy2023]
+expected_drivers: [change_receivables, change_unbilled]
+key_evidence:
+  - {document: wipro-ar-fy2023, page: 42, text: The increase in cash generated from operating activities is primarily due to decreased working capital requirements}

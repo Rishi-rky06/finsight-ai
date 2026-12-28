@@ -1,0 +1,13 @@
+id: q12
+type: investigation
+question: "Why did Wipro's net profit rise in FY2025 although revenue fell?"
+company_ids: [wipro]
+periods: [FY2024, FY2025]
+expect_replan: true
+needs_human_review: true
+expected_figures:
+  - {metric: net_profit, period: FY2025, value: 132180, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 272}
+  - {metric: net_profit, period: FY2024, value: 111121, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 272}
+  - {metric: revenue, period: FY2025, value: 890884, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 272}
+  - {metric: revenue, period: FY2024, value: 897603, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 272}
+acceptable_documents: [wipro-ar-fy2025]

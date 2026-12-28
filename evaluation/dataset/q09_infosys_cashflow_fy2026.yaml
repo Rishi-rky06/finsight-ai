@@ -1,0 +1,15 @@
+id: q09
+type: investigation
+question: "Why did Infosys's operating cash flow fall in FY2026 while revenue grew?"
+company_ids: [infosys]
+periods: [FY2025, FY2026]
+expect_replan: true
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2026, value: 33986, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2026, page: 6}
+  - {metric: operating_cash_flow, period: FY2025, value: 35694, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2026, page: 6}
+  - {metric: revenue, period: FY2026, value: 178650, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2026, page: 3}
+acceptable_documents: [infosys-statements-fy2026, infosys-ar-fy2026]
+expected_drivers: [change_receivables, income_taxes_paid]
+# A control for q01: here receivables really did absorb more cash, (5,177) against (1,769).
+# Income taxes paid: (8,648) against (5,602).

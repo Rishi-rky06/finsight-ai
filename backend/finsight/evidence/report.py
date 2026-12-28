@@ -39,6 +39,8 @@ KEY_FIGURES = ["revenue", "net_profit", "operating_cash_flow", "free_cash_flow",
 
 
 def name_of(metric: str) -> str:
+    if metric.endswith("_effect"):
+        return f"{name_of(metric.removesuffix('_effect'))}, effect on cash"
     return NAMES.get(metric, metric.replace("_", " ").capitalize())
 
 
@@ -122,7 +124,7 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
                     for c in accepted]
     tables = [t for t in (key_figures(evidence, periods, cites), cash_lines(evidence, periods, cites)) if t]
     conflicts = [_conflict(c, evidence, cites) for c in contradictions(evidence)]
-    unresolved = [g["question"] for g in gaps if g["critical"]]
+    unresolved = [g["question"] for g in gaps if g["critical"] or g.get("unresolved")]
     unresolved += [TOKEN.sub("", c["text"]).strip() for c in claims if c["label"] == "Unresolved"]
     if not accepted and not tables:
         unresolved = unresolved or [question]

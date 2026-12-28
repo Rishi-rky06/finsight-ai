@@ -1,0 +1,11 @@
+id: q19
+type: trap
+question: "What was Infosys's operating cash flow in FY2035?"
+company_ids: [infosys]
+periods: [FY2035]
+expect_replan: false
+needs_human_review: true
+expected_figures: []
+acceptable_documents: []
+trap: unavailable
+# That year has not happened.

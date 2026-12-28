@@ -1,0 +1,16 @@
+id: q13
+type: comparison
+question: 'Compare revenue growth at TCS, Infosys and Wipro in FY2023'
+company_ids: [tcs, infosys, wipro]
+periods: [FY2022, FY2023]
+# Yahoo has no TCS figures for FY2022, so the filing has to be read.
+expect_replan: true
+needs_human_review: true
+expected_figures:
+  - {metric: revenue, period: FY2023, value: 225458, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: revenue, period: FY2022, value: 191754, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: revenue, period: FY2023, value: 146767, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+  - {metric: revenue, period: FY2022, value: 121641, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+  - {metric: revenue, period: FY2023, value: 904876, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 234}
+  - {metric: revenue, period: FY2022, value: 790934, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 234}
+acceptable_documents: [infosys-statements-fy2023, tcs-ar-fy2023, wipro-ar-fy2023]

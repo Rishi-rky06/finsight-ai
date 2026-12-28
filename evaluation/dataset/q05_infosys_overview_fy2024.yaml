@@ -1,0 +1,12 @@
+id: q05
+type: overview
+question: 'Give an overview of Infosys for FY2024'
+company_ids: [infosys]
+periods: [FY2023, FY2024]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: revenue, period: FY2024, value: 153670, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2025, page: 3}
+  - {metric: net_profit, period: FY2024, value: 26248, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2024, page: 3}
+  - {metric: operating_cash_flow, period: FY2024, value: 25210, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2024, page: 6}
+acceptable_documents: [infosys-statements-fy2024, infosys-statements-fy2025]

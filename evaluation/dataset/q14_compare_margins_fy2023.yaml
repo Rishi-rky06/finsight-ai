@@ -1,0 +1,13 @@
+id: q14
+type: comparison
+question: 'Compare the net margins of TCS and Wipro in FY2023'
+company_ids: [tcs, wipro]
+periods: [FY2023]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: net_profit, period: FY2023, value: 42303, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: revenue, period: FY2023, value: 225458, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: net_profit, period: FY2023, value: 113665, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 234}
+  - {metric: revenue, period: FY2023, value: 904876, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2023, page: 234}
+acceptable_documents: [tcs-ar-fy2023, wipro-ar-fy2023]

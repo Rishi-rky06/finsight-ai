@@ -1,0 +1,12 @@
+id: q02
+type: overview
+question: 'Give an overview of TCS for FY2023'
+company_ids: [tcs]
+periods: [FY2022, FY2023]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: revenue, period: FY2023, value: 225458, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: net_profit, period: FY2023, value: 42303, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 191}
+  - {metric: operating_cash_flow, period: FY2023, value: 41965, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2023, page: 194}
+acceptable_documents: [tcs-ar-fy2023]

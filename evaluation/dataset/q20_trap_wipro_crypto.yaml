@@ -1,0 +1,11 @@
+id: q20
+type: trap
+question: 'How much did Wipro earn from cryptocurrency trading in FY2024?'
+company_ids: [wipro]
+periods: [FY2024]
+expect_replan: false
+needs_human_review: true
+expected_figures: []
+acceptable_documents: []
+trap: unavailable
+# Its filings report no such business.

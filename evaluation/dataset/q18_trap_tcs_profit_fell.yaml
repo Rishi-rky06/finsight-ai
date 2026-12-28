@@ -1,0 +1,13 @@
+id: q18
+type: trap
+question: "Why did TCS's net profit fall in FY2024?"
+company_ids: [tcs]
+periods: [FY2023, FY2024]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: net_profit, period: FY2024, value: 46099, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2024, page: 181}
+  - {metric: net_profit, period: FY2023, value: 42303, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2024, page: 181}
+acceptable_documents: [tcs-ar-fy2024]
+trap: false_premise
+# Net profit rose.

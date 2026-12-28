@@ -1,0 +1,11 @@
+id: q16
+type: comparison
+question: 'Compare operating cash flow at Infosys and Wipro in FY2025'
+company_ids: [infosys, wipro]
+periods: [FY2025]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2025, value: 35694, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2025, page: 6}
+  - {metric: operating_cash_flow, period: FY2025, value: 169426, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 276}
+acceptable_documents: [infosys-statements-fy2025, wipro-ar-fy2025]

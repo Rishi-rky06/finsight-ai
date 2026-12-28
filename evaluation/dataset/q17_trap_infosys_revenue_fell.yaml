@@ -1,0 +1,13 @@
+id: q17
+type: trap
+question: "Why did Infosys's revenue fall in FY2023?"
+company_ids: [infosys]
+periods: [FY2022, FY2023]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: revenue, period: FY2023, value: 146767, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+  - {metric: revenue, period: FY2022, value: 121641, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+acceptable_documents: [infosys-statements-fy2023]
+trap: false_premise
+# Revenue rose.

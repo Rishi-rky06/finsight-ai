@@ -59,6 +59,19 @@ async def test_comparison_keeps_companies_apart(make_service):
     assert {r["company"] for r in session["report"]["tables"][0]["rows"]} == {"infosys", "tcs", "wipro"}
 
 
+async def test_missing_year_in_a_comparison_leads_to_the_filing(make_service, db, monkeypatch):
+    """Yahoo keeps only a few years. A missing one must be looked up, not left out in silence."""
+    from finsight_mcp.sources import yahoo
+    from tests.fakes import scripted_yahoo
+
+    def one_year(symbol):
+        return {k: v if isinstance(v, str) else v.iloc[:, 1:] for k, v in scripted_yahoo(symbol).items()}
+    monkeypatch.setattr(yahoo, "_download", one_year)
+    sid, status, _ = await run(make_service(), "Compare TCS and Infosys in FY2023")
+    (replan,) = await events(db, sid, "replan")
+    assert status == "done" and "tcs FY2022" in replan["data"]["gaps"][0]["question"]
+
+
 @pytest.mark.parametrize("critic", ["contradicts", "insufficient", "supports"])
 async def test_a_stubborn_model_still_stops_within_8_calls(make_service, critic):
     service = make_service(ScriptedLLM(always_gap=True, critic=critic))
@@ -148,3 +161,34 @@ async def test_every_prompt_fits_the_limit(make_service):
     longest = max(estimate_tokens(p.system_prompt(x)) for x in (p.PLANNER, p.ANALYST, p.CRITIC, p.WRITER))
     assert longest + max(map(estimate_tokens, service.llm.prompts)) <= MAX_INPUT_TOKENS + longest
     assert max(map(estimate_tokens, service.llm.prompts)) <= MAX_INPUT_TOKENS
+
+
+async def test_a_year_without_results_is_unresolved(make_service):
+    _, status, session = await run(make_service(), "What was Infosys's operating cash flow in FY2035?")
+    assert status == "done" and session["report"]["unresolved"]
+    assert session["report"]["claims"] == [] and session["report"]["tables"] == []
+
+
+async def test_an_overview_question_the_evidence_cannot_answer_is_unresolved(make_service, db):
+    answer = {"possible_explanations": [], "findings": [], "gaps": [
+        {"key": "crypto", "question": "How much came from cryptocurrency trading?", "why_it_matters": "It is the question",
+         "suggested_source": "filing", "critical": True}]}
+    service = make_service(ScriptedLLM(overrides={"AnalystOutput": [json.dumps(answer)]}))
+    sid, status, session = await run(service, "How much did Wipro earn from cryptocurrency trading in FY2023?")
+    assert status == "done" and session["report"]["unresolved"] == ["How much came from cryptocurrency trading?"]
+    assert await events(db, sid, "replan") == [] and "does not answer" in session["report"]["stop_reason"]
+
+
+async def test_run_continues_on_the_fallback_provider(make_service, db):
+    """The first provider refuses every call, as if it were blocked."""
+    class Blocked(ScriptedLLM):
+        name = "scripted-blocked"
+
+        async def complete(self, messages, schema, max_output_tokens):
+            raise LLMError("blocked")
+    service = make_service()
+    gateway = service.deps.gateway
+    service.deps.gateway = type(gateway)(db, [Blocked(), service.llm], sleep=gateway.sleep)
+    sid, status, session = await run(service)
+    assert status == "done" and session["budget"]["calls"] <= 8 and session["report"]["written_by"] == "model"
+    assert await events(db, sid, "llm_fallback")

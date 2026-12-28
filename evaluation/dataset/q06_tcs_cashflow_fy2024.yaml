@@ -1,0 +1,10 @@
+id: q06
+type: overview
+question: 'How much operating cash flow did TCS generate in FY2024?'
+company_ids: [tcs]
+periods: [FY2024]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2024, value: 44338, unit: crore, currency: INR, basis: consolidated, document: tcs-ar-fy2024, page: 184}
+acceptable_documents: [tcs-ar-fy2024]

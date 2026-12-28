@@ -45,6 +45,7 @@ MAX_STEPS = 6
 PARALLEL_TOOLS = 3
 SOURCE_GROUPS = {"filing": {"filings"}, "financials": {"financials"}, "web": {"web"}}
 FILING_GAP = "cause-from-filing"
+MISSING_GAP = "missing-figures"
 
 
 class Cancelled(Exception):
@@ -115,6 +116,8 @@ class Nodes:
             body.append("Tool notes: " + "; ".join(state["observations"][-6:]))
         prompt = Prompt(system_prompt(PLANNER), "\n\n".join(body), question=f"Question: {state['question']}")
         try:
+            if state["options"].get("single_agent"):  # ablation: fixed tools, then one model call does the thinking
+                raise BudgetExceeded("single-agent run")
             plan = _tidy(await self.ask(PLANNER, state, prompt, budget), state, allowed)
             if not plan["steps"] and not plan["stop"]:
                 plan = default_plan(state, plan, open_gaps, allowed)
@@ -194,7 +197,7 @@ class Nodes:
                 "UNEXPECTED MOVEMENTS\n" + ("\n".join(f"- {a['company_id']} {a['period']}: {a['message']}" for a in state["anomalies"]) or "none"),
                 "Gaps already tried: " + (", ".join(state["tried_gaps"]) or "none")]
         if plan["intent"] == "overview":
-            body.append("This is an overview: give facts and calculations only, and no gaps unless there are no figures at all.")
+            body.append("This is an overview: give facts and calculations only. Give a critical gap only if the evidence does not answer the question.")
         if state["observations"]:
             body.append("Tool notes: " + "; ".join(state["observations"][-5:]))
         prompt = Prompt(system_prompt(ANALYST), "\n\n".join(body), store.passage_lines(evidence), f"Question: {state['question']}")
@@ -205,18 +208,26 @@ class Nodes:
             out = AnalystOutput(possible_explanations=[], findings=[], gaps=[])
         gaps = [g.model_dump() for g in out.gaps[:4]]
         if plan["intent"] == "overview":
-            for g in gaps:
-                g["critical"] = False
+            for g in gaps:  # shown as unresolved, but an overview does not replan
+                g["unresolved"], g["critical"] = g["critical"], False
         read_filing = any(r["kind"] == "passage" and r["source"] == "filing" for r in evidence.values())
         wants_filing = any(g["critical"] and g["suggested_source"] == "filing" for g in gaps)
-        if plan["intent"] == "investigate" and state["anomalies"] and not read_filing and not wants_filing \
+        if state["options"].get("no_documents"):
+            for g in gaps:
+                g["suggested_source"] = "web" if g["suggested_source"] == "filing" else g["suggested_source"]
+        elif plan["intent"] == "investigate" and state["anomalies"] and not read_filing and not wants_filing \
                 and FILING_GAP not in state["tried_gaps"]:
             # A cause may not be stated from figures alone: someone has to read what the company says.
             gaps.append({"key": FILING_GAP, "question": f"What does the filing say about this: {state['anomalies'][0]['message']}?",
                          "why_it_matters": "The figures show the movement but not its cause", "suggested_source": "filing",
                          "critical": True})
+        missing = _missing_figures(plan, evidence)
+        if missing and plan["intent"] != "overview" and not state["options"].get("no_documents") \
+                and MISSING_GAP not in state["tried_gaps"]:
+            gaps.append({"key": MISSING_GAP, "question": f"What are the official figures for {', '.join(missing)}?",
+                         "why_it_matters": "The data provider does not cover them", "suggested_source": "filing", "critical": True})
         findings = [{"id": f"c{i}", **f.model_dump()} for i, f in enumerate(out.findings[:6], start=1)]
-        await self.log(state, "analyst", f"{len(findings)} findings, {sum(g['critical'] for g in gaps)} open questions",
+        await self.log(state, "analyst", f"Findings: {len(findings)}. Open questions: {sum(g['critical'] for g in gaps)}",
                        explanations=out.possible_explanations[:5], gaps=gaps)
         return {"findings": findings, "gaps": gaps, "explanations": out.possible_explanations[:5]}
 
@@ -238,7 +249,8 @@ class Nodes:
         by_id = {v["claim_id"]: v for v in verdicts}
         judge = [f for f in state["findings"] if f["kind"] == "interpretation" and not by_id[f["id"]]["problems"]]
         # The last call is kept for the writer, and an overview is not worth one.
-        if judge and budget.calls_left >= 2 and state["plan"]["intent"] != "overview" and not state["options"].get("no_critic"):
+        if judge and budget.calls_left >= 2 and state["plan"]["intent"] != "overview" \
+                and not state["options"].keys() & {"no_critic", "single_agent"}:
             await self._judge(state, budget, judge, evidence, by_id)
         for f in state["findings"]:
             v = by_id[f["id"]]
@@ -308,11 +320,13 @@ class Nodes:
     @step
     async def writer(self, state: ResearchState, budget: Budget) -> Update:
         evidence = await store.load(self.deps.db, state["session_id"])
+        if state["options"].get("single_agent"):
+            return await self._finish(state, None, evidence)
         claims = _claims(state)
         lines = [f"- [{c['label']}] {c['text']} (evidence: {', '.join(c['evidence_ids'])})" for c in claims
                  if c["label"] not in ("Unsupported", "Unresolved")]
         alternatives = [v["alternative"] for v in state["verdicts"] if v.get("alternative")]
-        unresolved = [g["question"] for g in state["gaps"] if g["critical"]] + [c["text"] for c in claims if c["label"] == "Unresolved"]
+        unresolved = [g["question"] for g in state["gaps"] if g["critical"] or g.get("unresolved")] + [c["text"] for c in claims if c["label"] == "Unresolved"]
         body = ["CHECKED CLAIMS\n" + ("\n".join(lines) or "none"), "FIGURES\n" + store.table(evidence, state["question"], 3_000),
                 "Explanations considered: " + ("; ".join(state["explanations"]) or "none"),
                 "Other explanations that would fit: " + ("; ".join(alternatives) or "none"),
@@ -342,7 +356,18 @@ class Nodes:
 def make_report(state: ResearchState, draft: dict[str, str] | None, evidence: store.Evidence, reason: str) -> dict[str, Any]:
     periods = state["plan"].get("periods", [])
     return report.build(state["question"], draft, _claims(state), evidence, state["anomalies"], state["gaps"],
-                        state["observations"], reason, periods)
+                        _still_true(state["observations"], evidence), reason, periods)
+
+
+def _still_true(notes: list[str], evidence: store.Evidence) -> list[str]:
+    """Drop "No ... figures found for <company> <year>" when a later step did find them."""
+    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact"}
+
+    def found(note: str) -> bool:
+        years = re.findall(r"FY\d{4}", note)
+        company = next((c.id for c in load_companies().values() if c.name in note), None)
+        return note.startswith("No ") and bool(years) and all((company, y) in have for y in years)
+    return [n for n in notes if not found(n)]
 
 
 def _claims(state: ResearchState) -> list[dict[str, Any]]:
@@ -353,6 +378,8 @@ def _claims(state: ResearchState) -> list[dict[str, Any]]:
 
 def _stop_reason(state: ResearchState) -> str:
     open_gaps = [g for g in state["gaps"] if g["critical"]]
+    if any(g.get("unresolved") for g in state["gaps"]):
+        return "The evidence found does not answer the question."
     if not open_gaps and not state["failed_critical"]:
         return "The evidence was sufficient."
     if state["calls_left"] < 3:
@@ -360,6 +387,12 @@ def _stop_reason(state: ResearchState) -> str:
     if state["cycle"] >= state["max_cycles"]:
         return "The limit on replans was reached."
     return "The remaining questions had already been tried."
+
+
+def _missing_figures(plan: dict[str, Any], evidence: store.Evidence) -> list[str]:
+    """Company years that were asked for, have been reported by now, and still have no revenue figure."""
+    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact" and r["metric"] == "revenue"}
+    return [f"{c} {p}" for c in plan["company_ids"] for p in plan["periods"] if (c, p) not in have and p <= latest_period()]
 
 
 def _describe(data: dict[str, Any]) -> str:
@@ -410,6 +443,10 @@ def default_plan(state: ResearchState, plan: dict[str, Any], gaps: list[dict[str
     if gaps:
         steps = [_step("d1", "research_filings", gaps[0]["question"], query=gaps[0]["question"], **args),
                  _step("d2", "extract_financial_tables", "Read the official figures behind the movement", **args)]
+    elif state["options"].get("single_agent"):
+        steps = [_step("d1", "calculate_metrics", "Get the figures, growth and margins", **args),
+                 _step("d2", "research_filings", "Read what the filings say", query=state["question"], **args),
+                 _step("d3", "extract_financial_tables", "Read the official figures", **args)]
     else:
         steps = [_step("d1", "calculate_metrics", "Get the figures, growth and margins", **args),
                  _step("d2", "detect_anomalies", "Check for unexpected movements", **args)]

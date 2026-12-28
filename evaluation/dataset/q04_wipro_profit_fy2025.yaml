@@ -1,0 +1,10 @@
+id: q04
+type: overview
+question: "What was Wipro's net profit in FY2025?"
+company_ids: [wipro]
+periods: [FY2025]
+expect_replan: false
+needs_human_review: true
+expected_figures:
+  - {metric: net_profit, period: FY2025, value: 132180, unit: million, currency: INR, basis: consolidated, document: wipro-ar-fy2025, page: 272}
+acceptable_documents: [wipro-ar-fy2025]

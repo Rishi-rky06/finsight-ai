@@ -70,7 +70,8 @@ async def add_result(db: AsyncDatabase, session_id: str, data: dict[str, Any]) -
 
 def _source_title(f: dict[str, Any]) -> str:
     if f["source"] == "filing":
-        return f"{f['document_id']}, page {f['page']}"
+        name = " ".join(w.upper() if w in ("tcs", "ar") or w.startswith("fy") else w for w in f["document_id"].split("-"))
+        return f"{name[0].upper()}{name[1:].replace(' AR ', ' annual report ')}, page {f['page']}"
     return "SEC EDGAR, Form 20-F data" if f["source"] == "edgar" else "Yahoo Finance (provider data, not confirmed in a filing)"
 
 

@@ -1,1 +1,80 @@
 # FinSight AI
+
+Ask a financial question about Infosys, TCS or Wipro. FinSight plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
+
+- **The model never supplies a number.** Python calculates every figure. The model writes `[[F12]]`, and code inserts the value, unit, year and citation. A sentence with a typed figure is removed.
+- **Replanning is driven by evidence.** If revenue rises while cash flow falls, the next step is the filing, not a guess.
+- **Checks run in code first.** Wrong period, mixed currency, standalone against consolidated, false quotes, and causes that moved the other way are rejected before a model is asked about meaning.
+- **Small budget.** At most 8 model calls per question, on free tiers.
+
+This is research output, not investment advice.
+
+## How it works
+
+```
+question -> Planner -> tools (MCP server) -> Analyst -> Critic -> Writer -> cited report
+              ^                                 |          |
+              +------------- replan ------------+----------+
+```
+
+React and Vite on the front, FastAPI and LangGraph behind it, a separate MCP server with 11 tools, MongoDB for sessions and checkpoints. The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Set up
+
+You need Docker, [uv](https://docs.astral.sh/uv/) and Node 22 or newer.
+
+1. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey) or [Groq](https://console.groq.com/keys). With both, the second takes over when the first is unavailable. A [Tavily](https://app.tavily.com/) key is optional and turns on web search.
+2. Copy `.env.example` to `.env` and fill in the keys. The SEC asks automated clients for contact details, so you may put your own in `SEC_USER_AGENT`, or delete that line to use a generic name.
+3. Install and start:
+
+```bash
+docker compose up -d
+cd backend && uv sync && uv run uvicorn finsight.main:app --port 8000
+```
+
+In a second terminal:
+
+```bash
+cd frontend && npm ci && npm run dev
+```
+
+Open http://localhost:5173.
+
+**Without keys** you can still look around. This starts the same backend with a scripted stand-in for the model and a few cut filing pages. It follows fixed rules and is not a demonstration of quality:
+
+```bash
+cd backend && uv run python -m tests.scripted_server
+```
+
+Other commands:
+
+```bash
+cd backend && uv run python -m finsight.cli "Give an overview of TCS for FY2023"      # one run in the terminal
+cd backend && npx @modelcontextprotocol/inspector uv run python -m finsight_mcp.server # look at the tools
+```
+
+## Tests
+
+```bash
+bash scripts/check.sh                                # ruff, mypy and pytest; needs MongoDB, never calls a model
+cd frontend && npm run build && npm run test:e2e     # browser test, uses your installed Chrome
+cd backend && uv run pytest -m live                  # search on a full annual report, downloads it
+```
+
+After changing the API, run `npm run types` in `frontend/`.
+
+## Evaluation
+
+Twenty questions with expected figures and pages taken from the filings. See [docs/EVALUATION.md](docs/EVALUATION.md).
+
+<!-- results:start -->
+No evaluation has been run yet.
+<!-- results:end -->
+
+## Known limits
+
+- Three companies. Their fiscal year ends in March.
+- TCS does not file with the SEC, so its first figures come from Yahoo Finance and are labelled as not confirmed until a filing is read.
+- The Wipro FY2026 annual report has a table layout the checks refuse. SEC figures are used for that year.
+- Scanned pages are reported as unreadable. There is no OCR.
+- There is no login. Run it on your own machine only.

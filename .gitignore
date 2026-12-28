@@ -1,0 +1,17 @@
+.env
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+data/
+playwright-report/
+test-results/
+# original copies of the docs; the tracked ones live in docs/
+/ARCHITECTURE (1).md
+/IMPLEMENTATION_PLAN.md
+/PROMPT.md

@@ -1,0 +1,16 @@
+id: infosys
+name: Infosys Limited
+tickers: {nse: INFY, yahoo: INFY.NS}
+aliases: [Infosys, INFY, Infosys Limited, Infosys Ltd]
+domains: [infosys.com]
+index_pages:
+  - https://www.infosys.com/investors/reports-filings/annual-report/annual-reports.html
+sec_cik: "0001067491"
+# Statement-only PDFs: about 60 pages instead of 350. Each link was opened on 2026-12-29.
+known_links:
+  - {type: financial_statements, period: FY2026, basis: consolidated, title: Consolidated financial statements FY2026, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf}
+  - {type: financial_statements, period: FY2025, basis: consolidated, title: Consolidated financial statements FY2025, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2024-2025/q4/documents/consolidated/consol-fy25-annual-finstatement.pdf}
+  - {type: financial_statements, period: FY2024, basis: consolidated, title: Consolidated financial statements FY2024, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf}
+  - {type: financial_statements, period: FY2023, basis: consolidated, title: Consolidated financial statements FY2023, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf}
+  - {type: financial_statements, period: FY2022, basis: consolidated, title: Consolidated financial statements FY2022, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2021-2022/q4/documents/consolidated/consol-fy22-annual-finstatement.pdf}
+  - {type: financial_statements, period: FY2023, basis: standalone, title: Standalone financial statements FY2023, url: https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/standalone/sa-fy23-annual-finstatement.pdf}

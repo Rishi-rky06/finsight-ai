@@ -1,0 +1,9 @@
+id: wipro
+name: Wipro Limited
+tickers: {nse: WIPRO, yahoo: WIPRO.NS}
+aliases: [Wipro, Wipro Limited, Wipro Ltd]
+domains: [wipro.com]
+index_pages:
+  - https://www.wipro.com/investors/annual-reports/
+sec_cik: "0001123799"
+known_links: []

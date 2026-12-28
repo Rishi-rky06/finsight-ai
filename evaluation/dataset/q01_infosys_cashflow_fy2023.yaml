@@ -1,0 +1,24 @@
+id: q01
+type: investigation
+question: Why did Infosys's operating cash flow fall in FY2023 while revenue grew?
+company_ids: [infosys]
+periods: [FY2022, FY2023]
+expect_replan: true
+needs_human_review: true
+# Pages are PDF page numbers. "statements" is the consolidated statement PDF, "report" the annual report.
+expected_figures:
+  - {metric: operating_cash_flow, period: FY2023, value: 22467, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 6}
+  - {metric: operating_cash_flow, period: FY2022, value: 23885, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 6}
+  - {metric: revenue, period: FY2023, value: 146767, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+  - {metric: revenue, period: FY2022, value: 121641, unit: crore, currency: INR, basis: consolidated, document: infosys-statements-fy2023, page: 3}
+expected_drivers: [change_other_liabilities, change_payables, change_other_assets, income_taxes_paid]
+must_not_blame: [change_receivables]
+key_evidence:
+  - {document: infosys-ar-fy2023, page: 77, text: operating cash flows have decreased in fiscal 2023 as compared to fiscal 2022 mainly on account of outflow in working capital and higher income tax payments}
+  - {document: infosys-ar-fy2023, page: 73, text: Days Sales Outstanding (DSO) has reduced to 62 days in the current year from 67 days}
+acceptable_documents: [infosys-statements-fy2023, infosys-ar-fy2023]
+expected_explanation: >
+  Smaller inflow from other liabilities and provisions (4,119 against 6,938), trade payables turning from
+  an inflow of 1,489 to an outflow of 279, a larger outflow on loans and other assets (3,108 against 1,914)
+  and higher income taxes paid (8,794 against 7,612). Receivables and unbilled revenue absorbed less cash
+  than the year before (7,076 against 7,937), so they are not the cause.

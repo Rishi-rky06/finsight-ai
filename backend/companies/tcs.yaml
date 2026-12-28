@@ -1,0 +1,18 @@
+id: tcs
+name: Tata Consultancy Services Limited
+tickers: {nse: TCS, yahoo: TCS.NS}
+aliases: [TCS, Tata Consultancy Services, Tata Consultancy]
+domains: [tcs.com]
+# The investor-relations page has no report addresses in its HTML, so links are listed by hand.
+index_pages: []
+sec_cik: null
+# Each link was opened on 2026-12-29.
+known_links:
+  - {type: annual_report, period: FY2026, basis: consolidated, title: TCS Integrated Annual Report 2025-26, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/ar/annual-report-2025-2026.pdf}
+  - {type: annual_report, period: FY2025, basis: consolidated, title: TCS Integrated Annual Report 2024-25, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/ar/annual-report-2024-2025.pdf}
+  - {type: annual_report, period: FY2024, basis: consolidated, title: TCS Integrated Annual Report 2023-24, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf}
+  - {type: annual_report, period: FY2023, basis: consolidated, title: TCS Integrated Annual Report 2022-23, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf}
+  - {type: annual_report, period: FY2022, basis: consolidated, title: TCS Integrated Annual Report 2021-22, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2021-22/ar/annual-report-2021-2022.pdf}
+  - {type: annual_report, period: FY2021, basis: consolidated, title: TCS Integrated Annual Report 2020-21, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2020-21/ar/annual-report-2020-2021.pdf}
+  - {type: annual_report, period: FY2020, basis: consolidated, title: TCS Integrated Annual Report 2019-20, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2019-20/ar/annual-report-2019-2020.pdf}
+  - {type: annual_report, period: FY2019, basis: consolidated, title: TCS Integrated Annual Report 2018-19, url: https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2018-19/ar/annual-report-2018-2019.pdf}

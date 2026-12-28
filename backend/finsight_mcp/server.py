@@ -16,10 +16,12 @@ from finsight.db import connect
 from finsight.schemas import FinancialFact
 from finsight_mcp.analysis import metrics
 from finsight_mcp.analysis.anomalies import detect
-from finsight_mcp.companies import find_company, load_companies
+from finsight_mcp.companies import find_company, get_company, load_companies
 from finsight_mcp.documents.cache import Cache
-from finsight_mcp.results import Calculation, CompanyInfo, ToolOutput
+from finsight_mcp.results import Calculation, CompanyInfo, Passage, ToolOutput
+from finsight_mcp.sources.filings import Filings, web_passages
 from finsight_mcp.statements import clean_periods, statement_groups
+from finsight_mcp.web import search as web
 from finsight_mcp.web.safe_fetch import FetchError
 
 BasisArg = Literal["consolidated", "standalone"]
@@ -41,6 +43,7 @@ def build_server(settings: ToolSettings, db: AsyncDatabase) -> MCPServer:
     server = MCPServer("finsight-research", log_level="WARNING",
                        instructions="Financial statements, filings and metrics for Infosys, TCS and Wipro.")
     cache = Cache(settings.cache_dir, settings.cache_max_bytes)
+    filings = Filings(db, settings, cache)
 
     async def sets_for(company_ids: list[str], periods: list[str], basis: str) -> tuple[list[list[FinancialFact]], list[str]]:
         found, notes = [], []
@@ -105,6 +108,58 @@ def build_server(settings: ToolSettings, db: AsyncDatabase) -> MCPServer:
                 out.calculations += calcs
         return out
 
+    @server.tool()
+    @readable_errors
+    async def discover_documents(company_ids: list[str], periods: list[str] | None = None, query: str = "",
+                                 basis: BasisArg = "consolidated") -> ToolOutput:
+        """List ranked filings for a company and years, with the reason each was chosen or skipped. Downloads nothing."""
+        out = ToolOutput()
+        for company_id in dict.fromkeys(company_ids):
+            _, considered, notes = await filings.choose(get_company(company_id), clean_periods(periods), query, "narrative", basis)
+            out.documents += considered
+            out.notes += notes
+        return out
+
+    @server.tool()
+    @readable_errors
+    async def research_filings(query: str, company_ids: list[str], periods: list[str] | None = None,
+                               basis: BasisArg = "consolidated", doc_types: list[str] | None = None) -> ToolOutput:
+        """Find management commentary: picks the best 1 to 3 filings, reads them and returns the passages that match the query, with page numbers."""
+        return await filings.research(query, list(dict.fromkeys(company_ids))[:3], clean_periods(periods), basis, doc_types)
+
+    @server.tool()
+    @readable_errors
+    async def search_document(document_id: str, query: str) -> ToolOutput:
+        """Search one known filing for a question."""
+        return await filings.search_one(document_id, query)
+
+    @server.tool()
+    @readable_errors
+    async def read_pages(document_id: str, start_page: int, end_page: int | None = None) -> ToolOutput:
+        """Read up to 3 pages of a known filing, by PDF page number."""
+        return await filings.read_pages(document_id, start_page, end_page or start_page)
+
+    @server.tool()
+    @readable_errors
+    async def extract_financial_tables(document_id: str | None = None, company_ids: list[str] | None = None,
+                                       periods: list[str] | None = None, basis: BasisArg = "consolidated") -> ToolOutput:
+        """Read the balance sheet, profit and loss and every cash flow line from the official filing as checked figures, with calculations. Give company_ids and periods, or a document_id."""
+        return await filings.extract_tables(document_id, company_ids, clean_periods(periods), basis)
+
+    @server.tool()
+    @readable_errors
+    async def web_search(query: str, company_ids: list[str] | None = None) -> ToolOutput:
+        """Search the web for recent developments. Returns titles, addresses and short extracts."""
+        hits = await web.web_search(query, settings.tavily_api_key)
+        company = company_ids[0] if company_ids and len(company_ids) == 1 else None
+        return ToolOutput(passages=[Passage(document_id=None, page=None, company_id=company, **h) for h in hits])
+
+    @server.tool()
+    @readable_errors
+    async def fetch_webpage(url: str, query: str = "") -> ToolOutput:
+        """Read one web page as clean text with its publication date."""
+        return ToolOutput(passages=web_passages(await web.fetch_webpage(url, cache), query))
+
     return server
 
 
@@ -115,6 +170,7 @@ def main() -> None:
     # stdout carries the protocol, so every log line goes to stderr.
     structlog.configure(logger_factory=structlog.PrintLoggerFactory(sys.stderr))
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
+    logging.getLogger("bm25s").setLevel(logging.WARNING)
     settings = ToolSettings()
     _, db = connect(settings)
     build_server(settings, db).run("stdio")

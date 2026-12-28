@@ -21,3 +21,13 @@
 - Done when: MCP Inspector (`--cli --method tools/list`) lists the four tools. On live EDGAR data `detect_anomalies` flags Infosys FY2023 `revenue_up_cash_down`, with operating cash flow growth of -14.7% in USD.
 - The MCP child process gets a hand-picked environment without LLM keys (tested).
 - pytest: `54 passed in 12.64s`; ruff clean; mypy clean for these files.
+
+## Phase 3: document intelligence
+- Works: all 11 MCP tools; discovery, ranking with reasons, registry, cache, BM25 search, checked statement tables.
+- Done when, all three met on live sites (2026-12-29):
+  - Right page for **10 of 10** questions on the full Infosys FY2023 annual report (`pytest -m live tests/integration/test_live_search.py`).
+  - FY2023 consolidated operating cash flow extracted as 22,467 crore (FY2022: 23,885) from `infosys-statements-fy2023` page 6.
+  - A second identical run downloads 0 files (0.6 s against 41 s).
+- Statement tables were checked on 14 real filings (Infosys FY2022-26, TCS FY2023/24/26, Wipro FY2023/25/26). All reconcile except **Wipro FY2026**, whose wrapped labels fail the checks, so it is refused and EDGAR rupee figures are used.
+- Web search is tested only with a faked Tavily reply, because there is no key.
+- ruff and mypy clean; pytest: `81 passed`.

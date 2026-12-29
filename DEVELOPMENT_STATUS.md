@@ -135,11 +135,11 @@ Approved by the user. Plan: `docs/INVESTIGATOR_PLAN.md`. No live model call was 
 - The browser tests now use the built app, because Vite refuses a second dev server for the same project.
 
 ## Tests with real models (2026-12-29)
-- Allowed: 192 calls. Used: 128 attempts, retries included (28 for new question types, 100 for the evaluation).
+- First permission: 192 calls, 128 used (28 for new question types, 100 for the evaluation). Second: 120 calls, 108 used for the second evaluation. Retries are included.
 - **ITC one-off question:** right first time. **Titan case:** right on the figures; its annual report was not found.
 - **Tata Steel challenge:** bad news stood under "Evidence for your view". Fixed with an own prompt and fields for each side. Only the writing step was repeated.
 - **Infosys plans:** no plan found at first. The search returned share-option and accounting notes, and an exact quote failed where the PDF mixes two columns. Fixed. It now finds one plan (45% women by 2030) and checks it against FY2026. "Partly done" is the model's word and is generous: 39.4% then, 39.5% now.
 - **Lost note fixed:** "No filing found" was removed from reports when Yahoo figures existed.
-- **Evaluation baseline:** 20 of 20 finished, 5 of 9 targets met, 4 missed (figures, passage recall, drivers, traps). See `docs/EVALUATION.md`.
+- **Evaluation:** first run 5 of 9 targets met. After three fixes 7 of 9; passage recall (2 of 4) and drivers (3 of 10) are still missed. See `docs/EVALUATION.md`.
 - **Not done:** the repeat run, the ablations, a review of the answers by a person, and questions on companies outside IT.
-- **Known faults found, not fixed:** Infosys answers in dollars for some years; q15 and q20 as described there; the evaluation runner says "no quota left" for any provider failure.
+- **Known faults, not fixed:** the operating margin depends on the source (Wipro FY2023: 15.4% or 14.9%); a "which company" question may show both figures without naming the answer; some sentences string figures together.

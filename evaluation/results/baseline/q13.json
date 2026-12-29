@@ -1,0 +1,2615 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.7",
+ "git_commit": "27377db",
+ "date": "2026-12-29",
+ "id": "q13",
+ "type": "comparison",
+ "question": "Compare revenue growth at TCS, Infosys and Wipro in FY2023",
+ "status": "done",
+ "scores": {
+  "figures": [
+   6,
+   6
+  ],
+  "citations": null,
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 6355,
+ "seconds": 17.4,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "Compare revenue growth at TCS, Infosys and Wipro in FY2023",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "Infosys achieved the highest revenue growth at 20.7% [1], followed by TCS at 17.6% [2] and Wipro at 14.4% [3] in FY2023."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Infosys achieved the highest revenue growth at 20.7% [1], followed by TCS at 17.6% [2] and Wipro at 14.4% [3] in FY2023.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2022",
+     "FY2023"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹121,641 crore",
+        "n": 4
+       },
+       {
+        "text": "₹146,767 crore",
+        "n": 5
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹191,754 crore",
+        "n": 6
+       },
+       {
+        "text": "₹225,458 crore",
+        "n": 7
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹79,093.4 crore",
+        "n": 8
+       },
+       {
+        "text": "₹90,487.6 crore",
+        "n": 9
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹22,146 crore",
+        "n": 10
+       },
+       {
+        "text": "₹24,108 crore",
+        "n": 11
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹38,449 crore",
+        "n": 12
+       },
+       {
+        "text": "₹42,303 crore",
+        "n": 13
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹12,243.4 crore",
+        "n": 14
+       },
+       {
+        "text": "₹11,366.5 crore",
+        "n": 15
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹23,885 crore",
+        "n": 16
+       },
+       {
+        "text": "₹22,467 crore",
+        "n": 17
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹39,949 crore",
+        "n": 18
+       },
+       {
+        "text": "₹41,965 crore",
+        "n": 19
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹11,079.7 crore",
+        "n": 20
+       },
+       {
+        "text": "₹13,060.1 crore",
+        "n": 21
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹21,724 crore",
+        "n": 22
+       },
+       {
+        "text": "₹19,888 crore",
+        "n": 23
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹37,466 crore",
+        "n": 24
+       },
+       {
+        "text": "₹39,433 crore",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹9,064 crore",
+        "n": 26
+       },
+       {
+        "text": "₹11,577 crore",
+        "n": 27
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Revenue growth",
+      "cells": [
+       null,
+       {
+        "text": "20.7%",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Revenue growth",
+      "cells": [
+       null,
+       {
+        "text": "17.6%",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Revenue growth",
+      "cells": [
+       null,
+       {
+        "text": "14.4%",
+        "n": 3
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit growth",
+      "cells": [
+       null,
+       {
+        "text": "8.9%",
+        "n": 28
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit growth",
+      "cells": [
+       null,
+       {
+        "text": "10.0%",
+        "n": 29
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit growth",
+      "cells": [
+       null,
+       {
+        "text": "-7.2%",
+        "n": 30
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow growth",
+      "cells": [
+       null,
+       {
+        "text": "-5.9%",
+        "n": 31
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow growth",
+      "cells": [
+       null,
+       {
+        "text": "5.0%",
+        "n": 32
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow growth",
+      "cells": [
+       null,
+       {
+        "text": "17.9%",
+        "n": 33
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "23.0%",
+        "n": 34
+       },
+       {
+        "text": "21.1%",
+        "n": 35
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "25.3%",
+        "n": 36
+       },
+       {
+        "text": "24.1%",
+        "n": 37
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "17.2%",
+        "n": 38
+       },
+       {
+        "text": "14.9%",
+        "n": 39
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "18.2%",
+        "n": 40
+       },
+       {
+        "text": "16.4%",
+        "n": 41
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "20.1%",
+        "n": 42
+       },
+       {
+        "text": "18.8%",
+        "n": 43
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "15.5%",
+        "n": 44
+       },
+       {
+        "text": "12.6%",
+        "n": 45
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "1.079x",
+        "n": 46
+       },
+       {
+        "text": "0.932x",
+        "n": 47
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "1.039x",
+        "n": 48
+       },
+       {
+        "text": "0.992x",
+        "n": 49
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "0.905x",
+        "n": 50
+       },
+       {
+        "text": "1.149x",
+        "n": 51
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "68 days",
+        "n": 52
+       },
+       {
+        "text": "63 days",
+        "n": 53
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "65 days",
+        "n": 54
+       },
+       {
+        "text": "66 days",
+        "n": 55
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "53 days",
+        "n": 56
+       },
+       {
+        "text": "51 days",
+        "n": 57
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "29.2%",
+        "n": 58
+       },
+       {
+        "text": "31.8%",
+        "n": 59
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "42.8%",
+        "n": 60
+       },
+       {
+        "text": "46.4%",
+        "n": 61
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "18.7%",
+        "n": 62
+       },
+       {
+        "text": "14.6%",
+        "n": 63
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.07x",
+        "n": 64
+       },
+       {
+        "text": "0.11x",
+        "n": 65
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.09x",
+        "n": 66
+       },
+       {
+        "text": "0.08x",
+        "n": 67
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.27x",
+        "n": 68
+       },
+       {
+        "text": "0.22x",
+        "n": 69
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "infosys",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2022",
+      "operating_cash_flow": 23885.0,
+      "revenue": 121641.0
+     },
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 22467.0,
+      "revenue": 146767.0
+     }
+    ]
+   },
+   {
+    "kind": "trend",
+    "company": "tcs",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2022",
+      "operating_cash_flow": 39949.0,
+      "revenue": 191754.0
+     },
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 41965.0,
+      "revenue": 225458.0
+     }
+    ]
+   },
+   {
+    "kind": "trend",
+    "company": "wipro",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2022",
+      "operating_cash_flow": 11079.7,
+      "revenue": 79093.4
+     },
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 13060.1,
+      "revenue": 90487.6
+     }
+    ]
+   }
+  ],
+  "contradictions": [
+   "Receivables and unbilled revenue FY2023: -₹98.5 crore [70] against -₹38.1 crore [71]. The first is used, because its source is more authoritative or more recent."
+  ],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "infosys",
+    "name": "Infosys",
+    "level": "filing",
+    "text": "Company filing read"
+   },
+   {
+    "company": "tcs",
+    "name": "TCS",
+    "level": "filing",
+    "text": "Company filing read"
+   },
+   {
+    "company": "wipro",
+    "name": "Wipro",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "C118",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "20.7%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F213",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F212",
+      "text": "Revenue FY2022: ₹121,641 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "ref": "C12",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "17.6%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F43",
+      "text": "Revenue FY2022: ₹191,754 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "ref": "C206",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "14.4%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F361",
+      "text": "Revenue FY2023: ₹90,487.6 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F360",
+      "text": "Revenue FY2022: ₹79,093.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "ref": "F212",
+    "kind": "fact",
+    "title": "Infosys statements FY2023, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "₹121,641 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "121641 crore"
+   },
+   {
+    "n": 5,
+    "ref": "F213",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹146,767 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "146767 crore"
+   },
+   {
+    "n": 6,
+    "ref": "F43",
+    "kind": "fact",
+    "title": "TCS annual report FY2023, page 191",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191",
+    "page": 191,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "₹191,754 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "191754 crore"
+   },
+   {
+    "n": 7,
+    "ref": "F44",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹225,458 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "225458 crore"
+   },
+   {
+    "n": 8,
+    "ref": "F360",
+    "kind": "fact",
+    "title": "Wipro annual report FY2023, page 234",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234",
+    "page": 234,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "₹79,093.4 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "790934 million"
+   },
+   {
+    "n": 9,
+    "ref": "F361",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹90,487.6 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "904876 million"
+   },
+   {
+    "n": 10,
+    "ref": "F206",
+    "kind": "fact",
+    "title": "Infosys statements FY2023, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "₹22,146 crore",
+    "metric": "Net profit",
+    "label": "profit for the period",
+    "basis": "consolidated",
+    "printed_as": "22146 crore"
+   },
+   {
+    "n": 11,
+    "ref": "F207",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹24,108 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "24108 crore"
+   },
+   {
+    "n": 12,
+    "ref": "F37",
+    "kind": "fact",
+    "title": "TCS annual report FY2023, page 191",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191",
+    "page": 191,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "₹38,449 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "38449 crore"
+   },
+   {
+    "n": 13,
+    "ref": "F38",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹42,303 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "42303 crore"
+   },
+   {
+    "n": 14,
+    "ref": "F352",
+    "kind": "fact",
+    "title": "Wipro annual report FY2023, page 234",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234",
+    "page": 234,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "₹12,243.4 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "122434 million"
+   },
+   {
+    "n": 15,
+    "ref": "F353",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹11,366.5 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "113665 million"
+   },
+   {
+    "n": 16,
+    "ref": "F238",
+    "kind": "fact",
+    "title": "Infosys statements FY2023, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "₹23,885 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "23885 crore"
+   },
+   {
+    "n": 17,
+    "ref": "F239",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹22,467 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "22467 crore"
+   },
+   {
+    "n": 18,
+    "ref": "F79",
+    "kind": "fact",
+    "title": "TCS annual report FY2023, page 194",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194",
+    "page": 194,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "₹39,949 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "39949 crore"
+   },
+   {
+    "n": 19,
+    "ref": "F80",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹41,965 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "41965 crore"
+   },
+   {
+    "n": 20,
+    "ref": "F392",
+    "kind": "fact",
+    "title": "Wipro annual report FY2023, page 238",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=238",
+    "page": 238,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "₹11,079.7 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "110797 million"
+   },
+   {
+    "n": 21,
+    "ref": "F393",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹13,060.1 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "130601 million"
+   },
+   {
+    "n": 22,
+    "ref": "C110",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "₹21,724 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F238",
+      "text": "Operating cash flow FY2022: ₹23,885 crore",
+      "title": "Infosys statements FY2023, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F216",
+      "text": "Capex FY2022: -₹2,161 crore",
+      "title": "Infosys statements FY2023, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "ref": "C124",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹19,888 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F239",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F217",
+      "text": "Capex FY2023: -₹2,579 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "ref": "C3",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "₹37,466 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F79",
+      "text": "Operating cash flow FY2022: ₹39,949 crore",
+      "title": "TCS annual report FY2023, page 194",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194"
+     },
+     {
+      "ref": "F49",
+      "text": "Capex FY2022: -₹2,483 crore",
+      "title": "TCS annual report FY2023, page 194",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "ref": "C19",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹39,433 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F50",
+      "text": "Capex FY2023: -₹2,532 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "ref": "C197",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "₹9,064 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F392",
+      "text": "Operating cash flow FY2022: ₹11,079.7 crore",
+      "title": "Wipro annual report FY2023, page 238",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=238"
+     },
+     {
+      "ref": "F366",
+      "text": "Capex FY2022: -₹2,015.3 crore",
+      "title": "Wipro annual report FY2023, page 238",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=238"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "ref": "C213",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹11,577 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F393",
+      "text": "Operating cash flow FY2023: ₹13,060.1 crore",
+      "title": "Wipro annual report FY2024, page 251",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251"
+     },
+     {
+      "ref": "F367",
+      "text": "Capex FY2023: -₹1,483.4 crore",
+      "title": "Wipro annual report FY2024, page 251",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "ref": "C119",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "8.9%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F207",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F206",
+      "text": "Net profit FY2022: ₹22,146 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "ref": "C13",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "10.0%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F37",
+      "text": "Net profit FY2022: ₹38,449 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "ref": "C207",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-7.2%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F353",
+      "text": "Net profit FY2023: ₹11,366.5 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F352",
+      "text": "Net profit FY2022: ₹12,243.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 31,
+    "ref": "C120",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "-5.9%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F239",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F238",
+      "text": "Operating cash flow FY2022: ₹23,885 crore",
+      "title": "Infosys statements FY2023, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 32,
+    "ref": "C14",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "5.0%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F79",
+      "text": "Operating cash flow FY2022: ₹39,949 crore",
+      "title": "TCS annual report FY2023, page 194",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194"
+     }
+    ]
+   },
+   {
+    "n": 33,
+    "ref": "C208",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "17.9%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F393",
+      "text": "Operating cash flow FY2023: ₹13,060.1 crore",
+      "title": "Wipro annual report FY2024, page 251",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251"
+     },
+     {
+      "ref": "F392",
+      "text": "Operating cash flow FY2022: ₹11,079.7 crore",
+      "title": "Wipro annual report FY2023, page 238",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=238"
+     }
+    ]
+   },
+   {
+    "n": 34,
+    "ref": "C108",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "23.0%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F210",
+      "text": "Profit before tax FY2022: ₹30,110 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F204",
+      "text": "Finance cost FY2022: ₹200 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F208",
+      "text": "Other income FY2022: ₹2,295 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F212",
+      "text": "Revenue FY2022: ₹121,641 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 35,
+    "ref": "C122",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "21.1%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F211",
+      "text": "Profit before tax FY2023: ₹33,322 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F205",
+      "text": "Finance cost FY2023: ₹284 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F209",
+      "text": "Other income FY2023: ₹2,701 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F213",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 36,
+    "ref": "C1",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "25.3%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F41",
+      "text": "Profit before tax FY2022: ₹51,687 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     },
+     {
+      "ref": "F35",
+      "text": "Finance cost FY2022: ₹784 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     },
+     {
+      "ref": "F39",
+      "text": "Other income FY2022: ₹4,018 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     },
+     {
+      "ref": "F43",
+      "text": "Revenue FY2022: ₹191,754 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 37,
+    "ref": "C17",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "24.1%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F42",
+      "text": "Profit before tax FY2023: ₹56,907 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F36",
+      "text": "Finance cost FY2023: ₹779 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F40",
+      "text": "Other income FY2023: ₹3,449 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 38,
+    "ref": "C195",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "17.2%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F358",
+      "text": "Profit before tax FY2022: ₹15,140.8 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     },
+     {
+      "ref": "F350",
+      "text": "Finance cost FY2022: ₹532.5 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     },
+     {
+      "ref": "F354",
+      "text": "Other income FY2022: ₹2,061.2 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     },
+     {
+      "ref": "F360",
+      "text": "Revenue FY2022: ₹79,093.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 39,
+    "ref": "C211",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "14.9%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F359",
+      "text": "Profit before tax FY2023: ₹14,765.7 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F351",
+      "text": "Finance cost FY2023: ₹1,007.7 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F355",
+      "text": "Other income FY2023: ₹2,274.6 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F361",
+      "text": "Revenue FY2023: ₹90,487.6 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     }
+    ]
+   },
+   {
+    "n": 40,
+    "ref": "C109",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "18.2%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F206",
+      "text": "Net profit FY2022: ₹22,146 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F212",
+      "text": "Revenue FY2022: ₹121,641 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 41,
+    "ref": "C123",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "16.4%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F207",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F213",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 42,
+    "ref": "C2",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "20.1%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F37",
+      "text": "Net profit FY2022: ₹38,449 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     },
+     {
+      "ref": "F43",
+      "text": "Revenue FY2022: ₹191,754 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 43,
+    "ref": "C18",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "18.8%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 44,
+    "ref": "C196",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "15.5%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F352",
+      "text": "Net profit FY2022: ₹12,243.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     },
+     {
+      "ref": "F360",
+      "text": "Revenue FY2022: ₹79,093.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 45,
+    "ref": "C212",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "12.6%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F353",
+      "text": "Net profit FY2023: ₹11,366.5 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F361",
+      "text": "Revenue FY2023: ₹90,487.6 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     }
+    ]
+   },
+   {
+    "n": 46,
+    "ref": "C111",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "1.079x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F238",
+      "text": "Operating cash flow FY2022: ₹23,885 crore",
+      "title": "Infosys statements FY2023, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F206",
+      "text": "Net profit FY2022: ₹22,146 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 47,
+    "ref": "C125",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "0.932x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F239",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F207",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 48,
+    "ref": "C4",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "1.039x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F79",
+      "text": "Operating cash flow FY2022: ₹39,949 crore",
+      "title": "TCS annual report FY2023, page 194",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194"
+     },
+     {
+      "ref": "F37",
+      "text": "Net profit FY2022: ₹38,449 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 49,
+    "ref": "C20",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "0.992x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 50,
+    "ref": "C198",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "0.905x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F392",
+      "text": "Operating cash flow FY2022: ₹11,079.7 crore",
+      "title": "Wipro annual report FY2023, page 238",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=238"
+     },
+     {
+      "ref": "F352",
+      "text": "Net profit FY2022: ₹12,243.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 51,
+    "ref": "C214",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "1.149x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F393",
+      "text": "Operating cash flow FY2023: ₹13,060.1 crore",
+      "title": "Wipro annual report FY2024, page 251",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251"
+     },
+     {
+      "ref": "F353",
+      "text": "Net profit FY2023: ₹11,366.5 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     }
+    ]
+   },
+   {
+    "n": 52,
+    "ref": "C112",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "68 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F196",
+      "text": "Trade receivables FY2022: ₹22,698 crore",
+      "title": "Infosys statements FY2023, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F212",
+      "text": "Revenue FY2022: ₹121,641 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 53,
+    "ref": "C126",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "63 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F197",
+      "text": "Trade receivables FY2023: ₹25,424 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F213",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 54,
+    "ref": "C5",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "65 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F25",
+      "text": "Trade receivables FY2022: ₹34,074 crore",
+      "title": "TCS annual report FY2023, page 190",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=190"
+     },
+     {
+      "ref": "F43",
+      "text": "Revenue FY2022: ₹191,754 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 55,
+    "ref": "C21",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "66 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F26",
+      "text": "Trade receivables FY2023: ₹41,049 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 56,
+    "ref": "C199",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "53 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F324",
+      "text": "Trade receivables FY2022: ₹11,521.9 crore",
+      "title": "Wipro annual report FY2023, page 232",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=232"
+     },
+     {
+      "ref": "F360",
+      "text": "Revenue FY2022: ₹79,093.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     }
+    ]
+   },
+   {
+    "n": 57,
+    "ref": "C215",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "51 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F325",
+      "text": "Trade receivables FY2023: ₹12,635 crore",
+      "title": "Wipro annual report FY2024, page 245",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=245"
+     },
+     {
+      "ref": "F361",
+      "text": "Revenue FY2023: ₹90,487.6 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     }
+    ]
+   },
+   {
+    "n": 58,
+    "ref": "C115",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "29.2%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F206",
+      "text": "Net profit FY2022: ₹22,146 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F192",
+      "text": "Total equity FY2022: ₹75,736 crore",
+      "title": "Infosys statements FY2023, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 59,
+    "ref": "C129",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "31.8%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F207",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F193",
+      "text": "Total equity FY2023: ₹75,795 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 60,
+    "ref": "C9",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "42.8%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F37",
+      "text": "Net profit FY2022: ₹38,449 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     },
+     {
+      "ref": "F21",
+      "text": "Total equity FY2022: ₹89,846 crore",
+      "title": "TCS annual report FY2023, page 190",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=190"
+     }
+    ]
+   },
+   {
+    "n": 61,
+    "ref": "C25",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "46.4%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F22",
+      "text": "Total equity FY2023: ₹91,206 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 62,
+    "ref": "C203",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "18.7%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F352",
+      "text": "Net profit FY2022: ₹12,243.4 crore",
+      "title": "Wipro annual report FY2023, page 234",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=234"
+     },
+     {
+      "ref": "F322",
+      "text": "Total equity FY2022: ₹65,454.5 crore",
+      "title": "Wipro annual report FY2023, page 232",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=232"
+     }
+    ]
+   },
+   {
+    "n": 63,
+    "ref": "C219",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "14.6%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F353",
+      "text": "Net profit FY2023: ₹11,366.5 crore",
+      "title": "Wipro annual report FY2024, page 247",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247"
+     },
+     {
+      "ref": "F323",
+      "text": "Total equity FY2023: ₹77,726.8 crore",
+      "title": "Wipro annual report FY2024, page 245",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=245"
+     }
+    ]
+   },
+   {
+    "n": 64,
+    "ref": "C117",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2022",
+    "value": "0.07x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F192",
+      "text": "Total equity FY2022: ₹75,736 crore",
+      "title": "Infosys statements FY2023, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F182",
+      "text": "Lease liabilities current FY2022: ₹872 crore",
+      "title": "Infosys statements FY2023, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F184",
+      "text": "Lease liabilities noncurrent FY2022: ₹4,602 crore",
+      "title": "Infosys statements FY2023, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 65,
+    "ref": "C131",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "0.11x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F193",
+      "text": "Total equity FY2023: ₹75,795 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F183",
+      "text": "Lease liabilities current FY2023: ₹1,242 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F185",
+      "text": "Lease liabilities noncurrent FY2023: ₹7,057 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 66,
+    "ref": "C11",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2022",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F21",
+      "text": "Total equity FY2022: ₹89,846 crore",
+      "title": "TCS annual report FY2023, page 190",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=190"
+     },
+     {
+      "ref": "F11",
+      "text": "Lease liabilities current FY2022: ₹1,450 crore",
+      "title": "TCS annual report FY2023, page 190",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=190"
+     },
+     {
+      "ref": "F13",
+      "text": "Lease liabilities noncurrent FY2022: ₹6,368 crore",
+      "title": "TCS annual report FY2023, page 190",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=190"
+     }
+    ]
+   },
+   {
+    "n": 67,
+    "ref": "C27",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "0.08x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F22",
+      "text": "Total equity FY2023: ₹91,206 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F12",
+      "text": "Lease liabilities current FY2023: ₹1,485 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F14",
+      "text": "Lease liabilities noncurrent FY2023: ₹6,203 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 68,
+    "ref": "C205",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2022",
+    "value": "0.27x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F322",
+      "text": "Total equity FY2022: ₹65,454.5 crore",
+      "title": "Wipro annual report FY2023, page 232",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=232"
+     },
+     {
+      "ref": "F328",
+      "text": "Borrowings current FY2022: ₹9,523.3 crore",
+      "title": "Wipro annual report FY2023, page 233",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=233"
+     },
+     {
+      "ref": "F330",
+      "text": "Borrowings noncurrent FY2022: ₹5,646.3 crore",
+      "title": "Wipro annual report FY2023, page 233",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=233"
+     },
+     {
+      "ref": "F336",
+      "text": "Lease liabilities current FY2022: ₹905.6 crore",
+      "title": "Wipro annual report FY2023, page 233",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=233"
+     },
+     {
+      "ref": "F338",
+      "text": "Lease liabilities noncurrent FY2022: ₹1,517.7 crore",
+      "title": "Wipro annual report FY2023, page 233",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2022-2023/integrated-annual-report-2022-23.pdf#page=233"
+     }
+    ]
+   },
+   {
+    "n": 69,
+    "ref": "C221",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "0.22x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F323",
+      "text": "Total equity FY2023: ₹77,726.8 crore",
+      "title": "Wipro annual report FY2024, page 245",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=245"
+     },
+     {
+      "ref": "F329",
+      "text": "Borrowings current FY2023: ₹8,882.1 crore",
+      "title": "Wipro annual report FY2024, page 246",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=246"
+     },
+     {
+      "ref": "F331",
+      "text": "Borrowings noncurrent FY2023: ₹6,127.2 crore",
+      "title": "Wipro annual report FY2024, page 246",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=246"
+     },
+     {
+      "ref": "F337",
+      "text": "Lease liabilities current FY2023: ₹862 crore",
+      "title": "Wipro annual report FY2024, page 246",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=246"
+     },
+     {
+      "ref": "F339",
+      "text": "Lease liabilities noncurrent FY2023: ₹1,595.3 crore",
+      "title": "Wipro annual report FY2024, page 246",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=246"
+     }
+    ]
+   },
+   {
+    "n": 70,
+    "ref": "F385",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹98.5 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "-985 million"
+   },
+   {
+    "n": 71,
+    "ref": "F294",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹38.1 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "-381000000 INR"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

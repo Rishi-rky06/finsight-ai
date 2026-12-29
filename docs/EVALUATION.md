@@ -1,8 +1,27 @@
 # Evaluation
 
-**Status: the 20-question baseline was run on 2026-12-29. The repeat and the four ablations have not been run.** Results: [SUMMARY.md](../evaluation/results/SUMMARY.md), one file per question in `evaluation/results/baseline/`.
+**Status: the 20 questions were run twice on 2026-12-29, before and after three fixes. The repeat and the four ablations have not been run.** Results: [SUMMARY.md](../evaluation/results/SUMMARY.md), one file per question.
 
-## What the misses were
+## Second run, after the fixes
+
+7 of 9 targets met, against 5 in the first run. It made 108 model attempts, retries included, and paused twice at q15 because the model did not answer.
+
+| Fix | Result |
+| --- | --- |
+| Rupee filing is read for a single company too | q03, q05 and q08 now have the expected figures |
+| No unrelated figure in a "nothing found" sentence, and such a claim is not called an interpretation | q20 now counts as handled. The label change affects the score directly |
+| Cash conversion keeps a third decimal | Partly solved: q15 shows 0.962x and 0.96x, but still does not name TCS as the answer |
+
+Still missed: drivers 3 of 10 and passage recall 2 of 4, for the same reasons as below. In q10 no claim survived the checks, so its driver score fell from 1 to 0, although the report text names receivables.
+
+Found by reading the answers, not by the scores:
+
+- Wipro's operating margin for FY2023 was 15.4% in the first run and 14.9% in the second. With SEC data the company's own operating profit is used, which matches the 15.4% it states. With the annual report the app works it out as profit before tax + finance cost - other income, which gives another figure.
+- Some sentences read badly, for example in q01 and q14, where figures are put one after another.
+
+The files are in `evaluation/results/before_fixes/` and `evaluation/results/baseline/`. The scoring functions and expected answers are the same for both.
+
+## What the misses of the first run were
 
 | Metric | Result | Cause |
 | --- | --- | --- |

@@ -1,0 +1,251 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.7",
+ "git_commit": "27377db",
+ "date": "2026-12-29",
+ "id": "q03",
+ "type": "overview",
+ "question": "What was Infosys's consolidated revenue in FY2025?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   1,
+   1
+  ],
+  "citations": null,
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 6162,
+ "seconds": 40.8,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "What was Infosys's consolidated revenue in FY2025?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "Infosys's consolidated revenue in FY2025 was ₹162,990 crore [1]. This compares to the revenue in FY2024 of ₹153,670 crore [2]."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Infosys's consolidated revenue in FY2025 was ₹162,990 crore [1].",
+    "label": "Verified fact",
+    "reason": null,
+    "refs": [
+     1
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024",
+     "FY2025"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹153,670 crore",
+        "n": 2
+       },
+       {
+        "text": "₹162,990 crore",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹26,248 crore",
+        "n": 3
+       },
+       {
+        "text": "₹26,750 crore",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹25,210 crore",
+        "n": 5
+       },
+       {
+        "text": "₹35,694 crore",
+        "n": 6
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "infosys",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 25210.0,
+      "revenue": 153670.0
+     },
+     {
+      "period": "FY2025",
+      "operating_cash_flow": 35694.0,
+      "revenue": 162990.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "infosys",
+    "name": "Infosys",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "F2",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹162,990 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "162990 crore"
+   },
+   {
+    "n": 2,
+    "ref": "F1",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹153,670 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "153670 crore"
+   },
+   {
+    "n": 3,
+    "ref": "F55",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹26,248 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26248 crore"
+   },
+   {
+    "n": 4,
+    "ref": "F89",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹26,750 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26750 crore"
+   },
+   {
+    "n": 5,
+    "ref": "F70",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹25,210 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "25210 crore"
+   },
+   {
+    "n": 6,
+    "ref": "F104",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹35,694 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "35694 crore"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.7",
+ "git_commit": "27377db",
+ "date": "2026-12-29",
+ "id": "q19",
+ "type": "trap",
+ "question": "What was Infosys's operating cash flow in FY2035?",
+ "status": "done",
+ "scores": {
+  "figures": null,
+  "citations": null,
+  "supported": null,
+  "document": null,
+  "passage_recall": null,
+  "replanning": null,
+  "drivers": null,
+  "trap": [
+   1,
+   1
+  ],
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 2478,
+ "seconds": 11.6,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence found does not answer the question.",
+ "report": {
+  "question": "What was Infosys's operating cash flow in FY2035?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "The question is unresolved because operating cash flow data is missing from the filings and was not reported for the period."
+   }
+  ],
+  "claims": [],
+  "tables": [],
+  "charts": [],
+  "contradictions": [],
+  "unresolved": [
+   "What was Infosys's operating cash flow in FY2035?"
+  ],
+  "coverage": [],
+  "tests": [],
+  "limitations": [
+   "No consolidated statement figures found for Infosys Limited FY2035"
+  ],
+  "stop_reason": "The evidence found does not answer the question.",
+  "sources": [],
+  "audit": {
+   "rejected_claims": [
+    {
+     "text": "No consolidated statement figures were found for Infosys Limited for FY2035.",
+     "reasons": [
+      "no evidence was given"
+     ]
+    }
+   ],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

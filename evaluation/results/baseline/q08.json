@@ -1,0 +1,1822 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.7",
+ "git_commit": "27377db",
+ "date": "2026-12-29",
+ "id": "q08",
+ "type": "investigation",
+ "question": "Why did Infosys's operating cash flow rise so much in FY2025?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   2,
+   2
+  ],
+  "citations": [
+   1,
+   1
+  ],
+  "supported": [
+   3,
+   3
+  ],
+  "document": [
+   1,
+   1
+  ],
+  "passage_recall": null,
+  "replanning": [
+   0,
+   1
+  ],
+  "drivers": [
+   1,
+   2
+  ],
+  "trap": null,
+  "valid_json": [
+   4,
+   4
+  ]
+ },
+ "calls": 4,
+ "tokens": 9832,
+ "seconds": 37.8,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "Why did Infosys's operating cash flow rise so much in FY2025?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "Infosys operating cash flow increased significantly in FY2025 compared to FY2024 as shown by 41.6% [1] and ₹35,694 crore in FY2025 [2]. The company states that operating cash flows increased mainly due to higher net profit adjusted for non-cash items, better working capital management, and lower net income tax payments due to higher tax refunds [3]."
+   },
+   {
+    "title": "What changed and why",
+    "text": "Lower tax payments fits the figures as ₹3,629 crore in FY2025 [4] is large next to the change of ₹10,484 crore in FY2025 [5]. In order of size, the cash flow lines that added cash most were other liabilities and provisions ₹3,656 crore in FY2025 [6]; income taxes paid ₹3,629 crore in FY2025 [4]; tax expense added back ₹1,118 crore in FY2025 [7]; receivables and unbilled revenue ₹898 crore in FY2025 [8]."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Operating cash flow increased significantly in FY2025 compared to FY2024 as shown by 41.6% [1] and ₹35,694 crore in FY2025 [2].",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "The company states that operating cash flows increased mainly due to higher net profit adjusted for non-cash items, better working capital management, and lower net income tax payments due to higher tax refunds [3].",
+    "label": "Interpretation",
+    "reason": "The passage directly states that operating cash flows increased due to the mentioned factors.",
+    "refs": [
+     3
+    ]
+   },
+   {
+    "text": "Lower tax payments fits the figures as ₹3,629 crore in FY2025 [4] is large next to the change of ₹10,484 crore in FY2025 [5].",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     4,
+     5
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024",
+     "FY2025"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹153,670 crore",
+        "n": 11
+       },
+       {
+        "text": "₹162,990 crore",
+        "n": 12
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹26,248 crore",
+        "n": 13
+       },
+       {
+        "text": "₹26,750 crore",
+        "n": 14
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹25,210 crore",
+        "n": 15
+       },
+       {
+        "text": "₹35,694 crore",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹23,009 crore",
+        "n": 16
+       },
+       {
+        "text": "₹33,457 crore",
+        "n": 17
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Revenue growth",
+      "cells": [
+       {
+        "text": "4.7%",
+        "n": 18
+       },
+       {
+        "text": "6.1%",
+        "n": 19
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit growth",
+      "cells": [
+       {
+        "text": "8.9%",
+        "n": 20
+       },
+       {
+        "text": "1.9%",
+        "n": 21
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow growth",
+      "cells": [
+       {
+        "text": "12.2%",
+        "n": 22
+       },
+       {
+        "text": "41.6%",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "20.7%",
+        "n": 23
+       },
+       {
+        "text": "21.1%",
+        "n": 24
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "17.1%",
+        "n": 25
+       },
+       {
+        "text": "16.4%",
+        "n": 26
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "0.96x",
+        "n": 27
+       },
+       {
+        "text": "1.334x",
+        "n": 28
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "72 days",
+        "n": 29
+       },
+       {
+        "text": "70 days",
+        "n": 30
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "29.7%",
+        "n": 31
+       },
+       {
+        "text": "27.8%",
+        "n": 32
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.09x",
+        "n": 33
+       },
+       {
+        "text": "0.09x",
+        "n": 34
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What moved operating cash flow in FY2025",
+    "columns": [
+     "FY2024",
+     "FY2025",
+     "Effect on cash"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Trade payables",
+      "cells": [
+       {
+        "text": "₹91 crore",
+        "n": 35
+       },
+       {
+        "text": "₹176 crore",
+        "n": 36
+       },
+       {
+        "text": "₹85 crore",
+        "n": 10
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Depreciation added back",
+      "cells": [
+       {
+        "text": "₹4,678 crore",
+        "n": 37
+       },
+       {
+        "text": "₹4,812 crore",
+        "n": 38
+       },
+       {
+        "text": "₹134 crore",
+        "n": 39
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Loans and other assets",
+      "cells": [
+       {
+        "text": "-₹1,172 crore",
+        "n": 40
+       },
+       {
+        "text": "-₹1,024 crore",
+        "n": 41
+       },
+       {
+        "text": "₹148 crore",
+        "n": 42
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Profit for the year",
+      "cells": [
+       {
+        "text": "₹26,248 crore",
+        "n": 43
+       },
+       {
+        "text": "₹26,750 crore",
+        "n": 44
+       },
+       {
+        "text": "₹502 crore",
+        "n": 45
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Receivables and unbilled revenue",
+      "cells": [
+       {
+        "text": "-₹2,667 crore",
+        "n": 46
+       },
+       {
+        "text": "-₹1,769 crore",
+        "n": 47
+       },
+       {
+        "text": "₹898 crore",
+        "n": 8
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Tax expense added back",
+      "cells": [
+       {
+        "text": "₹9,740 crore",
+        "n": 48
+       },
+       {
+        "text": "₹10,858 crore",
+        "n": 49
+       },
+       {
+        "text": "₹1,118 crore",
+        "n": 7
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Income taxes paid",
+      "cells": [
+       {
+        "text": "-₹9,231 crore",
+        "n": 50
+       },
+       {
+        "text": "-₹5,602 crore",
+        "n": 51
+       },
+       {
+        "text": "₹3,629 crore",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Other liabilities and provisions",
+      "cells": [
+       {
+        "text": "-₹1,334 crore",
+        "n": 52
+       },
+       {
+        "text": "₹2,322 crore",
+        "n": 53
+       },
+       {
+        "text": "₹3,656 crore",
+        "n": 6
+       }
+      ]
+     }
+    ],
+    "note": "Main lines only, so the effects do not add up to the full change. A negative effect means less cash than the year before."
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "infosys",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 25210.0,
+      "revenue": 153670.0
+     },
+     {
+      "period": "FY2025",
+      "operating_cash_flow": 35694.0,
+      "revenue": 162990.0
+     }
+    ]
+   },
+   {
+    "kind": "drivers",
+    "company": "infosys",
+    "title": "Effect of each cash flow line, FY2025",
+    "unit": "INR crore",
+    "data": [
+     {
+      "name": "Trade payables",
+      "effect": 85.0
+     },
+     {
+      "name": "Depreciation added back",
+      "effect": 134.0
+     },
+     {
+      "name": "Loans and other assets",
+      "effect": 148.0
+     },
+     {
+      "name": "Profit for the year",
+      "effect": 502.0
+     },
+     {
+      "name": "Receivables and unbilled revenue",
+      "effect": 898.0
+     },
+     {
+      "name": "Tax expense added back",
+      "effect": 1118.0
+     },
+     {
+      "name": "Income taxes paid",
+      "effect": 3629.0
+     },
+     {
+      "name": "Other liabilities and provisions",
+      "effect": 3656.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "infosys",
+    "name": "Infosys",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [
+   {
+    "name": "Less tax was paid",
+    "verdict": "Fits the figures",
+    "text": "₹3,629 crore in FY2025 [4] is large next to the change of ₹10,484 crore in FY2025 [5]."
+   },
+   {
+    "name": "Customers paid faster",
+    "verdict": "Small part only",
+    "text": "₹898 crore in FY2025 [8] is small next to the change of ₹10,484 crore in FY2025 [5]."
+   },
+   {
+    "name": "Less money was tied up in inventory",
+    "verdict": "Not enough data",
+    "text": "No figure for this in FY2025."
+   },
+   {
+    "name": "Profit was higher",
+    "verdict": "Ruled out by the figures",
+    "text": "₹502 crore in FY2025 [9] is small next to the change of ₹10,484 crore in FY2025 [5]."
+   },
+   {
+    "name": "Suppliers were paid later",
+    "verdict": "Ruled out by the figures",
+    "text": "₹85 crore in FY2025 [10] is small next to the change of ₹10,484 crore in FY2025 [5]."
+   }
+  ],
+  "limitations": [
+   "Infosys Limited Annual Report FY2025: pages 369 have no readable text"
+  ],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "C29",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "41.6%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F102",
+      "text": "Operating cash flow FY2025: ₹35,694 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F67",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "ref": "F102",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹35,694 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "35694 crore"
+   },
+   {
+    "n": 3,
+    "ref": "P1",
+    "kind": "passage",
+    "title": "Infosys Limited Annual Report FY2025",
+    "url": "https://www.infosys.com/investors/reports-filings/annual-report/annual/documents/infosys-ar-25.pdf#page=75",
+    "page": 75,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "passage": "Our growth has been financed largely through cash\ngenerated from operations.\nOur cash flows are robust. Our operating cash flows have\n\nincreased in fiscal 2025 as compared to fiscal 2024 mainly on\naccount of increase in net profit adjusted for non-cash items,\nbetter working capital management partially and by lower net\nincome tax payments due to higher tax refunds.\nConsolidated cash and investments of ₹47,549 crore\ncomprise cash and cash equivalents, current and non-\ncurrent investments excluding investments in equity and\npreference shares and others.\nCapital Allocation Policy\nRefer to the Board’s report in this Integrated Annual Report\nfor details on our Capital Allocation Policy, reviewed and\napproved on April 18, 2024.\n7. Related party transactions\nThese have been discussed in detail in Note 2.24 to the\nStandalone financial statements in this Integrated Annual Report.\n8. Events occurring after Balance Sheet date\nThere were no significant events that occurred after the Balance",
+    "section": "Management’s discussion and analysis",
+    "printed_page": "103",
+    "published_at": null
+   },
+   {
+    "n": 4,
+    "ref": "C49",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹3,629 crore",
+    "metric": "Income taxes paid, effect on cash",
+    "formula": "income taxes paid - prior year income taxes paid; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F100",
+      "text": "Income taxes paid FY2025: -₹5,602 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F65",
+      "text": "Income taxes paid FY2024: -₹9,231 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "ref": "C41",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹10,484 crore",
+    "metric": "Operating cash flow, effect on cash",
+    "formula": "operating cash flow - prior year operating cash flow; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F102",
+      "text": "Operating cash flow FY2025: ₹35,694 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F67",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "ref": "C48",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹3,656 crore",
+    "metric": "Other liabilities and provisions, effect on cash",
+    "formula": "other liabilities and provisions - prior year other liabilities and provisions; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F97",
+      "text": "Other liabilities and provisions FY2025: ₹2,322 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F62",
+      "text": "Other liabilities and provisions FY2024: -₹1,334 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "ref": "C43",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹1,118 crore",
+    "metric": "Tax expense added back, effect on cash",
+    "formula": "tax expense added back - prior year tax expense added back; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F95",
+      "text": "Tax expense added back FY2025: ₹10,858 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F60",
+      "text": "Tax expense added back FY2024: ₹9,740 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "ref": "C45",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹898 crore",
+    "metric": "Receivables and unbilled revenue, effect on cash",
+    "formula": "receivables and unbilled revenue - prior year receivables and unbilled revenue; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F99",
+      "text": "Receivables and unbilled revenue FY2025: -₹1,769 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F64",
+      "text": "Receivables and unbilled revenue FY2024: -₹2,667 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "ref": "C50",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹502 crore",
+    "metric": "Change in net profit",
+    "formula": "net profit - prior year net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F86",
+      "text": "Net profit FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "ref": "C47",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹85 crore",
+    "metric": "Trade payables, effect on cash",
+    "formula": "trade payables - prior year trade payables; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F98",
+      "text": "Trade payables FY2025: ₹176 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F63",
+      "text": "Trade payables FY2024: ₹91 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "ref": "F54",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹153,670 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "153670 crore"
+   },
+   {
+    "n": 12,
+    "ref": "F89",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹162,990 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "162990 crore"
+   },
+   {
+    "n": 13,
+    "ref": "F51",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹26,248 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26248 crore"
+   },
+   {
+    "n": 14,
+    "ref": "F86",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹26,750 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26750 crore"
+   },
+   {
+    "n": 15,
+    "ref": "F67",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹25,210 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "25210 crore"
+   },
+   {
+    "n": 16,
+    "ref": "C7",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹23,009 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F67",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F56",
+      "text": "Capex FY2024: -₹2,201 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "ref": "C33",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹33,457 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F102",
+      "text": "Operating cash flow FY2025: ₹35,694 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F91",
+      "text": "Capex FY2025: -₹2,237 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "ref": "C1",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "4.7%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F54",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F20",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "ref": "C27",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "6.1%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F89",
+      "text": "Revenue FY2025: ₹162,990 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F54",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "ref": "C2",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "8.9%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F17",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "ref": "C28",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "1.9%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F86",
+      "text": "Net profit FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "ref": "C3",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "12.2%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F67",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F33",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "ref": "C5",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "20.7%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F53",
+      "text": "Profit before tax FY2024: ₹35,988 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F50",
+      "text": "Finance cost FY2024: ₹470 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F52",
+      "text": "Other income FY2024: ₹4,711 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F54",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "ref": "C31",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "21.1%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F88",
+      "text": "Profit before tax FY2025: ₹37,608 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F85",
+      "text": "Finance cost FY2025: ₹416 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F87",
+      "text": "Other income FY2025: ₹3,600 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F89",
+      "text": "Revenue FY2025: ₹162,990 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "ref": "C6",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "17.1%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F54",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "ref": "C32",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "16.4%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F86",
+      "text": "Net profit FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F89",
+      "text": "Revenue FY2025: ₹162,990 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "ref": "C8",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "0.96x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F67",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "ref": "C34",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "1.334x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F102",
+      "text": "Operating cash flow FY2025: ₹35,694 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F86",
+      "text": "Net profit FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "ref": "C9",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "72 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F46",
+      "text": "Trade receivables FY2024: ₹30,193 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F54",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "ref": "C35",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "70 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F81",
+      "text": "Trade receivables FY2025: ₹31,158 crore",
+      "title": "Infosys statements FY2026, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F89",
+      "text": "Revenue FY2025: ₹162,990 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 31,
+    "ref": "C12",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "29.7%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F51",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F44",
+      "text": "Total equity FY2024: ₹88,461 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 32,
+    "ref": "C38",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "27.8%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F86",
+      "text": "Net profit FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F79",
+      "text": "Total equity FY2025: ₹96,203 crore",
+      "title": "Infosys statements FY2026, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 33,
+    "ref": "C14",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F44",
+      "text": "Total equity FY2024: ₹88,461 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F40",
+      "text": "Lease liabilities current FY2024: ₹1,959 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F41",
+      "text": "Lease liabilities noncurrent FY2024: ₹6,400 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 34,
+    "ref": "C40",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F79",
+      "text": "Total equity FY2025: ₹96,203 crore",
+      "title": "Infosys statements FY2026, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F74",
+      "text": "Lease liabilities current FY2025: ₹2,455 crore",
+      "title": "Infosys statements FY2026, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F75",
+      "text": "Lease liabilities noncurrent FY2025: ₹5,772 crore",
+      "title": "Infosys statements FY2026, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 35,
+    "ref": "F63",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹91 crore",
+    "metric": "Trade payables",
+    "label": "trade payables",
+    "basis": "consolidated",
+    "printed_as": "91 crore"
+   },
+   {
+    "n": 36,
+    "ref": "F98",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹176 crore",
+    "metric": "Trade payables",
+    "label": "trade payables",
+    "basis": "consolidated",
+    "printed_as": "176 crore"
+   },
+   {
+    "n": 37,
+    "ref": "F58",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹4,678 crore",
+    "metric": "Depreciation added back",
+    "label": "depreciation and amortization",
+    "basis": "consolidated",
+    "printed_as": "4678 crore"
+   },
+   {
+    "n": 38,
+    "ref": "F93",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹4,812 crore",
+    "metric": "Depreciation added back",
+    "label": "depreciation and amortization",
+    "basis": "consolidated",
+    "printed_as": "4812 crore"
+   },
+   {
+    "n": 39,
+    "ref": "C44",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹134 crore",
+    "metric": "Depreciation added back, effect on cash",
+    "formula": "depreciation added back - prior year depreciation added back; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F93",
+      "text": "Depreciation added back FY2025: ₹4,812 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F58",
+      "text": "Depreciation added back FY2024: ₹4,678 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 40,
+    "ref": "F61",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "-₹1,172 crore",
+    "metric": "Loans and other assets",
+    "label": "loans, other financial assets and other assets",
+    "basis": "consolidated",
+    "printed_as": "-1172 crore"
+   },
+   {
+    "n": 41,
+    "ref": "F96",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "-₹1,024 crore",
+    "metric": "Loans and other assets",
+    "label": "loans, other financial assets and other assets",
+    "basis": "consolidated",
+    "printed_as": "-1024 crore"
+   },
+   {
+    "n": 42,
+    "ref": "C46",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹148 crore",
+    "metric": "Loans and other assets, effect on cash",
+    "formula": "loans and other assets - prior year loans and other assets; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F96",
+      "text": "Loans and other assets FY2025: -₹1,024 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F61",
+      "text": "Loans and other assets FY2024: -₹1,172 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 43,
+    "ref": "F59",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹26,248 crore",
+    "metric": "Profit for the year",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26248 crore"
+   },
+   {
+    "n": 44,
+    "ref": "F94",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹26,750 crore",
+    "metric": "Profit for the year",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26750 crore"
+   },
+   {
+    "n": 45,
+    "ref": "C42",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹502 crore",
+    "metric": "Profit for the year, effect on cash",
+    "formula": "profit for the year - prior year profit for the year; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F94",
+      "text": "Profit for the year FY2025: ₹26,750 crore",
+      "title": "Infosys statements FY2026, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F59",
+      "text": "Profit for the year FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 46,
+    "ref": "F64",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "-₹2,667 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables and unbilled revenue",
+    "basis": "consolidated",
+    "printed_as": "-2667 crore"
+   },
+   {
+    "n": 47,
+    "ref": "F99",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "-₹1,769 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables and unbilled revenue",
+    "basis": "consolidated",
+    "printed_as": "-1769 crore"
+   },
+   {
+    "n": 48,
+    "ref": "F60",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹9,740 crore",
+    "metric": "Tax expense added back",
+    "label": "income tax expense",
+    "basis": "consolidated",
+    "printed_as": "9740 crore"
+   },
+   {
+    "n": 49,
+    "ref": "F95",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹10,858 crore",
+    "metric": "Tax expense added back",
+    "label": "income tax expense",
+    "basis": "consolidated",
+    "printed_as": "10858 crore"
+   },
+   {
+    "n": 50,
+    "ref": "F65",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "-₹9,231 crore",
+    "metric": "Income taxes paid",
+    "label": "income taxes paid",
+    "basis": "consolidated",
+    "printed_as": "-9231 crore"
+   },
+   {
+    "n": 51,
+    "ref": "F100",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "-₹5,602 crore",
+    "metric": "Income taxes paid",
+    "label": "income taxes paid",
+    "basis": "consolidated",
+    "printed_as": "-5602 crore"
+   },
+   {
+    "n": 52,
+    "ref": "F62",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "-₹1,334 crore",
+    "metric": "Other liabilities and provisions",
+    "label": "other financial liabilities, other liabilities and provisions",
+    "basis": "consolidated",
+    "printed_as": "-1334 crore"
+   },
+   {
+    "n": 53,
+    "ref": "F97",
+    "kind": "fact",
+    "title": "Infosys statements FY2026, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2025-2026/q4/documents/consolidated/consol-fy26-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "₹2,322 crore",
+    "metric": "Other liabilities and provisions",
+    "label": "other financial liabilities, other liabilities and provisions",
+    "basis": "consolidated",
+    "printed_as": "2322 crore"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

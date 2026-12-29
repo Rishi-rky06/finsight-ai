@@ -82,31 +82,32 @@ After changing the API, run `npm run types` in `frontend/`.
 Twenty questions with expected figures and pages taken from the filings. See [docs/EVALUATION.md](docs/EVALUATION.md).
 
 <!-- results:start -->
-| Metric | Target | baseline (20) |
-| --- | --- | --- |
-| Financial figure accuracy | 95% | 44 of 50, missed |
-| Citation accuracy | 98% | 7 of 7, met |
-| Claims supported (code and Critic) | 95% | 41 of 41, met |
-| Correct document selected | 85% | 6 of 6, met |
-| Passage recall in the top 6 | 80% | 2 of 4, missed |
-| Replanned when expected, and only then | 80% | 14 of 16, met |
-| Expected cash flow drivers named | 80% | 3 of 10, missed |
-| Trap questions handled correctly | 100% | 3 of 4, missed |
-| Valid JSON on first try | 95% | 80 of 80, met |
-| LLM calls per question | - | 4.0 |
-| Tokens per question | - | 8,493.4 |
-| Seconds per question | - | 31.5 |
-| Runs that failed | - | 0 |
+| Metric | Target | before_fixes (20) | baseline (20) |
+| --- | --- | --- | --- |
+| Financial figure accuracy | 95% | 44 of 50 | 50 of 50, met |
+| Citation accuracy | 98% | 7 of 7 | 6 of 6, met |
+| Claims supported (code and Critic) | 95% | 41 of 41 | 37 of 37, met |
+| Correct document selected | 85% | 6 of 6 | 6 of 6, met |
+| Passage recall in the top 6 | 80% | 2 of 4 | 2 of 4, missed |
+| Replanned when expected, and only then | 80% | 14 of 16 | 15 of 16, met |
+| Expected cash flow drivers named | 80% | 3 of 10 | 3 of 10, missed |
+| Trap questions handled correctly | 100% | 3 of 4 | 4 of 4, met |
+| Valid JSON on first try | 95% | 80 of 80 | 80 of 80, met |
+| LLM calls per question | - | 4.0 | 4.0 |
+| Tokens per question | - | 8,493.4 | 8,820.5 |
+| Seconds per question | - | 31.5 | 30.8 |
+| Runs that failed | - | 0 | 0 |
 
-Models: gemini:gemini-3.5-flash-lite. Prompts: 2026-12-29.6. Commits: 84c91d4. Dates: 2026-12-29 to 2026-12-29.
+Models: gemini:gemini-3.5-flash-lite. Prompts: 2026-12-29.6, 2026-12-29.7. Commits: 27377db, 84c91d4. Dates: 2026-12-29 to 2026-12-29.
 Eight-question runs show a direction, not proof. Interpretation quality also needs a human sample of 30.
 <!-- results:end -->
 
 How to read this:
 
 - The questions cover Infosys, TCS and Wipro only. The scanner, cases, challenges and past plans are not part of it.
-- It is not a blind test: eight of the twenty questions were tried once or twice while the app was being built.
-- All six missed figures come from three Infosys questions answered in US dollars from SEC data, where rupees were expected.
+- `before_fixes` is the first run and `baseline` the current version. Three faults seen in the first run were fixed in between, so the second run shows that those fixes work. It is not an independent test.
+- Eight of the twenty questions had also been tried once or twice while the app was being built.
+- The scores miss some faults, such as an operating margin that depends on the source used. See [docs/EVALUATION.md](docs/EVALUATION.md).
 - "Claims supported" is partly judged by the same model that wrote the claims. No person has reviewed the answers yet.
 - The runs without the Critic, without replanning and without documents have not been done, so it is not shown that these steps help.
 

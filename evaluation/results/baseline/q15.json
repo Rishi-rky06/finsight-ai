@@ -1,0 +1,1926 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.7",
+ "git_commit": "27377db",
+ "date": "2026-12-29",
+ "id": "q15",
+ "type": "comparison",
+ "question": "Which turned more of its profit into cash in FY2024, TCS or Infosys?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   4,
+   4
+  ],
+  "citations": null,
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 6003,
+ "seconds": 12.1,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "Which turned more of its profit into cash in FY2024, TCS or Infosys?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "TCS achieved a cash conversion of 0.962x [1] in FY2024, whereas Infosys achieved 0.96x [2]."
+   }
+  ],
+  "claims": [
+   {
+    "text": "TCS achieved a cash conversion of 0.962x [1] in FY2024, whereas Infosys achieved 0.96x [2].",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2023",
+     "FY2024"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹146,767 crore",
+        "n": 3
+       },
+       {
+        "text": "₹153,670 crore",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹225,458 crore",
+        "n": 5
+       },
+       {
+        "text": "₹240,893 crore",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹24,108 crore",
+        "n": 7
+       },
+       {
+        "text": "₹26,248 crore",
+        "n": 8
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹42,303 crore",
+        "n": 9
+       },
+       {
+        "text": "₹46,099 crore",
+        "n": 10
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹22,467 crore",
+        "n": 11
+       },
+       {
+        "text": "₹25,210 crore",
+        "n": 12
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹41,965 crore",
+        "n": 13
+       },
+       {
+        "text": "₹44,338 crore",
+        "n": 14
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹19,888 crore",
+        "n": 15
+       },
+       {
+        "text": "₹23,009 crore",
+        "n": 16
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹39,433 crore",
+        "n": 17
+       },
+       {
+        "text": "₹42,136 crore",
+        "n": 18
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Revenue growth",
+      "cells": [
+       {
+        "text": "20.7%",
+        "n": 19
+       },
+       {
+        "text": "4.7%",
+        "n": 20
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Revenue growth",
+      "cells": [
+       {
+        "text": "17.6%",
+        "n": 21
+       },
+       {
+        "text": "6.8%",
+        "n": 22
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit growth",
+      "cells": [
+       {
+        "text": "8.9%",
+        "n": 23
+       },
+       {
+        "text": "8.9%",
+        "n": 24
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit growth",
+      "cells": [
+       {
+        "text": "10.0%",
+        "n": 25
+       },
+       {
+        "text": "9.0%",
+        "n": 26
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow growth",
+      "cells": [
+       {
+        "text": "-5.9%",
+        "n": 27
+       },
+       {
+        "text": "12.2%",
+        "n": 28
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow growth",
+      "cells": [
+       {
+        "text": "5.0%",
+        "n": 29
+       },
+       {
+        "text": "5.7%",
+        "n": 30
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "21.1%",
+        "n": 31
+       },
+       {
+        "text": "20.7%",
+        "n": 32
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "24.1%",
+        "n": 33
+       },
+       {
+        "text": "24.2%",
+        "n": 34
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "16.4%",
+        "n": 35
+       },
+       {
+        "text": "17.1%",
+        "n": 36
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "18.8%",
+        "n": 37
+       },
+       {
+        "text": "19.1%",
+        "n": 38
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "0.932x",
+        "n": 39
+       },
+       {
+        "text": "0.96x",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "0.992x",
+        "n": 40
+       },
+       {
+        "text": "0.962x",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "63 days",
+        "n": 41
+       },
+       {
+        "text": "72 days",
+        "n": 42
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "66 days",
+        "n": 43
+       },
+       {
+        "text": "67 days",
+        "n": 44
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "31.8%",
+        "n": 45
+       },
+       {
+        "text": "29.7%",
+        "n": 46
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "46.4%",
+        "n": 47
+       },
+       {
+        "text": "50.5%",
+        "n": 48
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.11x",
+        "n": 49
+       },
+       {
+        "text": "0.09x",
+        "n": 50
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.08x",
+        "n": 51
+       },
+       {
+        "text": "0.09x",
+        "n": 52
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "infosys",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 22467.0,
+      "revenue": 146767.0
+     },
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 25210.0,
+      "revenue": 153670.0
+     }
+    ]
+   },
+   {
+    "kind": "trend",
+    "company": "tcs",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 41965.0,
+      "revenue": 225458.0
+     },
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 44338.0,
+      "revenue": 240893.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "infosys",
+    "name": "Infosys",
+    "level": "filing",
+    "text": "Company filing read"
+   },
+   {
+    "company": "tcs",
+    "name": "TCS",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "C42",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "0.962x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F124",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F104",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "ref": "C143",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "0.96x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F277",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F261",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "ref": "F215",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹146,767 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "146767 crore"
+   },
+   {
+    "n": 4,
+    "ref": "F264",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹153,670 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "153670 crore"
+   },
+   {
+    "n": 5,
+    "ref": "F44",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹225,458 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "225458 crore"
+   },
+   {
+    "n": 6,
+    "ref": "F107",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹240,893 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "240893 crore"
+   },
+   {
+    "n": 7,
+    "ref": "F209",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹24,108 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "24108 crore"
+   },
+   {
+    "n": 8,
+    "ref": "F261",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 3",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3",
+    "page": 3,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹26,248 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "26248 crore"
+   },
+   {
+    "n": 9,
+    "ref": "F38",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹42,303 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "42303 crore"
+   },
+   {
+    "n": 10,
+    "ref": "F104",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹46,099 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "46099 crore"
+   },
+   {
+    "n": 11,
+    "ref": "F241",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹22,467 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "22467 crore"
+   },
+   {
+    "n": 12,
+    "ref": "F277",
+    "kind": "fact",
+    "title": "Infosys statements FY2024, page 6",
+    "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6",
+    "page": 6,
+    "source": "filing",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹25,210 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated by operating activities",
+    "basis": "consolidated",
+    "printed_as": "25210 crore"
+   },
+   {
+    "n": 13,
+    "ref": "F80",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹41,965 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "41965 crore"
+   },
+   {
+    "n": 14,
+    "ref": "F124",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹44,338 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "44338 crore"
+   },
+   {
+    "n": 15,
+    "ref": "C116",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "₹19,888 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F241",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F219",
+      "text": "Capex FY2023: -₹2,579 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "ref": "C142",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "₹23,009 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F277",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F266",
+      "text": "Capex FY2024: -₹2,201 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "ref": "C8",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹39,433 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F50",
+      "text": "Capex FY2023: -₹2,532 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "ref": "C41",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹42,136 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F124",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F110",
+      "text": "Capex FY2024: -₹2,202 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "ref": "C110",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "20.7%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F215",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F214",
+      "text": "Revenue FY2022: ₹121,641 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "ref": "C136",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "4.7%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F264",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F215",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "ref": "C1",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "17.6%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F43",
+      "text": "Revenue FY2022: ₹191,754 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "ref": "C35",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "6.8%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F107",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "ref": "C111",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "8.9%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F209",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F208",
+      "text": "Net profit FY2022: ₹22,146 crore",
+      "title": "Infosys statements FY2023, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "ref": "C137",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "8.9%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F261",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F209",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "ref": "C2",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "10.0%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F37",
+      "text": "Net profit FY2022: ₹38,449 crore",
+      "title": "TCS annual report FY2023, page 191",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=191"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "ref": "C36",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "9.0%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F104",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "ref": "C112",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "-5.9%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F241",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F240",
+      "text": "Operating cash flow FY2022: ₹23,885 crore",
+      "title": "Infosys statements FY2023, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2022-2023/q4/documents/consolidated/consol-fy23-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "ref": "C138",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "12.2%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F277",
+      "text": "Operating cash flow FY2024: ₹25,210 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F241",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     }
+    ]
+   },
+   {
+    "n": 29,
+    "ref": "C3",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "5.0%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F79",
+      "text": "Operating cash flow FY2022: ₹39,949 crore",
+      "title": "TCS annual report FY2023, page 194",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2022-23/ar/annual-report-2022-2023.pdf#page=194"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "ref": "C37",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "5.7%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F124",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 31,
+    "ref": "C114",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "21.1%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F213",
+      "text": "Profit before tax FY2023: ₹33,322 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F207",
+      "text": "Finance cost FY2023: ₹284 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F211",
+      "text": "Other income FY2023: ₹2,701 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F215",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 32,
+    "ref": "C140",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "20.7%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F263",
+      "text": "Profit before tax FY2024: ₹35,988 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F260",
+      "text": "Finance cost FY2024: ₹470 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F262",
+      "text": "Other income FY2024: ₹4,711 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F264",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 33,
+    "ref": "C6",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "24.1%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F42",
+      "text": "Profit before tax FY2023: ₹56,907 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F36",
+      "text": "Finance cost FY2023: ₹779 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F40",
+      "text": "Other income FY2023: ₹3,449 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 34,
+    "ref": "C39",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "24.2%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F106",
+      "text": "Profit before tax FY2024: ₹61,997 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F103",
+      "text": "Finance cost FY2024: ₹778 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F105",
+      "text": "Other income FY2024: ₹4,422 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F107",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 35,
+    "ref": "C115",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "16.4%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F209",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F215",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 36,
+    "ref": "C141",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "17.1%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F261",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F264",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 37,
+    "ref": "C7",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "18.8%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 38,
+    "ref": "C40",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "19.1%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F104",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F107",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 39,
+    "ref": "C117",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "0.932x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F241",
+      "text": "Operating cash flow FY2023: ₹22,467 crore",
+      "title": "Infosys statements FY2024, page 6",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=6"
+     },
+     {
+      "ref": "F209",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 40,
+    "ref": "C9",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "0.992x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 41,
+    "ref": "C118",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "63 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F199",
+      "text": "Trade receivables FY2023: ₹25,424 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F215",
+      "text": "Revenue FY2023: ₹146,767 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 42,
+    "ref": "C144",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "72 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F256",
+      "text": "Trade receivables FY2024: ₹30,193 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F264",
+      "text": "Revenue FY2024: ₹153,670 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     }
+    ]
+   },
+   {
+    "n": 43,
+    "ref": "C10",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "66 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F26",
+      "text": "Trade receivables FY2023: ₹41,049 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F44",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 44,
+    "ref": "C43",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "67 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F98",
+      "text": "Trade receivables FY2024: ₹44,434 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F107",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 45,
+    "ref": "C121",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "31.8%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F209",
+      "text": "Net profit FY2023: ₹24,108 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F195",
+      "text": "Total equity FY2023: ₹75,795 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 46,
+    "ref": "C147",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "29.7%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F261",
+      "text": "Net profit FY2024: ₹26,248 crore",
+      "title": "Infosys statements FY2024, page 3",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=3"
+     },
+     {
+      "ref": "F254",
+      "text": "Total equity FY2024: ₹88,461 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 47,
+    "ref": "C14",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "46.4%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F22",
+      "text": "Total equity FY2023: ₹91,206 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 48,
+    "ref": "C46",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "50.5%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F104",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F96",
+      "text": "Total equity FY2024: ₹91,319 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 49,
+    "ref": "C123",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2023",
+    "value": "0.11x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F195",
+      "text": "Total equity FY2023: ₹75,795 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F185",
+      "text": "Lease liabilities current FY2023: ₹1,242 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F187",
+      "text": "Lease liabilities noncurrent FY2023: ₹7,057 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 50,
+    "ref": "C149",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F254",
+      "text": "Total equity FY2024: ₹88,461 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F250",
+      "text": "Lease liabilities current FY2024: ₹1,959 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     },
+     {
+      "ref": "F251",
+      "text": "Lease liabilities noncurrent FY2024: ₹6,400 crore",
+      "title": "Infosys statements FY2024, page 2",
+      "url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf#page=2"
+     }
+    ]
+   },
+   {
+    "n": 51,
+    "ref": "C16",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "0.08x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F22",
+      "text": "Total equity FY2023: ₹91,206 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F12",
+      "text": "Lease liabilities current FY2023: ₹1,485 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F14",
+      "text": "Lease liabilities noncurrent FY2023: ₹6,203 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 52,
+    "ref": "C48",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F96",
+      "text": "Total equity FY2024: ₹91,319 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F91",
+      "text": "Lease liabilities current FY2024: ₹1,505 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F92",
+      "text": "Lease liabilities noncurrent FY2024: ₹6,516 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

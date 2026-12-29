@@ -1,6 +1,20 @@
 # Evaluation
 
-**Status: ready to run, not run.** No results exist yet, because there were no model keys when it was built.
+**Status: the 20-question baseline was run on 2026-12-29. The repeat and the four ablations have not been run.** Results: [SUMMARY.md](../evaluation/results/SUMMARY.md), one file per question in `evaluation/results/baseline/`.
+
+## What the misses were
+
+| Metric | Result | Cause |
+| --- | --- | --- |
+| Figures | 44 of 50 | q03, q05 and q08 answered in US dollars from SEC data. Rupees were expected |
+| Drivers | 3 of 10 | Only claims are scored. In q01 and q09 the report text names every expected line, but the claims do not. q08 used SEC data, which has no line for other liabilities |
+| Passage recall | 2 of 4 | One key sentence each in q01 and q11 was not among the passages found |
+| Replanning | 14 of 16 | q08 and q11 stopped after the first filing |
+| Traps | 3 of 4 | q20 said that the question is unresolved, but also stated a claim and put Wipro's revenue in the sentence, where it does not belong |
+
+Not caught by any metric: q15 shows the same rounded 0.96x for both companies, and lists the actual answer (TCS) under "unresolved".
+
+The scoring was not changed after the results were seen. The run paused once, at q14, because Gemini answered HTTP 503 three times, and was continued with the same command. It made 100 model attempts, retries included.
 
 ## Before you run it
 

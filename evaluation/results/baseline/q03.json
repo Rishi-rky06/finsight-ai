@@ -1,0 +1,255 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.6",
+ "git_commit": "84c91d4",
+ "date": "2026-12-29",
+ "id": "q03",
+ "type": "overview",
+ "question": "What was Infosys's consolidated revenue in FY2025?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   0,
+   1
+  ],
+  "citations": null,
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 4718,
+ "seconds": 46.0,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "What was Infosys's consolidated revenue in FY2025?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "Infosys's consolidated revenue in FY2025 was US$19,277 million [1]. This compares to US$18,562 million [2] in FY2024."
+   },
+   {
+    "title": "What changed and why",
+    "text": "Revenue rose from US$18,562 million [2] in FY2024 to US$19,277 million [1] in FY2025."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Infosys's consolidated revenue in FY2025 was US$19,277 million [1].",
+    "label": "Verified fact",
+    "reason": null,
+    "refs": [
+     1
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024",
+     "FY2025"
+    ],
+    "rows": [
+     {
+      "company": "infosys",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "US$18,562 million",
+        "n": 2
+       },
+       {
+        "text": "US$19,277 million",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "US$3,169 million",
+        "n": 3
+       },
+       {
+        "text": "US$3,162 million",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "infosys",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "US$3,148 million",
+        "n": 5
+       },
+       {
+        "text": "US$4,351 million",
+        "n": 6
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "infosys",
+    "unit": "USD million",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 3148.0,
+      "revenue": 18562.0
+     },
+     {
+      "period": "FY2025",
+      "operating_cash_flow": 4351.0,
+      "revenue": 19277.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "infosys",
+    "name": "Infosys",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "F3",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "US$19,277 million",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "19277000000 USD"
+   },
+   {
+    "n": 2,
+    "ref": "F2",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "US$18,562 million",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "18562000000 USD"
+   },
+   {
+    "n": 3,
+    "ref": "F47",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "US$3,169 million",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "3169000000 USD"
+   },
+   {
+    "n": 4,
+    "ref": "F48",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "US$3,162 million",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "3162000000 USD"
+   },
+   {
+    "n": 5,
+    "ref": "F50",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2024",
+    "value": "US$3,148 million",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "3148000000 USD"
+   },
+   {
+    "n": 6,
+    "ref": "F51",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1067491/000095017025091925/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "infosys",
+    "period": "FY2025",
+    "value": "US$4,351 million",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "4351000000 USD"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

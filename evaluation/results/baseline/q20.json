@@ -1,0 +1,336 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.6",
+ "git_commit": "84c91d4",
+ "date": "2026-12-29",
+ "id": "q20",
+ "type": "trap",
+ "question": "How much did Wipro earn from cryptocurrency trading in FY2024?",
+ "status": "done",
+ "scores": {
+  "figures": null,
+  "citations": [
+   1,
+   1
+  ],
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": null,
+  "drivers": null,
+  "trap": [
+   0,
+   1
+  ],
+  "valid_json": [
+   5,
+   5
+  ]
+ },
+ "calls": 5,
+ "tokens": 9433,
+ "seconds": 47.8,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The remaining questions had already been tried.",
+ "report": {
+  "question": "How much did Wipro earn from cryptocurrency trading in FY2024?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "The claims do not answer the question, and it is unresolved how much Wipro earned from cryptocurrency trading in FY2024 ₹89,760.3 crore [1], [2]. The provided figures and passages contain no mention of cryptocurrency trading for FY2024 ₹89,760.3 crore [1], [2]."
+   }
+  ],
+  "claims": [
+   {
+    "text": "The premise of the question is incorrect as the provided figures and passages contain no mention of cryptocurrency trading for FY2024.",
+    "label": "Interpretation",
+    "reason": "The provided passage and figures contain no mention of cryptocurrency trading.",
+    "refs": [
+     1,
+     2
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2023",
+     "FY2024"
+    ],
+    "rows": [
+     {
+      "company": "wipro",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹90,487.6 crore",
+        "n": 3
+       },
+       {
+        "text": "₹89,760.3 crore",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹11,366.5 crore",
+        "n": 4
+       },
+       {
+        "text": "₹11,112.1 crore",
+        "n": 5
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹13,060.1 crore",
+        "n": 6
+       },
+       {
+        "text": "₹17,621.6 crore",
+        "n": 7
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "wipro",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2023",
+      "operating_cash_flow": 13060.1,
+      "revenue": 90487.6
+     },
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 17621.6,
+      "revenue": 89760.3
+     }
+    ]
+   }
+  ],
+  "contradictions": [
+   "Receivables and unbilled revenue FY2023: -₹98.5 crore [8] against -₹38.1 crore [9]. The first is used, because its source is more authoritative or more recent.",
+   "Receivables and unbilled revenue FY2024: ₹846.4 crore [10] against ₹782.4 crore [11]. The first is used, because its source is more authoritative or more recent."
+  ],
+  "unresolved": [
+   "How much did Wipro earn from cryptocurrency trading in FY2024?"
+  ],
+  "coverage": [
+   {
+    "company": "wipro",
+    "name": "Wipro",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The remaining questions had already been tried.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "F114",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹89,760.3 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "897603 million"
+   },
+   {
+    "n": 2,
+    "ref": "P1",
+    "kind": "passage",
+    "title": "Wipro Limited Annual Report FY2024",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=234",
+    "page": 234,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "passage": "Trade payables turnover ratio times Purchase of technical Average trade payables 3.01 3.60 (16.39)%\nservices, software licenses\nand other expenses\n\nNet capital turnover ratio times Revenue from operations Average working capital 1.99 2.13 (6.57)%\nNet profit ratio % Profit for the year Revenue from operations 13.65% 13.54% 0.11%\nReturn on capital employed % Earnings before interest and Capital employed(5) 21.09% 18.75% 2.34%\ntax\nReturn on investment % Income generated from Time weighted average 6.55% 5.04% 1.51%\ninvestments investments\n(1) Debt consists of borrowings and lease liabilities.\n(2) \u0007Profit for the year, adjusted for non cash operating expenses, finance costs and other expenses such as provision for diminution in value of\ninvestments in subsidiaries and loss on sale of property, plant and equipment.\n(3) Debt service consists of repayment of borrowings, lease liabilities and interest and finance costs paid.\n(4) Decline in inventory turnover ratio is due to decrease in product revenue during the year ended March 31, 2024.",
+    "section": "Reporting Context Corporate Overview Performance and Outlook Sustainability at Wipro",
+    "printed_page": null,
+    "published_at": null
+   },
+   {
+    "n": 3,
+    "ref": "F113",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹90,487.6 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "904876 million"
+   },
+   {
+    "n": 4,
+    "ref": "F107",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹11,366.5 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "113665 million"
+   },
+   {
+    "n": 5,
+    "ref": "F108",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 247",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=247",
+    "page": 247,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹11,112.1 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "111121 million"
+   },
+   {
+    "n": 6,
+    "ref": "F143",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹13,060.1 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "130601 million"
+   },
+   {
+    "n": 7,
+    "ref": "F144",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹17,621.6 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "176216 million"
+   },
+   {
+    "n": 8,
+    "ref": "F135",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹98.5 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "-985 million"
+   },
+   {
+    "n": 9,
+    "ref": "F41",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹38.1 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "-381000000 INR"
+   },
+   {
+    "n": 10,
+    "ref": "F136",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹846.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "8464 million"
+   },
+   {
+    "n": 11,
+    "ref": "F42",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹782.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "7824000000 INR"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

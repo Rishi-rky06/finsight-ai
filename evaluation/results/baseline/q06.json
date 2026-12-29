@@ -1,0 +1,1626 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.6",
+ "git_commit": "84c91d4",
+ "date": "2026-12-29",
+ "id": "q06",
+ "type": "overview",
+ "question": "How much operating cash flow did TCS generate in FY2024?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   1,
+   1
+  ],
+  "citations": null,
+  "supported": [
+   2,
+   2
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 5907,
+ "seconds": 19.3,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "How much operating cash flow did TCS generate in FY2024?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "TCS generated an operating cash flow of ₹44,338 crore [1] in FY2024. Operating cash flow grew by 5.7% [2] in FY2024, reaching ₹44,338 crore [1] compared to ₹41,965 crore [3] in FY2023."
+   }
+  ],
+  "claims": [
+   {
+    "text": "TCS generated an operating cash flow of ₹44,338 crore [1] in FY2024.",
+    "label": "Verified fact",
+    "reason": null,
+    "refs": [
+     1
+    ]
+   },
+   {
+    "text": "Operating cash flow grew by 5.7% [2] in FY2024, reaching ₹44,338 crore [1] compared to ₹41,965 crore [3] in FY2023.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     2,
+     1,
+     3
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024"
+    ],
+    "rows": [
+     {
+      "company": "tcs",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹240,893 crore",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹46,099 crore",
+        "n": 5
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹44,338 crore",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹42,136 crore",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Revenue growth",
+      "cells": [
+       {
+        "text": "6.8%",
+        "n": 7
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net profit growth",
+      "cells": [
+       {
+        "text": "9.0%",
+        "n": 8
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating cash flow growth",
+      "cells": [
+       {
+        "text": "5.7%",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "24.2%",
+        "n": 9
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "19.1%",
+        "n": 10
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "0.96x",
+        "n": 11
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "67 days",
+        "n": 12
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "50.5%",
+        "n": 13
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.09x",
+        "n": 14
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What moved operating cash flow in FY2024",
+    "columns": [
+     "FY2023",
+     "FY2024",
+     "Effect on cash"
+    ],
+    "rows": [
+     {
+      "company": "tcs",
+      "name": "Loans and other assets",
+      "cells": [
+       {
+        "text": "-₹25 crore",
+        "n": 15
+       },
+       {
+        "text": "-₹3,160 crore",
+        "n": 16
+       },
+       {
+        "text": "-₹3,135 crore",
+        "n": 17
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Trade payables",
+      "cells": [
+       {
+        "text": "₹2,036 crore",
+        "n": 18
+       },
+       {
+        "text": "-₹632 crore",
+        "n": 19
+       },
+       {
+        "text": "-₹2,668 crore",
+        "n": 20
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Other financial liabilities",
+      "cells": [
+       {
+        "text": "₹1,417 crore",
+        "n": 21
+       },
+       {
+        "text": "-₹695 crore",
+        "n": 22
+       },
+       {
+        "text": "-₹2,112 crore",
+        "n": 23
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Contract liabilities",
+      "cells": [
+       {
+        "text": "₹39 crore",
+        "n": 24
+       },
+       {
+        "text": "-₹740 crore",
+        "n": 25
+       },
+       {
+        "text": "-₹779 crore",
+        "n": 26
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Loans and other financial assets",
+      "cells": [
+       {
+        "text": "₹261 crore",
+        "n": 27
+       },
+       {
+        "text": "-₹301 crore",
+        "n": 28
+       },
+       {
+        "text": "-₹562 crore",
+        "n": 29
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Depreciation added back",
+      "cells": [
+       {
+        "text": "₹5,022 crore",
+        "n": 30
+       },
+       {
+        "text": "₹4,985 crore",
+        "n": 31
+       },
+       {
+        "text": "-₹37 crore",
+        "n": 32
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Income taxes paid",
+      "cells": [
+       {
+        "text": "-₹12,966 crore",
+        "n": 33
+       },
+       {
+        "text": "-₹12,489 crore",
+        "n": 34
+       },
+       {
+        "text": "₹477 crore",
+        "n": 35
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Unbilled revenue",
+      "cells": [
+       {
+        "text": "-₹1,182 crore",
+        "n": 36
+       },
+       {
+        "text": "-₹5 crore",
+        "n": 37
+       },
+       {
+        "text": "₹1,177 crore",
+        "n": 38
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Tax expense added back",
+      "cells": [
+       {
+        "text": "₹14,604 crore",
+        "n": 39
+       },
+       {
+        "text": "₹15,898 crore",
+        "n": 40
+       },
+       {
+        "text": "₹1,294 crore",
+        "n": 41
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Other liabilities and provisions",
+      "cells": [
+       {
+        "text": "-₹254 crore",
+        "n": 42
+       },
+       {
+        "text": "₹1,978 crore",
+        "n": 43
+       },
+       {
+        "text": "₹2,232 crore",
+        "n": 44
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Receivables and unbilled revenue",
+      "cells": [
+       {
+        "text": "-₹6,501 crore",
+        "n": 45
+       },
+       {
+        "text": "-₹3,327 crore",
+        "n": 46
+       },
+       {
+        "text": "₹3,174 crore",
+        "n": 47
+       }
+      ]
+     },
+     {
+      "company": "tcs",
+      "name": "Profit for the year",
+      "cells": [
+       {
+        "text": "₹42,303 crore",
+        "n": 48
+       },
+       {
+        "text": "₹46,099 crore",
+        "n": 49
+       },
+       {
+        "text": "₹3,796 crore",
+        "n": 50
+       }
+      ]
+     }
+    ],
+    "note": "Main lines only, so the effects do not add up to the full change. A negative effect means less cash than the year before."
+   }
+  ],
+  "charts": [
+   {
+    "kind": "drivers",
+    "company": "tcs",
+    "title": "Effect of each cash flow line, FY2024",
+    "unit": "INR crore",
+    "data": [
+     {
+      "name": "Loans and other assets",
+      "effect": -3135.0
+     },
+     {
+      "name": "Trade payables",
+      "effect": -2668.0
+     },
+     {
+      "name": "Other financial liabilities",
+      "effect": -2112.0
+     },
+     {
+      "name": "Contract liabilities",
+      "effect": -779.0
+     },
+     {
+      "name": "Loans and other financial assets",
+      "effect": -562.0
+     },
+     {
+      "name": "Depreciation added back",
+      "effect": -37.0
+     },
+     {
+      "name": "Income taxes paid",
+      "effect": 477.0
+     },
+     {
+      "name": "Unbilled revenue",
+      "effect": 1177.0
+     },
+     {
+      "name": "Tax expense added back",
+      "effect": 1294.0
+     },
+     {
+      "name": "Other liabilities and provisions",
+      "effect": 2232.0
+     },
+     {
+      "name": "Receivables and unbilled revenue",
+      "effect": 3174.0
+     },
+     {
+      "name": "Profit for the year",
+      "effect": 3796.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "tcs",
+    "name": "TCS",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "F81",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹44,338 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "44338 crore"
+   },
+   {
+    "n": 2,
+    "ref": "C3",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "5.7%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F81",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F40",
+      "text": "Operating cash flow FY2023: ₹41,965 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "ref": "F40",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹41,965 crore",
+    "metric": "Operating cash flow",
+    "label": "net cash generated from operating activities",
+    "basis": "consolidated",
+    "printed_as": "41965 crore"
+   },
+   {
+    "n": 4,
+    "ref": "F64",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹240,893 crore",
+    "metric": "Revenue",
+    "label": "revenue from operations",
+    "basis": "consolidated",
+    "printed_as": "240893 crore"
+   },
+   {
+    "n": 5,
+    "ref": "F61",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 181",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181",
+    "page": 181,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹46,099 crore",
+    "metric": "Net profit",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "46099 crore"
+   },
+   {
+    "n": 6,
+    "ref": "C7",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹42,136 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F81",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F67",
+      "text": "Capex FY2024: -₹2,202 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "ref": "C1",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "6.8%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F64",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F22",
+      "text": "Revenue FY2023: ₹225,458 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "ref": "C2",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "9.0%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F61",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F19",
+      "text": "Net profit FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "ref": "C5",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "24.2%",
+    "metric": "Operating margin",
+    "formula": "(profit before tax + finance cost - other income) / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F63",
+      "text": "Profit before tax FY2024: ₹61,997 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F60",
+      "text": "Finance cost FY2024: ₹778 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F62",
+      "text": "Other income FY2024: ₹4,422 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F64",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 10,
+    "ref": "C6",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "19.1%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F61",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F64",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 11,
+    "ref": "C8",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "0.96x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F81",
+      "text": "Operating cash flow FY2024: ₹44,338 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F61",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 12,
+    "ref": "C9",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "67 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F55",
+      "text": "Trade receivables FY2024: ₹44,434 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F64",
+      "text": "Revenue FY2024: ₹240,893 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "ref": "C12",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "50.5%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F61",
+      "text": "Net profit FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 181",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=181"
+     },
+     {
+      "ref": "F53",
+      "text": "Total equity FY2024: ₹91,319 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "ref": "C14",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "0.09x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": "no borrowings line found; debt is lease liabilities only",
+    "inputs": [
+     {
+      "ref": "F53",
+      "text": "Total equity FY2024: ₹91,319 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F48",
+      "text": "Lease liabilities current FY2024: ₹1,505 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     },
+     {
+      "ref": "F49",
+      "text": "Lease liabilities noncurrent FY2024: ₹6,516 crore",
+      "title": "TCS annual report FY2024, page 180",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=180"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "ref": "F33",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "-₹25 crore",
+    "metric": "Loans and other assets",
+    "label": "other assets",
+    "basis": "consolidated",
+    "printed_as": "-25 crore"
+   },
+   {
+    "n": 16,
+    "ref": "F74",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹3,160 crore",
+    "metric": "Loans and other assets",
+    "label": "other assets",
+    "basis": "consolidated",
+    "printed_as": "-3160 crore"
+   },
+   {
+    "n": 17,
+    "ref": "C22",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹3,135 crore",
+    "metric": "Loans and other assets, effect on cash",
+    "formula": "loans and other assets - prior year loans and other assets; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F74",
+      "text": "Loans and other assets FY2024: -₹3,160 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F33",
+      "text": "Loans and other assets FY2023: -₹25 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "ref": "F36",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹2,036 crore",
+    "metric": "Trade payables",
+    "label": "trade payables",
+    "basis": "consolidated",
+    "printed_as": "2036 crore"
+   },
+   {
+    "n": 19,
+    "ref": "F77",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹632 crore",
+    "metric": "Trade payables",
+    "label": "trade payables",
+    "basis": "consolidated",
+    "printed_as": "-632 crore"
+   },
+   {
+    "n": 20,
+    "ref": "C23",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹2,668 crore",
+    "metric": "Trade payables, effect on cash",
+    "formula": "trade payables - prior year trade payables; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F77",
+      "text": "Trade payables FY2024: -₹632 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F36",
+      "text": "Trade payables FY2023: ₹2,036 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "ref": "F34",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹1,417 crore",
+    "metric": "Other financial liabilities",
+    "label": "other financial liabilities",
+    "basis": "consolidated",
+    "printed_as": "1417 crore"
+   },
+   {
+    "n": 22,
+    "ref": "F75",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹695 crore",
+    "metric": "Other financial liabilities",
+    "label": "other financial liabilities",
+    "basis": "consolidated",
+    "printed_as": "-695 crore"
+   },
+   {
+    "n": 23,
+    "ref": "C24",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹2,112 crore",
+    "metric": "Other financial liabilities, effect on cash",
+    "formula": "other financial liabilities - prior year other financial liabilities; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F75",
+      "text": "Other financial liabilities FY2024: -₹695 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F34",
+      "text": "Other financial liabilities FY2023: ₹1,417 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "ref": "F30",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹39 crore",
+    "metric": "Contract liabilities",
+    "label": "unearned and deferred revenue",
+    "basis": "consolidated",
+    "printed_as": "39 crore"
+   },
+   {
+    "n": 25,
+    "ref": "F72",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹740 crore",
+    "metric": "Contract liabilities",
+    "label": "unearned and deferred revenue",
+    "basis": "consolidated",
+    "printed_as": "-740 crore"
+   },
+   {
+    "n": 26,
+    "ref": "C26",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹779 crore",
+    "metric": "Contract liabilities, effect on cash",
+    "formula": "contract liabilities - prior year contract liabilities; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F72",
+      "text": "Contract liabilities FY2024: -₹740 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F30",
+      "text": "Contract liabilities FY2023: ₹39 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "ref": "F32",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹261 crore",
+    "metric": "Loans and other financial assets",
+    "label": "loans and other financial assets",
+    "basis": "consolidated",
+    "printed_as": "261 crore"
+   },
+   {
+    "n": 28,
+    "ref": "F73",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹301 crore",
+    "metric": "Loans and other financial assets",
+    "label": "loans and other financial assets",
+    "basis": "consolidated",
+    "printed_as": "-301 crore"
+   },
+   {
+    "n": 29,
+    "ref": "C21",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹562 crore",
+    "metric": "Loans and other financial assets, effect on cash",
+    "formula": "loans and other financial assets - prior year loans and other financial assets; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F73",
+      "text": "Loans and other financial assets FY2024: -₹301 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F32",
+      "text": "Loans and other financial assets FY2023: ₹261 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 30,
+    "ref": "F27",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹5,022 crore",
+    "metric": "Depreciation added back",
+    "label": "depreciation and amortisation expense",
+    "basis": "consolidated",
+    "printed_as": "5022 crore"
+   },
+   {
+    "n": 31,
+    "ref": "F69",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹4,985 crore",
+    "metric": "Depreciation added back",
+    "label": "depreciation and amortisation expense",
+    "basis": "consolidated",
+    "printed_as": "4985 crore"
+   },
+   {
+    "n": 32,
+    "ref": "C18",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹37 crore",
+    "metric": "Depreciation added back, effect on cash",
+    "formula": "depreciation added back - prior year depreciation added back; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F69",
+      "text": "Depreciation added back FY2024: ₹4,985 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F27",
+      "text": "Depreciation added back FY2023: ₹5,022 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 33,
+    "ref": "F39",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "-₹12,966 crore",
+    "metric": "Income taxes paid",
+    "label": "taxes paid (net of refunds)",
+    "basis": "consolidated",
+    "printed_as": "-12966 crore"
+   },
+   {
+    "n": 34,
+    "ref": "F80",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹12,489 crore",
+    "metric": "Income taxes paid",
+    "label": "taxes paid (net of refunds)",
+    "basis": "consolidated",
+    "printed_as": "-12489 crore"
+   },
+   {
+    "n": 35,
+    "ref": "C27",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹477 crore",
+    "metric": "Income taxes paid, effect on cash",
+    "formula": "income taxes paid - prior year income taxes paid; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F80",
+      "text": "Income taxes paid FY2024: -₹12,489 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F39",
+      "text": "Income taxes paid FY2023: -₹12,966 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 36,
+    "ref": "F38",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "-₹1,182 crore",
+    "metric": "Unbilled revenue",
+    "label": "unbilled",
+    "basis": "consolidated",
+    "printed_as": "-1182 crore"
+   },
+   {
+    "n": 37,
+    "ref": "F79",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹5 crore",
+    "metric": "Unbilled revenue",
+    "label": "unbilled",
+    "basis": "consolidated",
+    "printed_as": "-5 crore"
+   },
+   {
+    "n": 38,
+    "ref": "C20",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹1,177 crore",
+    "metric": "Unbilled revenue, effect on cash",
+    "formula": "unbilled revenue - prior year unbilled revenue; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F79",
+      "text": "Unbilled revenue FY2024: -₹5 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F38",
+      "text": "Unbilled revenue FY2023: -₹1,182 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 39,
+    "ref": "F29",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹14,604 crore",
+    "metric": "Tax expense added back",
+    "label": "tax expense",
+    "basis": "consolidated",
+    "printed_as": "14604 crore"
+   },
+   {
+    "n": 40,
+    "ref": "F71",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹15,898 crore",
+    "metric": "Tax expense added back",
+    "label": "tax expense",
+    "basis": "consolidated",
+    "printed_as": "15898 crore"
+   },
+   {
+    "n": 41,
+    "ref": "C17",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹1,294 crore",
+    "metric": "Tax expense added back, effect on cash",
+    "formula": "tax expense added back - prior year tax expense added back; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F71",
+      "text": "Tax expense added back FY2024: ₹15,898 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F29",
+      "text": "Tax expense added back FY2023: ₹14,604 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 42,
+    "ref": "F35",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "-₹254 crore",
+    "metric": "Other liabilities and provisions",
+    "label": "other liabilities and provisions",
+    "basis": "consolidated",
+    "printed_as": "-254 crore"
+   },
+   {
+    "n": 43,
+    "ref": "F76",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹1,978 crore",
+    "metric": "Other liabilities and provisions",
+    "label": "other liabilities and provisions",
+    "basis": "consolidated",
+    "printed_as": "1978 crore"
+   },
+   {
+    "n": 44,
+    "ref": "C25",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹2,232 crore",
+    "metric": "Other liabilities and provisions, effect on cash",
+    "formula": "other liabilities and provisions - prior year other liabilities and provisions; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F76",
+      "text": "Other liabilities and provisions FY2024: ₹1,978 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F35",
+      "text": "Other liabilities and provisions FY2023: -₹254 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 45,
+    "ref": "F37",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "-₹6,501 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "billed",
+    "basis": "consolidated",
+    "printed_as": "-6501 crore"
+   },
+   {
+    "n": 46,
+    "ref": "F78",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "-₹3,327 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "billed",
+    "basis": "consolidated",
+    "printed_as": "-3327 crore"
+   },
+   {
+    "n": 47,
+    "ref": "C19",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹3,174 crore",
+    "metric": "Receivables and unbilled revenue, effect on cash",
+    "formula": "receivables and unbilled revenue - prior year receivables and unbilled revenue; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F78",
+      "text": "Receivables and unbilled revenue FY2024: -₹3,327 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F37",
+      "text": "Receivables and unbilled revenue FY2023: -₹6,501 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   },
+   {
+    "n": 48,
+    "ref": "F28",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2023",
+    "value": "₹42,303 crore",
+    "metric": "Profit for the year",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "42303 crore"
+   },
+   {
+    "n": 49,
+    "ref": "F70",
+    "kind": "fact",
+    "title": "TCS annual report FY2024, page 184",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184",
+    "page": 184,
+    "source": "filing",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹46,099 crore",
+    "metric": "Profit for the year",
+    "label": "profit for the year",
+    "basis": "consolidated",
+    "printed_as": "46099 crore"
+   },
+   {
+    "n": 50,
+    "ref": "C16",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "tcs",
+    "period": "FY2024",
+    "value": "₹3,796 crore",
+    "metric": "Profit for the year, effect on cash",
+    "formula": "profit for the year - prior year profit for the year; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F70",
+      "text": "Profit for the year FY2024: ₹46,099 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     },
+     {
+      "ref": "F28",
+      "text": "Profit for the year FY2023: ₹42,303 crore",
+      "title": "TCS annual report FY2024, page 184",
+      "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2023-24/ar/annual-report-2023-2024.pdf#page=184"
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": [
+    {
+     "text": "Operating cash flow grew due to higher net profit.",
+     "reason": "no evidence is cited"
+    }
+   ]
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

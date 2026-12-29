@@ -1,0 +1,1292 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.6",
+ "git_commit": "84c91d4",
+ "date": "2026-12-29",
+ "id": "q07",
+ "type": "overview",
+ "question": "Give an overview of Wipro for FY2025",
+ "status": "done",
+ "scores": {
+  "figures": [
+   3,
+   3
+  ],
+  "citations": null,
+  "supported": [
+   4,
+   4
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 6544,
+ "seconds": 10.3,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "Give an overview of Wipro for FY2025",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "In FY2025, revenue declined by 0.7% [1] to reach ₹89,088.4 crore [2]. Meanwhile, net profit increased by 19.0% in FY2025 [3], totaling ₹13,218 crore in FY2025 [4]. Operating cash flow dropped by 3.9% in FY2025 [5], ending at ₹16,942.6 crore in FY2025 [6]."
+   },
+   {
+    "title": "What changed and why",
+    "text": "Operating margin expanded by 1.8 percentage points [7] to 17.0% [8] in FY2025."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Revenue declined by 0.7% [1] to reach ₹89,088.4 crore [2] in FY2025.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     1,
+     2
+    ]
+   },
+   {
+    "text": "Net profit increased by 19.0% [3], totaling ₹13,218 crore [4] in FY2025.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     3,
+     4
+    ]
+   },
+   {
+    "text": "Operating cash flow dropped by 3.9% [5], ending at ₹16,942.6 crore [6] in FY2025.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     5,
+     6
+    ]
+   },
+   {
+    "text": "Operating margin expanded by 1.8 percentage points [7] to 17.0% [8] in FY2025.",
+    "label": "Calculated",
+    "reason": null,
+    "refs": [
+     7,
+     8
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024",
+     "FY2025"
+    ],
+    "rows": [
+     {
+      "company": "wipro",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹89,760.3 crore",
+        "n": 9
+       },
+       {
+        "text": "₹89,088.4 crore",
+        "n": 2
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹11,112.1 crore",
+        "n": 10
+       },
+       {
+        "text": "₹13,218 crore",
+        "n": 4
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹17,621.6 crore",
+        "n": 11
+       },
+       {
+        "text": "₹16,942.6 crore",
+        "n": 6
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Free cash flow",
+      "cells": [
+       {
+        "text": "₹16,571 crore",
+        "n": 12
+       },
+       {
+        "text": "₹15,469 crore",
+        "n": 13
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Revenue growth",
+      "cells": [
+       {
+        "text": "-0.8%",
+        "n": 14
+       },
+       {
+        "text": "-0.7%",
+        "n": 1
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit growth",
+      "cells": [
+       {
+        "text": "-2.2%",
+        "n": 15
+       },
+       {
+        "text": "19.0%",
+        "n": 3
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow growth",
+      "cells": [
+       {
+        "text": "34.9%",
+        "n": 16
+       },
+       {
+        "text": "-3.9%",
+        "n": 5
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating margin",
+      "cells": [
+       {
+        "text": "15.2%",
+        "n": 17
+       },
+       {
+        "text": "17.0%",
+        "n": 8
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net margin",
+      "cells": [
+       {
+        "text": "12.4%",
+        "n": 18
+       },
+       {
+        "text": "14.8%",
+        "n": 19
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Cash conversion (operating cash flow / net profit)",
+      "cells": [
+       {
+        "text": "1.59x",
+        "n": 20
+       },
+       {
+        "text": "1.28x",
+        "n": 21
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Receivable days",
+      "cells": [
+       {
+        "text": "47 days",
+        "n": 22
+       },
+       {
+        "text": "48 days",
+        "n": 23
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Return on equity",
+      "cells": [
+       {
+        "text": "14.8%",
+        "n": 24
+       },
+       {
+        "text": "15.9%",
+        "n": 25
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Debt to equity",
+      "cells": [
+       {
+        "text": "0.22x",
+        "n": 26
+       },
+       {
+        "text": "0.23x",
+        "n": 27
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "What moved operating cash flow in FY2025",
+    "columns": [
+     "FY2024",
+     "FY2025",
+     "Effect on cash"
+    ],
+    "rows": [
+     {
+      "company": "wipro",
+      "name": "Income taxes paid",
+      "cells": [
+       {
+        "text": "-₹1,536 crore",
+        "n": 28
+       },
+       {
+        "text": "-₹2,617.5 crore",
+        "n": 29
+       },
+       {
+        "text": "-₹1,082 crore",
+        "n": 30
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Receivables and unbilled revenue",
+      "cells": [
+       {
+        "text": "₹782.4 crore",
+        "n": 31
+       },
+       {
+        "text": "₹189.4 crore",
+        "n": 32
+       },
+       {
+        "text": "-₹593 crore",
+        "n": 33
+       }
+      ]
+     }
+    ],
+    "note": "Main lines only, so the effects do not add up to the full change. A negative effect means less cash than the year before."
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "wipro",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 17621.6,
+      "revenue": 89760.3
+     },
+     {
+      "period": "FY2025",
+      "operating_cash_flow": 16942.6,
+      "revenue": 89088.4
+     }
+    ]
+   },
+   {
+    "kind": "drivers",
+    "company": "wipro",
+    "title": "Effect of each cash flow line, FY2025",
+    "unit": "INR crore",
+    "data": [
+     {
+      "name": "Income taxes paid",
+      "effect": -1082.0
+     },
+     {
+      "name": "Receivables and unbilled revenue",
+      "effect": -593.0
+     }
+    ]
+   }
+  ],
+  "contradictions": [
+   "Receivables and unbilled revenue FY2023: -₹98.5 crore [34] against -₹38.1 crore [35]. The first is used, because its source is more authoritative or more recent.",
+   "Receivables and unbilled revenue FY2024: ₹846.4 crore [36] against ₹782.4 crore [31]. The first is used, because its source is more authoritative or more recent."
+  ],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "wipro",
+    "name": "Wipro",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "C26",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "-0.7%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F58",
+      "text": "Revenue FY2025: ₹89,088.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "ref": "F58",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹89,088.4 crore",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "890884000000 INR"
+   },
+   {
+    "n": 3,
+    "ref": "C27",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "19.0%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F46",
+      "text": "Net profit FY2025: ₹13,218 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F45",
+      "text": "Net profit FY2024: ₹11,112.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "ref": "F46",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹13,218 crore",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "132180000000 INR"
+   },
+   {
+    "n": 5,
+    "ref": "C28",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "-3.9%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F49",
+      "text": "Operating cash flow FY2025: ₹16,942.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F48",
+      "text": "Operating cash flow FY2024: ₹17,621.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "ref": "F49",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹16,942.6 crore",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "169426000000 INR"
+   },
+   {
+    "n": 7,
+    "ref": "C36",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "1.8 percentage points",
+    "metric": "Change in operating margin",
+    "formula": "operating margin - prior year operating margin, in percentage points",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F52",
+      "text": "Operating profit FY2025: ₹15,127.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F58",
+      "text": "Revenue FY2025: ₹89,088.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F51",
+      "text": "Operating profit FY2024: ₹13,609.9 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "ref": "C31",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "17.0%",
+    "metric": "Operating margin",
+    "formula": "operating profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F52",
+      "text": "Operating profit FY2025: ₹15,127.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F58",
+      "text": "Revenue FY2025: ₹89,088.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "ref": "F57",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹89,760.3 crore",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "897603000000 INR"
+   },
+   {
+    "n": 10,
+    "ref": "F45",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹11,112.1 crore",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "111121000000 INR"
+   },
+   {
+    "n": 11,
+    "ref": "F48",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹17,621.6 crore",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "176216000000 INR"
+   },
+   {
+    "n": 12,
+    "ref": "C8",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹16,571 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F48",
+      "text": "Operating cash flow FY2024: ₹17,621.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F15",
+      "text": "Capex FY2024: -₹1,051 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 13,
+    "ref": "C33",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹15,469 crore",
+    "metric": "Free cash flow",
+    "formula": "operating cash flow - capital expenditure",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F49",
+      "text": "Operating cash flow FY2025: ₹16,942.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F16",
+      "text": "Capex FY2025: -₹1,473.7 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 14,
+    "ref": "C1",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "-0.8%",
+    "metric": "Revenue growth",
+    "formula": "(revenue - prior revenue) / |prior revenue| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F56",
+      "text": "Revenue FY2023: ₹90,487.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 15,
+    "ref": "C2",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "-2.2%",
+    "metric": "Net profit growth",
+    "formula": "(net profit - prior net profit) / |prior net profit| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F45",
+      "text": "Net profit FY2024: ₹11,112.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F44",
+      "text": "Net profit FY2023: ₹11,366.5 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 16,
+    "ref": "C3",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "34.9%",
+    "metric": "Operating cash flow growth",
+    "formula": "(operating cash flow - prior operating cash flow) / |prior operating cash flow| x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F48",
+      "text": "Operating cash flow FY2024: ₹17,621.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F47",
+      "text": "Operating cash flow FY2023: ₹13,060.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 17,
+    "ref": "C6",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "15.2%",
+    "metric": "Operating margin",
+    "formula": "operating profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F51",
+      "text": "Operating profit FY2024: ₹13,609.9 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 18,
+    "ref": "C7",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "12.4%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F45",
+      "text": "Net profit FY2024: ₹11,112.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 19,
+    "ref": "C32",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "14.8%",
+    "metric": "Net margin",
+    "formula": "net profit / revenue x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F46",
+      "text": "Net profit FY2025: ₹13,218 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F58",
+      "text": "Revenue FY2025: ₹89,088.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 20,
+    "ref": "C9",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "1.59x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F48",
+      "text": "Operating cash flow FY2024: ₹17,621.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F45",
+      "text": "Net profit FY2024: ₹11,112.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 21,
+    "ref": "C34",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "1.28x",
+    "metric": "Cash conversion (operating cash flow / net profit)",
+    "formula": "operating cash flow / net profit",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F49",
+      "text": "Operating cash flow FY2025: ₹16,942.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F46",
+      "text": "Net profit FY2025: ₹13,218 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 22,
+    "ref": "C10",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "47 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F64",
+      "text": "Trade receivables FY2024: ₹11,547.7 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F57",
+      "text": "Revenue FY2024: ₹89,760.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 23,
+    "ref": "C35",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "48 days",
+    "metric": "Receivable days",
+    "formula": "trade receivables at year end / revenue x 365",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F65",
+      "text": "Trade receivables FY2025: ₹11,774.5 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F58",
+      "text": "Revenue FY2025: ₹89,088.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 24,
+    "ref": "C14",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "14.8%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F45",
+      "text": "Net profit FY2024: ₹11,112.1 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F62",
+      "text": "Total equity FY2024: ₹75,122.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 25,
+    "ref": "C39",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "15.9%",
+    "metric": "Return on equity",
+    "formula": "net profit / closing total equity x 100",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F46",
+      "text": "Net profit FY2025: ₹13,218 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F63",
+      "text": "Total equity FY2025: ₹83,044.7 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 26,
+    "ref": "C16",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "0.22x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F62",
+      "text": "Total equity FY2024: ₹75,122.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F12",
+      "text": "Borrowings FY2024: ₹14,146.6 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F42",
+      "text": "Lease liabilities FY2024: ₹2,318.3 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 27,
+    "ref": "C41",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "0.23x",
+    "metric": "Debt to equity",
+    "formula": "(borrowings + lease liabilities) / total equity",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F63",
+      "text": "Total equity FY2025: ₹83,044.7 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F13",
+      "text": "Borrowings FY2025: ₹16,181.7 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F43",
+      "text": "Lease liabilities FY2025: ₹3,021.8 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 28,
+    "ref": "F37",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "-₹1,536 crore",
+    "metric": "Income taxes paid",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "15360000000 INR"
+   },
+   {
+    "n": 29,
+    "ref": "F38",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "-₹2,617.5 crore",
+    "metric": "Income taxes paid",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "26175000000 INR"
+   },
+   {
+    "n": 30,
+    "ref": "C44",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "-₹1,082 crore",
+    "metric": "Income taxes paid, effect on cash",
+    "formula": "income taxes paid - prior year income taxes paid; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F38",
+      "text": "Income taxes paid FY2025: -₹2,617.5 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F37",
+      "text": "Income taxes paid FY2024: -₹1,536 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 31,
+    "ref": "F24",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹782.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "7824000000 INR"
+   },
+   {
+    "n": 32,
+    "ref": "F25",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹189.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "1894000000 INR"
+   },
+   {
+    "n": 33,
+    "ref": "C43",
+    "kind": "calculation",
+    "title": "Calculated from listed figures",
+    "url": null,
+    "page": null,
+    "source": "calculation",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "-₹593 crore",
+    "metric": "Receivables and unbilled revenue, effect on cash",
+    "formula": "receivables and unbilled revenue - prior year receivables and unbilled revenue; negative means less cash than the year before",
+    "warning": null,
+    "inputs": [
+     {
+      "ref": "F25",
+      "text": "Receivables and unbilled revenue FY2025: ₹189.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     },
+     {
+      "ref": "F24",
+      "text": "Receivables and unbilled revenue FY2024: ₹782.4 crore",
+      "title": "SEC EDGAR, Form 20-F data",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/"
+     }
+    ]
+   },
+   {
+    "n": 34,
+    "ref": "F132",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹98.5 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "-985 million"
+   },
+   {
+    "n": 35,
+    "ref": "F23",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹38.1 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "-381000000 INR"
+   },
+   {
+    "n": 36,
+    "ref": "F133",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹846.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "8464 million"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

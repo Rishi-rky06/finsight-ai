@@ -1,0 +1,342 @@
+{
+ "variant": "baseline",
+ "options": {},
+ "prompt_version": "2026-12-29.6",
+ "git_commit": "84c91d4",
+ "date": "2026-12-29",
+ "id": "q04",
+ "type": "overview",
+ "question": "What was Wipro's net profit in FY2025?",
+ "status": "done",
+ "scores": {
+  "figures": [
+   1,
+   1
+  ],
+  "citations": null,
+  "supported": [
+   1,
+   1
+  ],
+  "document": null,
+  "passage_recall": null,
+  "replanning": [
+   1,
+   1
+  ],
+  "drivers": null,
+  "trap": null,
+  "valid_json": [
+   3,
+   3
+  ]
+ },
+ "calls": 3,
+ "tokens": 5153,
+ "seconds": 11.2,
+ "tool_failures": 0,
+ "providers": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "stop_reason": "The evidence was sufficient.",
+ "report": {
+  "question": "What was Wipro's net profit in FY2025?",
+  "written_by": "model",
+  "sections": [
+   {
+    "title": "Summary",
+    "text": "Wipro's net profit was ₹11,366.5 crore [1] in FY2023, then ₹11,112.1 crore [2] in FY2024, and reached ₹13,218 crore [3] in FY2025."
+   },
+   {
+    "title": "What changed and why",
+    "text": "Net profit grew to ₹13,218 crore [3] in FY2025."
+   },
+   {
+    "title": "Risks",
+    "text": "Unchecked data could make this wrong."
+   }
+  ],
+  "claims": [
+   {
+    "text": "Wipro's net profit in FY2025 was ₹13,218 crore [3].",
+    "label": "Verified fact",
+    "reason": null,
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "title": "Key figures",
+    "columns": [
+     "FY2024",
+     "FY2025"
+    ],
+    "rows": [
+     {
+      "company": "wipro",
+      "name": "Revenue",
+      "cells": [
+       {
+        "text": "₹89,760.3 crore",
+        "n": 4
+       },
+       {
+        "text": "₹89,088.4 crore",
+        "n": 5
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Net profit",
+      "cells": [
+       {
+        "text": "₹11,112.1 crore",
+        "n": 2
+       },
+       {
+        "text": "₹13,218 crore",
+        "n": 3
+       }
+      ]
+     },
+     {
+      "company": "wipro",
+      "name": "Operating cash flow",
+      "cells": [
+       {
+        "text": "₹17,621.6 crore",
+        "n": 6
+       },
+       {
+        "text": "₹16,942.6 crore",
+        "n": 7
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "kind": "trend",
+    "company": "wipro",
+    "unit": "INR crore",
+    "title": "Revenue and operating cash flow",
+    "data": [
+     {
+      "period": "FY2024",
+      "operating_cash_flow": 17621.6,
+      "revenue": 89760.3
+     },
+     {
+      "period": "FY2025",
+      "operating_cash_flow": 16942.6,
+      "revenue": 89088.4
+     }
+    ]
+   }
+  ],
+  "contradictions": [
+   "Receivables and unbilled revenue FY2023: -₹98.5 crore [8] against -₹38.1 crore [9]. The first is used, because its source is more authoritative or more recent.",
+   "Receivables and unbilled revenue FY2024: ₹846.4 crore [10] against ₹782.4 crore [11]. The first is used, because its source is more authoritative or more recent."
+  ],
+  "unresolved": [],
+  "coverage": [
+   {
+    "company": "wipro",
+    "name": "Wipro",
+    "level": "filing",
+    "text": "Company filing read"
+   }
+  ],
+  "tests": [],
+  "limitations": [],
+  "stop_reason": "The evidence was sufficient.",
+  "sources": [
+   {
+    "n": 1,
+    "ref": "F1",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "₹11,366.5 crore",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "113665000000 INR"
+   },
+   {
+    "n": 2,
+    "ref": "F2",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹11,112.1 crore",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "111121000000 INR"
+   },
+   {
+    "n": 3,
+    "ref": "F3",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹13,218 crore",
+    "metric": "Net profit",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "132180000000 INR"
+   },
+   {
+    "n": 4,
+    "ref": "F59",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹89,760.3 crore",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "897603000000 INR"
+   },
+   {
+    "n": 5,
+    "ref": "F60",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹89,088.4 crore",
+    "metric": "Revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "890884000000 INR"
+   },
+   {
+    "n": 6,
+    "ref": "F50",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹17,621.6 crore",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "176216000000 INR"
+   },
+   {
+    "n": 7,
+    "ref": "F51",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2025",
+    "value": "₹16,942.6 crore",
+    "metric": "Operating cash flow",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "169426000000 INR"
+   },
+   {
+    "n": 8,
+    "ref": "F132",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹98.5 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "-985 million"
+   },
+   {
+    "n": 9,
+    "ref": "F28",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2023",
+    "value": "-₹38.1 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "-381000000 INR"
+   },
+   {
+    "n": 10,
+    "ref": "F133",
+    "kind": "fact",
+    "title": "Wipro annual report FY2024, page 251",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/annual-reports/2023-2024/integrated-annual-report-2023-24.pdf#page=251",
+    "page": 251,
+    "source": "filing",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹846.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "trade receivables",
+    "basis": "consolidated",
+    "printed_as": "8464 million"
+   },
+   {
+    "n": 11,
+    "ref": "F29",
+    "kind": "fact",
+    "title": "SEC EDGAR, Form 20-F data",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123799/000095017025076303/",
+    "page": null,
+    "source": "edgar",
+    "company_id": "wipro",
+    "period": "FY2024",
+    "value": "₹782.4 crore",
+    "metric": "Receivables and unbilled revenue",
+    "label": "SEC XBRL, IFRS",
+    "basis": "consolidated",
+    "printed_as": "7824000000 INR"
+   }
+  ],
+  "audit": {
+   "rejected_claims": [],
+   "removed_sentences": []
+  },
+  "disclaimer": "Research output, not investment advice."
+ }
+}

@@ -50,11 +50,10 @@ async def options() -> Options:
 async def start(body: ResearchRequest, request: Request) -> Started:
     service = service_of(request)
     try:
-        sid = await service.create(body)
+        goto, sid = await service.ask(body)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
-    await service.start(sid)
-    return Started(id=sid)
+    return Started(id=sid, goto=goto)
 
 
 @router.get("/research")
@@ -104,7 +103,7 @@ async def resume(sid: SessionId, request: Request) -> Started:
     if found["status"] != "paused":
         raise HTTPException(409, f"Only a paused session can be resumed. This one is {found['status']}.")
     await service.resume(sid)
-    return Started(id=sid)
+    return Started(id=sid, goto=f"/run/{sid}")
 
 
 @router.post("/research/{sid}/cancel", status_code=202)
@@ -114,4 +113,4 @@ async def cancel(sid: SessionId, request: Request) -> Started:
     if found["status"] not in (*ACTIVE, "paused"):
         raise HTTPException(409, f"This session is already {found['status']}.")
     await service.cancel(sid)
-    return Started(id=sid)
+    return Started(id=sid, goto=f"/run/{sid}")

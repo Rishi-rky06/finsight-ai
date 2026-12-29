@@ -1,6 +1,6 @@
 # FinSight AI
 
-Agentic financial research on 220 large NSE companies (Infosys, TCS and Wipro set up by hand, the rest in `backend/companies/nse.csv`). Design: `docs/ARCHITECTURE.md`. Build order: `docs/IMPLEMENTATION_PLAN.md`. State: `DEVELOPMENT_STATUS.md`.
+Agentic financial research on 220 large NSE companies (Infosys, TCS and Wipro set up by hand, the rest in `backend/companies/nse.csv`). It scans them for figures that do not fit together, investigates why, tests opinions and checks past plans. Design: `docs/ARCHITECTURE.md`, scanner and cases: `docs/INVESTIGATOR_PLAN.md`. Build order: `docs/IMPLEMENTATION_PLAN.md`. State: `DEVELOPMENT_STATUS.md`.
 
 ## Rules
 - The LLM never calculates or types figures. Python calculates; text refers to `[[F12]]` (fact) or `[[C3]]` (calculation).
@@ -12,7 +12,10 @@ Agentic financial research on 220 large NSE companies (Infosys, TCS and Wipro se
 - Never combine facts with different currency, basis or period length. Store units and currency on every fact.
 - Downloads go through `finsight_mcp/web/safe_fetch.py` only. The MCP server process gets no LLM keys.
 - `events` is written by `log_event` only. Never print, log or commit values from `.env`.
-- MVP scope only: no Redis, vector database, extra agents, extra tools or portfolio features.
+- Scans, warnings, explanation tests and watching are plain code and call no model. A case is opened only when the user asks.
+- A warning means "worth checking": never call it fraud, a prediction or advice.
+- Quotes from filings are checked word for word by code before they are shown.
+- Scope is the MVP and the investigator: no Redis, vector database, extra agents, extra tools or portfolio features.
 
 ## Commands
 ```bash
@@ -21,5 +24,6 @@ bash scripts/check.sh                                            # ruff, mypy an
 cd backend && uv run uvicorn finsight.main:app --port 8000       # API (starts the MCP server)
 cd frontend && npm run dev                                       # UI on http://localhost:5173
 cd backend && uv run python -m finsight.cli "question"           # command-line run
+PYTHONPATH=backend uv run --project backend python -m evaluation.backtest      # do warnings predict anything? (no LLM)
 PYTHONPATH=backend uv run --project backend python -m evaluation.run --all   # evaluation (live LLM calls)
 ```

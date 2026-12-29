@@ -22,7 +22,7 @@ from finsight.agents.profiles import (
 )
 from finsight.db import log_event
 from finsight.evidence import critic as checks
-from finsight.evidence import report, store
+from finsight.evidence import explanations, report, store
 from finsight.graph.state import ResearchState
 from finsight.llm.gateway import BudgetExceeded, Gateway, InvalidOutput, Prompt
 from finsight.schemas import (
@@ -101,6 +101,7 @@ class Nodes:
         if state["options"].get("no_documents"):
             groups -= {"filings"}
         allowed = self.deps.tools.allowed(groups)
+        mode = state["options"].get("mode")
         body = [f"TOOLS\n{tool_lines(self.deps.tools.descriptions, self.deps.tools.schemas, allowed)}",
                 f"Latest fiscal year with results: {latest_period()}. "
                 f"Companies: {_company_lines(state)}. Years: {', '.join(state['periods']) or 'none'}."]
@@ -112,18 +113,25 @@ class Nodes:
                      "Findings so far: " + " | ".join(f["text"] for f in state["findings"][:5])]
             if state["failed_critical"]:
                 body.append("Rejected claims: " + "; ".join(v["reason"] for v in state["verdicts"] if v["label"] == "Unsupported"))
+        if mode == "challenge":
+            body.append("The user states an opinion and wants it tested. Look for evidence against it as well as for it.")
         if state["observations"]:
             body.append("Tool notes: " + "; ".join(state["observations"][-6:]))
         prompt = Prompt(system_prompt(PLANNER), "\n\n".join(body), question=f"Question: {state['question']}")
         try:
             if state["options"].get("single_agent"):  # ablation: fixed tools, then one model call does the thinking
                 raise BudgetExceeded("single-agent run")
+            if mode == "case" and not replanning:  # a case always starts with the same figures, so no call is needed
+                raise BudgetExceeded("a case starts from a warning")
             plan = _tidy(await self.ask(PLANNER, state, prompt, budget), state, allowed)
             if not plan["steps"] and not plan["stop"]:
                 plan = default_plan(state, plan, open_gaps, allowed)
         except (InvalidOutput, BudgetExceeded) as e:
-            await self.log(state, "plan_default", f"Using the default plan: {e}")
+            if mode != "case" or replanning:
+                await self.log(state, "plan_default", f"Using the default plan: {e}")
             plan = default_plan(state, state["plan"], open_gaps, allowed)
+        if mode:
+            plan["intent"] = "investigate"
         update: Update = {"plan": plan, "failed_critical": False}
         if replanning:
             plan["intent"] = state["plan"]["intent"]
@@ -206,7 +214,11 @@ class Nodes:
                 "FIGURES\n" + store.table(evidence, state["question"], plan["periods"]),
                 "UNEXPECTED MOVEMENTS\n" + ("\n".join(f"- {a['company_id']} {a['period']}: {a['message']}" for a in state["anomalies"]) or "none"),
                 *_ranked_lines(evidence, plan),
+                *_tested(state, evidence),
                 "Gaps already tried: " + (", ".join(state["tried_gaps"]) or "none")]
+        challenge = state["options"].get("mode") == "challenge"
+        if challenge:
+            body.append("The user states an opinion. Give findings against it first, then findings for it.")
         if plan["intent"] == "overview":
             body.append("This is an overview: give facts and calculations only. Give a critical gap only if the evidence does not answer the question.")
         if state["observations"]:
@@ -226,10 +238,11 @@ class Nodes:
         if state["options"].get("no_documents"):
             for g in gaps:
                 g["suggested_source"] = "web" if g["suggested_source"] == "filing" else g["suggested_source"]
-        elif plan["intent"] == "investigate" and state["anomalies"] and not read_filing and not wants_filing \
+        elif plan["intent"] == "investigate" and (state["anomalies"] or challenge) and not read_filing and not wants_filing \
                 and FILING_GAP not in state["tried_gaps"]:
             # A cause may not be stated from figures alone: someone has to read what the company says.
-            gaps.append({"key": FILING_GAP, "question": f"What does the filing say about this: {state['anomalies'][0]['message']}?",
+            gaps.append({"key": FILING_GAP, "question": f"What does the filing say about this: {state['anomalies'][0]['message'].rstrip('.')}?"
+                         if state["anomalies"] else "What reasons does the filing give for the main movements?",
                          "why_it_matters": "The figures show the movement but not its cause", "suggested_source": "filing",
                          "critical": True})
         missing = _missing_figures(plan, evidence)
@@ -340,6 +353,9 @@ class Nodes:
         unresolved = [g["question"] for g in state["gaps"] if g["critical"] or g.get("unresolved")] + [c["text"] for c in claims if c["label"] == "Unresolved"]
         body = ["CHECKED CLAIMS\n" + ("\n".join(lines) or "none"), "FIGURES\n" + store.table(evidence, state["question"], state["plan"]["periods"], 3_000),
                 *_ranked_lines(evidence, state["plan"]),
+                *_tested(state, evidence),
+                *(["The user states an opinion. counter_arguments holds the evidence against it, what_changed_and_why the evidence for it, "
+                   "and summary says how well it holds up."] if state["options"].get("mode") == "challenge" else []),
                 "Explanations considered: " + ("; ".join(state["explanations"]) or "none"),
                 "Other explanations that would fit: " + ("; ".join(alternatives) or "none"),
                 "Unresolved: " + ("; ".join(unresolved) or "none")]
@@ -368,7 +384,19 @@ class Nodes:
 def make_report(state: ResearchState, draft: dict[str, str] | None, evidence: store.Evidence, reason: str) -> dict[str, Any]:
     periods = state["plan"].get("periods", [])
     return report.build(state["question"], draft, _claims(state), evidence, state["anomalies"], state["gaps"],
-                        _still_true(state["observations"], evidence), reason, periods)
+                        _still_true(state["observations"], evidence), reason, periods,
+                        _tests(state, evidence), state["options"].get("mode") == "challenge")
+
+
+def _tests(state: ResearchState, evidence: store.Evidence) -> list[dict[str, Any]]:
+    plan = state["plan"]
+    return explanations.test(state["question"], evidence, plan.get("periods", [])) if plan.get("intent") == "investigate" else []
+
+
+def _tested(state: ResearchState, evidence: store.Evidence) -> list[str]:
+    tests = _tests(state, evidence)
+    return ["EXPLANATIONS ALREADY TESTED against the figures by code. Do not contradict them. They do not say why something happened\n"
+            + explanations.lines(tests)] if tests else []
 
 
 def _still_true(notes: list[str], evidence: store.Evidence) -> list[str]:

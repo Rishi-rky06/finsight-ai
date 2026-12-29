@@ -144,6 +144,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/scans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Scan */
+        post: operations["start_scan_api_scans_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/warnings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Warnings
+         * @description The ranked list. `rule` and `trend` take several values with commas, and `industry` the start of a name.
+         */
+        get: operations["warnings_api_warnings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/companies/{company_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Company */
+        get: operations["company_api_companies__company_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open Case */
+        post: operations["open_case_api_cases_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/watched/{company_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Watch */
+        put: operations["watch_api_watched__company_id__put"];
+        post?: never;
+        /** Unwatch */
+        delete: operations["unwatch_api_watched__company_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -216,6 +305,20 @@ export interface components {
              */
             seconds: number;
         };
+        /** CaseStart */
+        CaseStart: {
+            /** Company Id */
+            company_id: string;
+            /** Period */
+            period: string;
+            /** Rule */
+            rule: string;
+            /**
+             * Again
+             * @default false
+             */
+            again: boolean;
+        };
         /** Cell */
         Cell: {
             /** Text */
@@ -249,6 +352,21 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** CompanyPage */
+        CompanyPage: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Industry */
+            industry: string;
+            /** Watched */
+            watched: boolean;
+            /** Years */
+            years: components["schemas"]["Warnings"][];
+            /** Sessions */
+            sessions: components["schemas"]["SessionSummary"][];
         };
         /** Coverage */
         Coverage: {
@@ -335,6 +453,24 @@ export interface components {
              */
             contradicts: string[];
         };
+        /** Flag */
+        Flag: {
+            /** Rule */
+            rule: string;
+            /** Title */
+            title: string;
+            /** Text */
+            text: string;
+            /** Points */
+            points: number;
+            /**
+             * Trend
+             * @enum {string}
+             */
+            trend: "new" | "worse" | "better" | "same" | "resolved";
+            /** Case Id */
+            case_id?: string | null;
+        };
         /** Input */
         Input: {
             /** Ref */
@@ -352,6 +488,27 @@ export interface components {
             companies: components["schemas"]["CompanyOut"][];
             /** Periods */
             periods: string[];
+        };
+        /** PromiseRow */
+        PromiseRow: {
+            /** Promise */
+            promise: string;
+            /** Quote */
+            quote: string;
+            /** N */
+            n: number;
+            /** Period */
+            period: string;
+            /** Outcome */
+            outcome: string;
+            /** Outcome Quote */
+            outcome_quote: string | null;
+            /** Outcome N */
+            outcome_n: number | null;
+            /** Reason */
+            reason: string;
+            /** Figures */
+            figures: string | null;
         };
         /** RejectedClaim */
         RejectedClaim: {
@@ -394,6 +551,16 @@ export interface components {
             /** Unresolved */
             unresolved: string[];
             /**
+             * Tests
+             * @default []
+             */
+            tests: components["schemas"]["Test"][];
+            /**
+             * Promises
+             * @default []
+             */
+            promises: components["schemas"]["PromiseRow"][];
+            /**
              * Coverage
              * @default []
              */
@@ -431,6 +598,37 @@ export interface components {
             name: string;
             /** Cells */
             cells: (components["schemas"]["Cell"] | null)[];
+        };
+        /** ScanStart */
+        ScanStart: {
+            /**
+             * Investigate
+             * @default 0
+             */
+            investigate: number;
+        };
+        /** ScanState */
+        ScanState: {
+            /** Id */
+            id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "running" | "done" | "failed";
+            /** Done */
+            done: number;
+            /** Total */
+            total: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Failed */
+            failed: string[];
+            /** Cases */
+            cases: string[];
         };
         /** Section */
         Section: {
@@ -533,7 +731,9 @@ export interface components {
         /** Started */
         Started: {
             /** Id */
-            id: string;
+            id: string | null;
+            /** Goto */
+            goto: string;
         };
         /** Table */
         Table: {
@@ -545,6 +745,18 @@ export interface components {
             rows: components["schemas"]["Row"][];
             /** Note */
             note?: string | null;
+        };
+        /**
+         * Test
+         * @description An explanation, or a signal for or against an opinion, tested against the figures by code.
+         */
+        Test: {
+            /** Name */
+            name: string;
+            /** Verdict */
+            verdict: string;
+            /** Text */
+            text: string;
         };
         /** TrendChart */
         TrendChart: {
@@ -570,6 +782,47 @@ export interface components {
             revenue: number | null;
             /** Operating Cash Flow */
             operating_cash_flow: number;
+        };
+        /** WarningList */
+        WarningList: {
+            scan: components["schemas"]["ScanState"] | null;
+            /** Period */
+            period: string | null;
+            /** Periods */
+            periods: string[];
+            /** Rules */
+            rules: {
+                [key: string]: string;
+            };
+            /** Industries */
+            industries: string[];
+            /** Matching */
+            matching: number;
+            /** Rows */
+            rows: components["schemas"]["Warnings"][];
+        };
+        /** Warnings */
+        Warnings: {
+            /** Company */
+            company: string;
+            /** Name */
+            name: string;
+            /** Industry */
+            industry: string;
+            /** Period */
+            period: string;
+            /** Source */
+            source: string;
+            /** Points */
+            points: number;
+            /** Flags */
+            flags: components["schemas"]["Flag"][];
+            /** Resolved */
+            resolved: components["schemas"]["Flag"][];
+            /** Changes */
+            changes: string[];
+            /** Watched */
+            watched: boolean;
         };
     };
     responses: never;
@@ -902,6 +1155,251 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["Started"];
                 };
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    start_scan_api_scans_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScanStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Started"];
+                };
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    warnings_api_warnings_get: {
+        parameters: {
+            query?: {
+                period?: string | null;
+                rule?: string;
+                trend?: string;
+                industry?: string;
+                watched?: boolean;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WarningList"];
+                };
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    company_api_companies__company_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyPage"];
+                };
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    open_case_api_cases_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CaseStart"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Started"];
+                };
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    watch_api_watched__company_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Client Error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+            /** @description Server Error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorOut"];
+                };
+            };
+        };
+    };
+    unwatch_api_watched__company_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                company_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Client Error */
             "4XX": {

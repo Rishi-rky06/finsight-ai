@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { ApiError } from '../api/client'
+import { Link } from 'react-router'
+import { ApiError, type SessionSummary } from '../api/client'
 
 export function Card({ title, children, className = '' }: { title?: string; children: ReactNode; className?: string }) {
   return (
@@ -39,4 +40,19 @@ export function StatusTag({ status }: { status: string }) {
 
 export function Notice({ children }: { children: ReactNode }) {
   return <div role="status" className="rounded-md border border-notice-line bg-notice p-4 text-sm">{children}</div>
+}
+
+export function SessionList({ sessions }: { sessions: SessionSummary[] }) {
+  return (
+    <ul className="space-y-3 text-sm">
+      {sessions.map((s) => (
+        <li key={s.id}>
+          <Link className="text-accent underline" to={s.status === 'done' ? `/report/${s.id}` : `/run/${s.id}`}>{s.question}</Link>
+          <div className="mt-1 flex items-center gap-2 text-xs text-muted">
+            <StatusTag status={s.status} />{new Date(s.created_at).toLocaleString()}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
 }

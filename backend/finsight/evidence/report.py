@@ -34,7 +34,11 @@ NAMES = {
     "change_payables_and_other": "Trade payables, other liabilities and provisions",
     "change_other_financial_liabilities": "Other financial liabilities",
     "change_other_liabilities": "Other liabilities and provisions", "change_contract_liabilities": "Contract liabilities",
-    "income_taxes_paid": "Income taxes paid",
+    "income_taxes_paid": "Income taxes paid", "change_inventories": "Inventories", "inventory_days": "Inventory days",
+    "unusual_items": "Unusual items before tax", "unusual_share": "Unusual items as a share of profit before tax",
+    "discontinued_profit": "Profit from discontinued operations",
+    "discontinued_share": "Discontinued operations as a share of net profit",
+    "operating_margin_change": "Change in operating margin",
 }
 KEY_FIGURES = ["revenue", "net_interest_income", "net_profit", "operating_cash_flow", "free_cash_flow", "revenue_growth", "net_interest_income_growth",
                "net_profit_growth",
@@ -49,6 +53,8 @@ FALL_BEFORE = r"\b(fell|fall|falling|declined?|decreased?|dropped|down|shrank)( 
 
 
 def name_of(metric: str) -> str:
+    if metric.endswith("_change") and metric not in NAMES:
+        return f"Change in {name_of(metric.removesuffix('_change')).lower()}"
     if metric.endswith("_effect"):
         return f"{name_of(metric.removesuffix('_effect'))}, effect on cash"
     return NAMES.get(metric, metric.replace("_", " ").capitalize())
@@ -61,6 +67,8 @@ def show(r: Record) -> str:
         return f"{r['value']}%"
     if unit == "x":
         return f"{number}x"
+    if unit == "points":
+        return f"{number} percentage points"
     if unit == "days":
         return f"{number} days"
     sign, number = ("-", number[1:]) if number.startswith("-") else ("", number)
@@ -125,7 +133,7 @@ def clean(text: str, evidence: Evidence, removed: list[dict[str, str]],
 
 def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, Any]], evidence: Evidence,
           anomalies: list[dict[str, Any]], gaps: list[dict[str, Any]], notes: list[str], stop_reason: str,
-          periods: list[str]) -> dict[str, Any]:
+          periods: list[str], tests: list[dict[str, Any]] | None = None, challenge: bool = False) -> dict[str, Any]:
     """The finished report as data. `draft` is None when no call was left, and code writes the text."""
     removed: list[dict[str, str]] = []
     cites = Citations()
@@ -136,14 +144,18 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     if not texts["summary"]:  # everything the model wrote was removed
         fallback = code_draft(accepted, evidence, anomalies, periods)
         texts["summary"], by_code = clean(fallback["summary"], evidence, removed), True
-    if not by_code and re.search(r"\bcash\b", question, re.I):
+    if not by_code and not challenge and re.search(r"\bcash\b", question, re.I):
         add_lines(texts, evidence, periods)
     titles = {"summary": "Summary", "what_changed_and_why": "What changed and why", "counter_arguments": "Counter-arguments",
               "risks": "Risks"}
+    if challenge:  # the evidence against comes first
+        titles |= {"what_changed_and_why": "Evidence for your view", "counter_arguments": "Evidence against your view"}
+        texts = {k: texts[k] for k in ("summary", "counter_arguments", "what_changed_and_why", "risks")}
     sections = [{"title": titles[k], "text": insert_figures(t, evidence, cites)} for k, t in texts.items() if t]
     shown_claims = [{"text": insert_figures(c["text"], evidence, cites), "label": c["label"], "reason": c.get("reason"),
                      "refs": [cites.number(r) for r in dict.fromkeys([*refs_in(c["text"]), *c["evidence_ids"]]) if r in evidence]}
                     for c in accepted]
+    shown_tests = [{"name": t["name"], "verdict": t["verdict"], "text": insert_figures(t["text"], evidence, cites)} for t in tests or []]
     tables = [t for t in (key_figures(evidence, periods, cites), cash_lines(evidence, periods, cites)) if t]
     conflicts = [_conflict(c, evidence, cites) for c in contradictions(evidence)]
     unresolved = [g["question"] for g in gaps if g["critical"] or g.get("unresolved")]
@@ -153,7 +165,7 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     return {
         "question": question, "written_by": "code" if by_code else "model", "sections": sections, "claims": shown_claims,
         "tables": tables, "charts": charts(evidence, periods), "contradictions": conflicts, "unresolved": unresolved,
-        "coverage": coverage(evidence),
+        "coverage": coverage(evidence), "tests": shown_tests,
         "limitations": limitations(evidence, cites, notes, claims, by_code, periods), "stop_reason": stop_reason,
         "sources": [source(n, evidence[ref], evidence, cites) for n, ref in enumerate(cites.order, start=1)],
         "audit": {"rejected_claims": [{"text": c["text"], "reasons": c["problems"] or [c.get("reason") or "not supported"]}

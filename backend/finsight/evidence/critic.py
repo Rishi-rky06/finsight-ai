@@ -24,6 +24,7 @@ DENIAL = (r"\b(not|n't|never|rather than|despite|instead of|cannot|no longer|rej
 # Words people use for each cash flow line. The longest match wins, so "trade payables" is not "tax".
 LINES: dict[str, str] = {
     "change_receivables": r"receivables?|collections?|customers? pay\w*|unbilled|days sales outstanding|\bdso\b",
+    "change_inventories": r"inventor(?:y|ies)|stock levels?|unsold stock",
     "change_payables": r"trade payables?|suppliers?",
     "change_other_liabilities": r"other (financial )?liabilities|provisions",
     "change_other_assets": r"other (financial )?assets|loans",
@@ -200,7 +201,7 @@ def check_movement(text: str, evidence: Evidence) -> str | None:
         if r is None or r["kind"] == "passage":
             continue
         if r["kind"] == "calculation":
-            change = Decimal(r["value"]) if r["metric"].endswith("_growth") else None
+            change = Decimal(r["value"]) if r["metric"].endswith(("_growth", "_change")) else None
         else:
             old = next((o for o in evidence.values() if o["kind"] == "fact" and o["period"] == metrics.previous(r["period"]) and all(
                 o[k] == r[k] for k in ("company_id", "metric", "basis", "currency", "source"))), None)

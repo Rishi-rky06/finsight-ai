@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useOptions, useQuota, useSessions, useStart, type ResearchRequest } from '../api/client'
-import { Button, Card, Loading, Problem, StatusTag } from '../components/ui'
+import { Button, Card, Loading, Problem, SessionList } from '../components/ui'
+import { WarningsList } from './Warnings'
 
 const EXAMPLES = [
   "Why did Infosys's operating cash flow fall in FY2023 while revenue grew?",
-  'Give an overview of TCS for FY2023',
-  'Compare revenue growth at TCS, Infosys and Wipro in FY2023',
-  'Give an overview of Reliance Industries for FY2025',
+  "Which companies' profits are growing while their cash flow is falling?",
+  "Is ITC's FY2025 profit jump from its normal business or a one-off?",
+  "I think Tata Steel's recovery is real. Try to prove me wrong",
+  'What did Infosys plan in FY2023, and did it happen?',
 ]
+
+const TOP = new URLSearchParams({ limit: '5' })
 
 export function Ask() {
   const navigate = useNavigate()
@@ -23,14 +27,15 @@ export function Ask() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault()
     start.mutate({ question: question.trim(), company_ids: companies, periods: [...periods].sort(), depth },
-      { onSuccess: ({ id }) => navigate(`/run/${id}`) })
+      { onSuccess: ({ goto }) => navigate(goto) })
   }
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+      <div className="space-y-8">
       <Card>
         <form onSubmit={submit} className="space-y-5">
           <div>
-            <label htmlFor="question" className="mb-2 block text-lg font-semibold">What do you want to know about a listed Indian company?</label>
+            <label htmlFor="question" className="mb-2 block text-lg font-semibold">What do you want to find out about listed Indian companies?</label>
             <textarea id="question" rows={3} required minLength={5} maxLength={500} value={question} onChange={(e) => setQuestion(e.target.value)}
               className="w-full rounded-md border border-line bg-page p-3" />
             <ul className="mt-2 space-y-1 text-sm">
@@ -60,6 +65,12 @@ export function Ask() {
           </Button>
         </form>
       </Card>
+      <section className="space-y-4">
+        <div className="flex items-baseline justify-between"><h2 className="text-lg font-semibold">Heaviest warnings</h2>
+          <Link className="text-sm text-accent underline" to="/warnings">All warnings and filters</Link></div>
+        <WarningsList params={TOP} />
+      </section>
+      </div>
       <div className="space-y-6">
         <QuotaCard />
         <PastSessions />
@@ -136,16 +147,7 @@ function PastSessions() {
     <Card title="Past sessions">
       {error ? <Problem error={error} retry={refetch} /> : !data ? <Loading what="sessions" />
         : data.length === 0 ? <p className="text-sm text-muted">Your questions will be listed here.</p> : (
-          <ul className="space-y-3 text-sm">
-            {data.map((s) => (
-              <li key={s.id}>
-                <Link className="text-accent underline" to={s.status === 'done' ? `/report/${s.id}` : `/run/${s.id}`}>{s.question}</Link>
-                <div className="mt-1 flex items-center gap-2 text-xs text-muted">
-                  <StatusTag status={s.status} />{new Date(s.created_at).toLocaleString()}
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SessionList sessions={data} />
         )}
     </Card>
   )

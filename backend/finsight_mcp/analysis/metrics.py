@@ -16,13 +16,16 @@ Facts = dict[tuple[str, str], FinancialFact]  # (metric, period) -> fact, all fr
 
 # Cash flow statement lines that explain a change in operating cash flow. Signs are cash effects.
 CASH_FLOW_LINES = (
-    "cf_profit", "cf_tax_expense", "cf_depreciation", "change_receivables", "change_unbilled", "change_loans",
+    "cf_profit", "cf_tax_expense", "cf_depreciation", "change_receivables", "change_inventories", "change_unbilled", "change_loans",
     "change_other_assets", "change_payables", "change_other_financial_liabilities", "change_other_liabilities",
     "change_payables_and_other", "change_contract_liabilities", "income_taxes_paid",
 )
 # The only calculations that mean the same for a bank or insurer: deposits and loans move its cash flow,
 # and it has no current assets, receivables or operating margin in the usual sense.
-LENDER_METRICS = {"revenue_growth", "net_interest_income_growth", "net_profit_growth", "net_margin", "return_on_equity"}
+LENDER_METRICS = {"net_profit_change", "net_interest_income_change", "revenue_growth", "net_interest_income_growth", "net_profit_growth", "net_margin", "return_on_equity"}
+# Lines whose plain difference from the year before helps to explain a change in profit or debt.
+CHANGES = ("net_profit", "net_interest_income", "operating_profit", "finance_cost", "tax_expense", "unusual_items", "discontinued_profit",
+           "total_debt", "cash_and_equivalents")
 DEBT_LINES = ("borrowings", "borrowings_current", "borrowings_noncurrent",
               "lease_liabilities", "lease_liabilities_current", "lease_liabilities_noncurrent")
 
@@ -99,6 +102,23 @@ def change(facts: Facts, metric: str, period: str) -> Calculation | None:
                    lambda n, o: n - o, "1")
 
 
+def difference(facts: Facts, metric: str, period: str) -> Calculation | None:
+    old, new = facts.get((metric, previous(period))), facts.get((metric, period))
+    if not old or not new:
+        return None
+    return _result(f"{metric}_change", period, [new, old], new.unit, f"{metric} - prior year {metric}", lambda n, o: n - o, "1")
+
+
+def margin_change(facts: Facts, period: str) -> Calculation | None:
+    """Percentage points, from operating profit given directly."""
+    names = [("operating_profit", period), ("revenue", period), ("operating_profit", previous(period)), ("revenue", previous(period))]
+    inputs = [facts.get(n) for n in names]
+    if None in inputs:
+        return None
+    return _result("operating_margin_change", period, inputs, "points", "operating margin - prior year operating margin, in percentage points",
+                   lambda p, r, op, or_: p / r * 100 - op / or_ * 100)
+
+
 def operating_profit(facts: Facts, period: str) -> list[FinancialFact | None]:
     return [facts.get((m, period)) for m in ("profit_before_tax", "finance_cost", "other_income")]
 
@@ -120,7 +140,8 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
         return facts.get((metric, period))
 
     out: list[Calculation | None] = [growth(facts, m, period) for m in (
-        "revenue", "net_interest_income", "net_profit", "operating_cash_flow", "trade_receivables")]
+        "revenue", "net_interest_income", "net_profit", "operating_cash_flow", "trade_receivables",
+        "operating_profit", "inventories", "total_debt")]
     out += [
         operating_margin(facts, period),
         _result("net_margin", period, [f("net_profit"), f("revenue")], "%", "net profit / revenue x 100",
@@ -131,6 +152,13 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
                 "operating cash flow / net profit", lambda o, p: o / p, "0.01"),
         _result("receivable_days", period, [f("trade_receivables"), f("revenue")], "days",
                 "trade receivables at year end / revenue x 365", lambda t, r: t / r * 365, "1"),
+        _result("inventory_days", period, [f("inventories"), f("revenue")], "days",
+                "inventories at year end / revenue x 365", lambda i, r: i / r * 365, "1") if f("inventories") else None,
+        _result("unusual_share", period, [f("unusual_items"), f("profit_before_tax")], "%",
+                "unusual items / profit before tax x 100", lambda u, p: u / p * 100) if f("unusual_items") else None,
+        _result("discontinued_share", period, [f("discontinued_profit"), f("net_profit")], "%",
+                "profit from discontinued operations / net profit x 100", lambda d, p: d / p * 100) if f("discontinued_profit") else None,
+        margin_change(facts, period),
         _result("current_ratio", period, [f("current_assets"), f("current_liabilities")], "x",
                 "current assets / current liabilities", lambda a, b: a / b, "0.01"),
         _result("interest_coverage", period, [f("profit_before_tax"), f("finance_cost")], "x",
@@ -144,6 +172,7 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
         debt_to_equity(facts, period),
     ]
     out += [change(facts, m, period) for m in ("operating_cash_flow", *CASH_FLOW_LINES)]
+    out += [difference(facts, m, period) for m in CHANGES]
     lender = bool(facts) and is_lender(next(iter(facts.values())).company_id)
     return [c for c in out if c is not None and (not lender or c.metric in LENDER_METRICS)]
 

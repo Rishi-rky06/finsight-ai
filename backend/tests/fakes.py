@@ -92,6 +92,23 @@ class ScriptedLLM:
                              "why_it_matters": "The figures do not give a cause", "suggested_source": "filing", "critical": True})
         return {"possible_explanations": ["Working capital", "Higher taxes"], "findings": findings, "gaps": gaps}
 
+    def PromiseList(self, text):
+        """Quotes the first words of two passages, and once words that no passage has."""
+        found = re.findall(r'<passage id="(P\d+)"[^>]*>\n(.*?)\n</passage>', text, re.S)[:2]
+        plans = [{"topic": "growth", "promise": "Grow the business", "quote": " ".join(body.split()[:10]), "passage_id": ref,
+                  "search_words": "growth revenue"} for ref, body in found]
+        return {"promises": [*plans, {"topic": "other", "promise": "Invented", "quote": "we will certainly open a base on the moon",
+                                      "passage_id": found[0][0], "search_words": "moon"}] if found else []}
+
+    def OutcomeList(self, text):
+        out = []
+        for number, block in re.findall(r"^PLAN (\d+):(.*?)(?=^PLAN |\Z)", text, re.M | re.S):
+            ref, body = re.search(r'<passage id="(P\d+)"[^>]*>\n(.*?)\n</passage>', block, re.S).groups()
+            real = number == "1"
+            out.append({"promise_number": int(number), "outcome": "partly", "passage_id": ref, "reason": "Scripted outcome",
+                        "quote": " ".join(body.split()[:10]) if real else "words that are not in the later report"})
+        return {"outcomes": out}
+
     def CriticOutput(self, text):
         return {"verdicts": [{"claim_id": c, "verdict": self.critic, "reason": "Scripted verdict", "alternative": None}
                              for c in re.findall(r"^CLAIM (c\d+):", text, re.M)]}
@@ -109,6 +126,11 @@ def scripted_yahoo(symbol):
     def frame(**rows):
         return pd.DataFrame({pd.Timestamp(f"{y}-03-31"): {k.replace("_", " "): v[i] for k, v in rows.items()}
                              for i, y in enumerate((2022, 2023))})
+    if symbol == "TITAN.NS":  # the one company with something to find: its stock eats up the cash
+        return {"currency": "INR",
+                "income": frame(Total_Revenue=(1e12, 1.1e12), Net_Income_Including_Noncontrolling_Interests=(1e11, 1.3e11)),
+                "cash": frame(Operating_Cash_Flow=(1.2e11, 2e10), Change_In_Inventory=(-1e9, -1.1e11), Change_In_Receivables=(-1e9, 1e9)),
+                "balance": frame(Total_Assets=(9e11, 9.5e11), Inventory=(1e11, 2.2e11))}
     return {"currency": "INR",
             "income": frame(Total_Revenue=(1e12, 1.1e12), Net_Income_Including_Noncontrolling_Interests=(2e11, 2.2e11)),
             "cash": frame(Operating_Cash_Flow=(2.1e11, 2.3e11)), "balance": frame(Total_Assets=(9e11, 9.5e11))}

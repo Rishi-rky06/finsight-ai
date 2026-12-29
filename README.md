@@ -1,6 +1,6 @@
 # FinSight AI
 
-Ask a financial question about any of 220 large companies listed on the NSE in India. FinSight plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
+FinSight scans 220 large companies listed on the NSE in India for figures that do not fit together, and investigates why. For each question it plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
 
 - **The model never supplies a number.** Python calculates every figure. The model writes `[[F12]]`, and code inserts the value, unit, year and citation. A sentence with a typed figure is removed.
 - **Replanning is driven by evidence.** If revenue rises while cash flow falls, the next step is the filing, not a guess.
@@ -8,6 +8,20 @@ Ask a financial question about any of 220 large companies listed on the NSE in I
 - **Small budget.** At most 8 model calls per question, on free tiers.
 
 This is research output, not investment advice.
+
+## What you can ask
+
+| Kind | Example | Model calls |
+| --- | --- | --- |
+| Find | Which companies' profits are growing while their cash flow is falling? | 0 |
+| Scan | Scan all companies and investigate the 5 most suspicious | 0, then up to 8 a case |
+| Investigate | Is ITC's FY2025 profit jump from its normal business or a one-off? | up to 8 |
+| Challenge | I think Tata Steel's recovery is real. Try to prove me wrong | up to 8 |
+| Past plans | What did Infosys plan in FY2023, and did it happen? | usually 2 |
+| Watch | Watch Titan and ITC | 0 |
+| Research | Compare revenue growth at TCS, Infosys and Wipro in FY2023 | up to 8 |
+
+Start with **Scan all companies** on the first page. It takes about one and a half minutes the first time. A warning means "worth checking". It is not proof of wrongdoing and, as [our own test](docs/BACKTEST.md) shows, it does not predict next year's profit.
 
 ## How it works
 
@@ -76,7 +90,9 @@ No evaluation has been run yet.
 - 220 companies, up to three per question. Add more with `cd backend && uv run python ../scripts/add_companies.py "TICKER|Everyday name"`. Companies whose reported years are not all April to March, such as Nestlé India and ABB India, are left out.
 - Infosys, TCS and Wipro have filing links checked by hand. For the others, first figures come from Yahoo Finance (usually the last four years), and the annual report is searched for on the company's own site. The report says which of the two an answer rests on.
 - Annual reports are not always found. Some sites forbid automated downloads or drop the connection. The cause of a change is then left unresolved.
-- The table checks were built on IT company reports and refuse many other layouts. Commentary is still read; the figures then stay unconfirmed.
+- Statement figures are used only when the statement adds up. Of ten new companies' reports, six gave checked figures. For the rest the commentary is still read, and the figures stay unconfirmed.
+- Warnings rest on yearly figures from Yahoo Finance, so an error there can cause a false warning. "One-off items" follow Yahoo's classification. Brokers and asset managers get no cash or debt warnings.
+- The check of past plans reads only the passages that match a search. "Not found" does not mean that a plan was dropped.
 - For banks, lenders and insurers only net profit, net interest income and return on equity are used.
 - TCS does not file with the SEC, so its first figures come from Yahoo Finance and are labelled as not confirmed until a filing is read.
 - The Wipro FY2026 annual report has a table layout the checks refuse. SEC figures are used for that year.

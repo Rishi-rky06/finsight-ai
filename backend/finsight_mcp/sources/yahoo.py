@@ -1,6 +1,7 @@
 """Quick, unofficial figures from Yahoo Finance. Never treated as verified."""
 
 import asyncio
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -30,11 +31,19 @@ ROWS: dict[str, tuple[str, str]] = {
     "total_equity": ("balance", "Total Equity Gross Minority Interest"),
     "current_assets": ("balance", "Current Assets"),
     "current_liabilities": ("balance", "Current Liabilities"),
+    "tax_expense": ("income", "Tax Provision"),
+    "unusual_items": ("income", "Total Unusual Items"),
+    "discontinued_profit": ("income", "Net Income Discontinuous Operations"),
+    "change_inventories": ("cash", "Change In Inventory"),
+    "inventories": ("balance", "Inventory"),
     "trade_receivables": ("balance", "Accounts Receivable"),
     "cash_and_equivalents": ("balance", "Cash And Cash Equivalents"),
     "total_debt": ("balance", "Total Debt"),
     "lease_liabilities": ("balance", "Capital Lease Obligations"),
 }
+
+
+ROWS_CHANGED = datetime(2026, 12, 29, 9, 0, tzinfo=UTC)  # figures stored before this lack some of the rows above
 
 
 async def get_statements(company: Company, periods: list[str]) -> list[FinancialFact]:

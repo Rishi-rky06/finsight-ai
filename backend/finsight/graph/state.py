@@ -23,13 +23,14 @@ class ResearchState(TypedDict):
     calls_left: int
     budget: dict[str, Any]
     stop_reason: str | None
-    options: dict[str, Any]  # evaluation switches
+    options: dict[str, Any]  # evaluation switches, and for a case or challenge its mode and warning
 
 
 def initial_state(session_id: str, question: str, company_ids: list[str], periods: list[str], budget: dict[str, Any],
                   options: dict[str, Any]) -> ResearchState:
     return ResearchState(
-        session_id=session_id, question=question, company_ids=company_ids, periods=periods, plan={}, anomalies=[],
+        session_id=session_id, question=question, company_ids=company_ids, periods=periods, plan={},
+        anomalies=[options["anomaly"]] if options.get("anomaly") else [],
         findings=[], explanations=[], gaps=[], tried_gaps=[], verdicts=[], failed_critical=False, observations=[],
         call_hashes=[], cycle=0, max_cycles=budget["max_cycles"], calls_left=budget["max_calls"], budget=budget,
         stop_reason=None, options=options)

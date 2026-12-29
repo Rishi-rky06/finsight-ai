@@ -116,3 +116,20 @@ Approved by the user after the MVP. No live model calls were used.
 - Faults found with real data and fixed with a test: debt to equity counted only leases, a partly read filing hid the fuller source, and bank revenue meant something else than the reported one. Slow company sites also hit the 90 s tool limit, now 240 s.
 
 **Not done:** no question about a new company has been answered by a real model yet. The evaluation set still covers only Infosys, TCS and Wipro.
+
+## Red-flag investigator (2026-12-29)
+Approved by the user. Plan: `docs/INVESTIGATOR_PLAN.md`. No live model call was used.
+
+**Works, with real data**
+- Scan of all 220 companies: none failed. 89 s with nothing stored, 17 s when repeated. FY2026: 119 companies with a warning.
+- Two of the three heaviest FY2026 warnings were compared with public reports. Adani Enterprises: exceptional gain of 9,215 of 13,525 crore profit before tax is 68%, the scan says 68.5%. Tata Motors Passenger Vehicles: a demerger gain of 82,616 crore, without which there was a loss.
+- Real cases with the scripted model: ITC FY2025 (profit rose 14,301 crore, 14,455 crore of it from a business sold or closed, normal business 524 crore), Titan FY2025 (cash went into inventory; slower customers, tax and suppliers ruled out), Tata Motors Passenger Vehicles, a challenge about Tata Steel, and Infosys plans of FY2023 against the FY2026 report.
+- Statement reader: checked figures now come from 6 of 10 new companies' reports instead of 3. Of 132 figures compared with Yahoo's, 125 agree. The other 7 are finance cost (Yahoo counts interest only) and ITC's FY2024, which Yahoo shows restated.
+- Backtest: warnings do not predict falling profits (30% against 27%). See `docs/BACKTEST.md`.
+
+**Tests:** ruff and mypy clean, all pytest tests passed (268), Playwright 7 of 7, frontend build and lint clean.
+
+**Not done**
+- No real model has answered in any of the new modes. How well a model finds plans, judges outcomes and argues against an opinion is unknown; the scripted model only proves that the steps and checks work.
+- Statements of Reliance, HDFC Bank, Mahindra and Cipla are still not read (two columns side by side, or bank layouts).
+- The browser tests now use the built app, because Vite refuses a second dev server for the same project.

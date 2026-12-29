@@ -1,4 +1,4 @@
-"""MongoDB access. Five collections: sessions, documents, facts, evidence, events."""
+"""MongoDB access. Collections: sessions, documents, facts, evidence, events, scans, watched."""
 
 import re
 from datetime import datetime
@@ -29,6 +29,8 @@ def connect(settings: ToolSettings | None = None) -> tuple[AsyncMongoClient, Asy
 
 async def create_indexes(db: AsyncDatabase) -> None:
     await db.sessions.create_index([("created_at", DESCENDING)])
+    await db.sessions.create_index("company_ids")
+    await db.scans.create_index([("created_at", DESCENDING)])
     await db.documents.create_index(
         "sha256", unique=True, partialFilterExpression={"sha256": {"$type": "string"}})
     await db.documents.create_index("url")

@@ -17,7 +17,8 @@ class ErrorOut(BaseModel):
 
 
 class Started(BaseModel):
-    id: str
+    id: str | None  # none when the question is answered by a page, such as the list of warnings
+    goto: str
 
 
 class CompanyOut(BaseModel):
@@ -136,6 +137,25 @@ class Coverage(BaseModel):
     text: str
 
 
+class Test(BaseModel):
+    """An explanation, or a signal for or against an opinion, tested against the figures by code."""
+    name: str
+    verdict: str
+    text: str
+
+
+class PromiseRow(BaseModel):
+    promise: str
+    quote: str
+    n: int
+    period: str
+    outcome: str
+    outcome_quote: str | None
+    outcome_n: int | None
+    reason: str
+    figures: str | None
+
+
 class Report(BaseModel):
     question: str
     written_by: Literal["model", "code"]
@@ -146,6 +166,8 @@ class Report(BaseModel):
     charts: list[TrendChart | DriversChart]
     contradictions: list[str]
     unresolved: list[str]
+    tests: list[Test] = []
+    promises: list[PromiseRow] = []
     coverage: list[Coverage] = []  # older reports have none
     limitations: list[str]
     stop_reason: str

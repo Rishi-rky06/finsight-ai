@@ -16,8 +16,9 @@ from finsight.db import connect
 from finsight.schemas import FinancialFact
 from finsight_mcp.analysis import metrics
 from finsight_mcp.analysis.anomalies import detect
-from finsight_mcp.companies import find_company, get_company, suggest
+from finsight_mcp.companies import get_company
 from finsight_mcp.documents.cache import Cache
+from finsight_mcp.names import find_company, suggest
 from finsight_mcp.results import Calculation, CompanyInfo, Passage, ToolOutput
 from finsight_mcp.sources.filings import Filings, web_passages
 from finsight_mcp.statements import clean_periods, statement_groups

@@ -1,16 +1,20 @@
 """Runs sessions one at a time, and pauses, resumes and cancels them."""
 
 import asyncio
+import contextlib
 import re
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 from typing import Any
+from urllib.parse import urlencode
 
 import structlog
 from langgraph.checkpoint.mongodb import MongoDBSaver
 from pymongo import MongoClient
 
+from finsight import promises, scan
 from finsight.config import ToolSettings
 from finsight.db import log_event
 from finsight.evidence import store
@@ -18,11 +22,17 @@ from finsight.graph.nodes import Cancelled, Deps, make_report
 from finsight.graph.state import initial_state
 from finsight.graph.workflow import build_graph
 from finsight.llm.gateway import ProvidersUnavailable
+from finsight.questions import Job, sort_question
 from finsight.schemas import Budget, ResearchRequest, now
-from finsight_mcp.companies import MAX_COMPANIES, load_companies, named_companies, suggest
+from finsight_mcp.analysis.flags import QUESTIONS
+from finsight_mcp.analysis.metrics import previous
+from finsight_mcp.companies import MAX_COMPANIES, load_companies
+from finsight_mcp.names import named_companies, suggest
 
 ACTIVE = ("queued", "running")
 CLEANUP_SECONDS = 1800
+CALLS_PER_CASE = 8
+RESCAN_AFTER = timedelta(days=7)
 
 
 class ResearchService:
@@ -30,12 +40,124 @@ class ResearchService:
         self.deps, self.db = deps, deps.db
         self.graph = build_graph(deps, checkpointer)
         self.queue: asyncio.Queue[str] = asyncio.Queue()
+        self.scan_task: asyncio.Task[None] | None = None
+
+    async def ask(self, request: ResearchRequest) -> tuple[str, str | None]:
+        """Do what the question asks for. Returns the page that shows the result, and the session ID if there is one."""
+        self._check_known(request.company_ids)
+        job = sort_question(request.question, request.company_ids)
+        one = job.companies[0] if len(job.companies) == 1 else None
+        if job.kind == "find":
+            return "/warnings" + ("?" + urlencode(job.filters) if job.filters else ""), None
+        if job.kind == "scan":
+            await self.start_scan(job.investigate)
+            return "/warnings", None
+        if job.kind in ("watch", "unwatch"):
+            for company_id in job.companies:
+                await self.watch(company_id, job.kind == "watch")
+            return f"/company/{one}" if one else "/warnings?watched=1", None
+        if job.kind == "company" and one:
+            return f"/company/{one}", None
+        if job.kind == "promises" and not one:
+            raise ValueError("Check the plans of one company at a time.")
+        if job.kind == "investigate" and one and (sid := await self._case_from_scan(one, request)):
+            return f"/run/{sid}", sid
+        sid = await self.create(request, self._options(job, one))
+        await self.start(sid)
+        return f"/run/{sid}", sid
+
+    @staticmethod
+    def _options(job: Job, one: str | None) -> dict[str, Any] | None:
+        mode = {"promises": "promises", "challenge": "challenge", "investigate": "case", "reasons": "case"}.get(job.kind)
+        return {"mode": mode} if mode and (one or mode == "challenge") else None
+
+    async def _case_from_scan(self, company_id: str, request: ResearchRequest) -> str | None:
+        """The heaviest warning of the last scan, for the year asked about or the latest one."""
+        latest, _ = await scan.last_scans(self.db)
+        years = latest["rows"].get(company_id, {}).get("years", {}) if latest else {}
+        asked = request.periods or named_periods(request.question)
+        for period in [asked[-1]] if asked else sorted(years, reverse=True):
+            if found := years.get(period, {}).get("flags"):
+                return await self.open_case(company_id, period, found[0]["rule"])
+        return None
+
+    async def open_case(self, company_id: str, period: str, rule: str, again: bool = False) -> str:
+        """Start a case from a warning of the last scan, or return the one that already covers the same warning."""
+        self._check_known([company_id])
+        latest, _ = await scan.last_scans(self.db)
+        year = (latest or {}).get("rows", {}).get(company_id, {}).get("years", {}).get(period, {})
+        warning = next((f for f in year.get("flags", []) if f["rule"] == rule), None)
+        if warning is None:
+            raise ValueError("The last scan has no such warning.")
+        old = await self.db.sessions.find_one({"company_ids": [company_id], "options.mode": "case", "options.anomaly.rule": rule,
+                                               "options.anomaly.period": period, "options.anomaly.message": warning["text"],
+                                               "status": {"$nin": ["failed", "cancelled"]}}, sort=[("created_at", -1)])
+        if old and not again:
+            return old["_id"]
+        name = load_companies()[company_id].short.removesuffix(" Limited")
+        sid = await self.create(
+            ResearchRequest(question=QUESTIONS[rule].format(name=name, period=period), company_ids=[company_id], periods=[previous(period), period]),
+            {"mode": "case", "anomaly": {"rule": rule, "company_id": company_id, "period": period, "message": warning["text"]}})
+        await self.start(sid)
+        return sid
+
+    # ---- Scans and watching -------------------------------------------------------------------
+
+    async def start_scan(self, investigate: int = 0) -> str:
+        """Scan in the background. Afterwards the heaviest warnings become cases, as far as the model quota allows."""
+        try:
+            sid = await scan.new_scan(self.db, investigate)
+        except RuntimeError as e:
+            raise ValueError(str(e)) from None
+        self.scan_task = asyncio.create_task(self._scan(sid, investigate))
+        return sid
+
+    async def _scan(self, sid: str, investigate: int) -> None:
+        try:
+            done = await scan.run_scan(self.db, self.deps.tools, sid)
+            cases = []
+            period = current_period(done)
+            left = sum(q["requests_left"] for q in self.deps.gateway.quota().values())
+            for row in [r for r in scan.ranked(done, None, period) if r["flags"]][:investigate]:
+                if left < CALLS_PER_CASE:
+                    break
+                left -= CALLS_PER_CASE
+                cases.append(await self.open_case(row["company"], period, row["flags"][0]["rule"]))
+            await self.db.scans.update_one({"_id": sid}, {"$set": {"cases": cases}})
+        except Exception as e:
+            structlog.get_logger().error("scan_failed", scan_id=sid, error=repr(e))
+            await self.db.scans.update_one({"_id": sid}, {"$set": {"status": "failed", "finished_at": now()}})
+
+    async def stop_scan(self) -> None:
+        if self.scan_task and not self.scan_task.done():
+            self.scan_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self.scan_task
+
+    async def watch(self, company_id: str, on: bool) -> None:
+        self._check_known([company_id])
+        if on:
+            await self.db.watched.update_one({"_id": company_id}, {"$setOnInsert": {"since": now()}}, upsert=True)
+        else:
+            await self.db.watched.delete_one({"_id": company_id})
+
+    async def scan_if_due(self) -> None:
+        """At start-up: watched companies deserve a fresh scan once a week. It costs no model call."""
+        latest, _ = await scan.last_scans(self.db)
+        if await self.db.watched.find_one({}) and (latest is None or now() - latest["created_at"] > RESCAN_AFTER):
+            await self.start_scan()
+
+    @staticmethod
+    def _check_known(company_ids: list[str]) -> None:
+        unknown = set(company_ids) - set(load_companies())
+        if unknown:
+            raise ValueError(f"Unknown company: {', '.join(sorted(unknown))}")
+
+    # ---- Sessions -----------------------------------------------------------------------------
 
     async def create(self, request: ResearchRequest, options: dict[str, Any] | None = None) -> str:
         sid = uuid.uuid4().hex[:12]
-        unknown = set(request.company_ids) - set(load_companies())
-        if unknown:
-            raise ValueError(f"Unknown company: {', '.join(sorted(unknown))}")
+        self._check_known(request.company_ids)
         # Settled before any model is called, so a question about no covered company costs nothing.
         companies = request.company_ids or named_companies(request.question)
         if not companies:
@@ -75,6 +197,8 @@ class ResearchService:
         session = await self.db.sessions.find_one({"_id": sid})
         if session is None or session["status"] not in ("queued", "paused"):
             return session["status"] if session else "missing"
+        if session["options"].get("mode") == "promises":
+            return await self._run_promises(session)
         config = {"configurable": {"thread_id": sid}, "recursion_limit": 40}
         saved = await self.graph.aget_state(config)
         await self._status(sid, "running", "Started" if not saved.next else f"Continuing at: {saved.next[0]}", error=None)
@@ -97,6 +221,23 @@ class ResearchService:
         self.deps.cache.cleanup()
         return await self._status(sid, "done", "Finished")
 
+    async def _run_promises(self, session: dict[str, Any]) -> str:
+        """Short enough to start again after a pause. Filings already read come from the cache."""
+        sid = session["_id"]
+        await self._status(sid, "running", "Started", error=None)
+        fresh = Budget.for_depth(session["depth"]).model_dump()
+        await self.db.sessions.update_one({"_id": sid}, {"$set": {"budget": fresh}})
+        try:
+            await promises.run(self.deps, {**session, "budget": fresh, "periods": session["periods"] or named_periods(session["question"])})
+        except Cancelled:
+            return await self._status(sid, "cancelled", "Cancelled")
+        except ProvidersUnavailable as e:
+            return await self._status(sid, "paused", "Paused: no language model is available now. Resume later.", error=str(e))
+        except Exception as e:
+            await self._status(sid, "failed", f"Failed: {type(e).__name__}", error=f"{type(e).__name__}: {str(e)[:300]}")
+            raise
+        return await self._status(sid, "done", "Finished")
+
     async def resume(self, sid: str) -> None:
         await self.db.sessions.update_one({"_id": sid}, {"$set": {"status": "queued", "cancel_requested": False}})
         await log_event(self.db, sid, "queued", "Waiting to resume")
@@ -111,6 +252,7 @@ class ResearchService:
 
     async def pause_interrupted(self) -> None:
         """At startup, whatever was active when the last process stopped can be resumed."""
+        await self.db.scans.update_many({"status": "running"}, {"$set": {"status": "failed", "finished_at": now()}})
         async for s in self.db.sessions.find({"status": {"$in": ACTIVE}}):
             await self._status(s["_id"], "paused", "Paused: the server restarted")
 
@@ -125,6 +267,12 @@ class ResearchService:
         await self.db.sessions.update_one({"_id": sid}, {"$set": {"status": status, "updated_at": now(), **fields}})
         await log_event(self.db, sid, "status", summary, data={"status": status})
         return status
+
+
+def current_period(done: dict[str, Any]) -> str:
+    """The newest year that at least half of the companies have reported."""
+    rows = list(done["rows"].values())
+    return next((p for p in reversed(done["periods"]) if 2 * sum(p in r["years"] for r in rows) >= len(rows)), done["periods"][-1])
 
 
 def named_periods(question: str) -> list[str]:

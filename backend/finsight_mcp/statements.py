@@ -43,6 +43,7 @@ async def statement_groups(db: AsyncDatabase, settings: ToolSettings, cache: Cac
     async def missing() -> set[str]:
         fresh = (now() - timedelta(days=1)).isoformat()
         have = [f for f in await load_facts(db, **query) if f.metric == ("net_profit" if company.lender else "operating_cash_flow") and
+                (f.source != "yahoo" or f.retrieved_at > yahoo.ROWS_CHANGED) and
                 (f.source == "filing" or f.period != latest_period() or f.retrieved_at.isoformat() > fresh)]
         one_set = [{f.period for f in g} for g in groups(have)]
         return set(wanted) - max(one_set, key=len, default=set())

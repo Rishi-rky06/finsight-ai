@@ -10,6 +10,8 @@ export type Evidence = Schemas['Evidence']
 /** One event of the progress stream. OpenAPI does not describe streams, so this mirrors EventOut in api/models.py. */
 export type RunEvent = { seq: number; ts: string; type: string; summary: string; data: Record<string, unknown> }
 export type ResearchRequest = Schemas['ResearchRequest']
+export type Warnings = Schemas['Warnings']
+export type Flag = Schemas['Flag']
 
 export class ApiError extends Error {
   retryable: boolean
@@ -53,7 +55,33 @@ export const useEvidence = (id: string, ref: string) =>
   useQuery({ queryKey: ['evidence', id, ref], queryFn: () => api<Evidence>(`/research/${id}/evidence/${ref}`) })
 
 export const useStart = () =>
-  useMutation({ mutationFn: (request: ResearchRequest) => api<{ id: string }>('/research', request) })
+  useMutation({ mutationFn: (request: ResearchRequest) => api<Schemas['Started']>('/research', request) })
+
+export const useWarnings = (filters: string) =>
+  useQuery({
+    queryKey: ['warnings', filters],
+    queryFn: () => api<Schemas['WarningList']>(`/warnings?${filters.replace('watched=1', 'watched=true')}`),
+    refetchInterval: (q) => (q.state.data?.scan?.status === 'running' ? 2000 : false),
+  })
+export const useCompany = (id: string) =>
+  useQuery({ queryKey: ['company', id], queryFn: () => api<Schemas['CompanyPage']>(`/companies/${id}`) })
+export const useOpenCase = () =>
+  useMutation({ mutationFn: (body: Schemas['CaseStart']) => api<Schemas['Started']>('/cases', body) })
+
+export function useScan() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: () => api('/scans', { investigate: 0 }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['warnings'] }),
+  })
+}
+export function useWatch(id: string) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (on: boolean) => api(`/watched/${id}`, undefined, on ? 'PUT' : 'DELETE'),
+    onSuccess: () => Promise.all([client.invalidateQueries({ queryKey: ['company', id] }), client.invalidateQueries({ queryKey: ['warnings'] })]),
+  })
+}
 
 export function useControl(id: string, action: 'resume' | 'cancel') {
   const client = useQueryClient()

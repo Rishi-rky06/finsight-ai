@@ -22,7 +22,8 @@ function Trend({ chart }: { chart: Extract<Chart, { kind: 'trend' }> }) {
           <figcaption className="mb-1 text-sm">{name} <span className="text-muted">({chart.unit})</span></figcaption>
           <ResponsiveContainer width="100%" height={190}>
             <BarChart data={chart.data} margin={{ top: 20, right: 8, left: 8, bottom: 0 }}>
-              <XAxis dataKey="period" tick={text} tickLine={false} axisLine={{ stroke: 'var(--line)' }} />
+              <XAxis dataKey="period" tick={text} tickLine={false} axisLine={false} tickMargin={chart.data.some((d) => Number(d[key]) < 0) ? 18 : 4} height={40} />
+              <ReferenceLine y={0} stroke="var(--line)" />
               <Tooltip {...tooltip} formatter={(v) => [`${full(v)} ${chart.unit}`, name]} />
               <Bar dataKey={key} fill="var(--up)" barSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false}>
                 <LabelList dataKey={key} position="top" formatter={full} {...label} />

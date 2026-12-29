@@ -2,8 +2,9 @@ import pandas as pd
 import pytest
 
 from finsight_mcp.analysis import metrics
-from finsight_mcp.companies import find_company, load_companies, named_companies, suggest
+from finsight_mcp.companies import load_companies
 from finsight_mcp.documents.discovery import guess_report, verify_report
+from finsight_mcp.names import find_company, named_companies, suggest
 from finsight_mcp.sources import yahoo
 
 
@@ -31,11 +32,39 @@ def test_companies_named_in_a_question(question, ids):
     assert named_companies(question) == ids
 
 
+@pytest.mark.parametrize("question, says", [
+    ("Overview of Reliance Power for FY2025", "Reliance Power is not covered"),
+    ("overview of reliance power", "reliance power is not covered"),
+    ("Reliance Naval profit", "Reliance Naval is not covered"),
+    ("ICICI Securities profit in FY2024", "ICICI Securities is not covered"),
+    ("Compare TCS and Nestle India in FY2025", "Nestle India is not covered"),
+    ("Compare Zoho and TCS", "Zoho is not covered"),
+    ("compare tcs and zerodha", "zerodha is not covered"),
+    ("Compare TCS, Infosys and Kaynes Technology", "Kaynes Technology is not covered"),
+    ("South Indian Bank profit", "South Indian Bank is not covered")])
+def test_a_company_that_is_not_covered_is_named_not_dropped(question, says):
+    with pytest.raises(ValueError, match=says):
+        named_companies(question)
+
+
+@pytest.mark.parametrize("question, ids", [
+    ("Infosys Operating Cash Flow and Revenue FY2023", ["infosys"]),
+    ("How did the Reserve Bank of India's rates affect HDFC Bank?", ["hdfcbank"]),
+    ("Did Infosys grow in Europe and America?", ["infosys"]),
+    ("I think Tata Steel's recovery is real. Try to prove me wrong", ["tatasteel"]),
+    ("Is ITC\u2019s FY2025 profit jump from its normal business or a one-off?", ["itc"]),
+    ("TCS, INFOSYS AND WIPRO REVENUE", ["tcs", "infosys", "wipro"]),
+    ("Did Titan promise to cut debt?", ["titan"])])
+def test_ordinary_words_next_to_a_name_do_not_refuse_it(question, ids):
+    assert named_companies(question) == ids
+
+
 def test_an_ambiguous_name_is_not_guessed():
     with pytest.raises(ValueError, match="Say which one"):
         named_companies("Tata Motors profit")
     assert named_companies("Tata Motors Passenger Vehicles profit") == ["tmpv"]
     assert "Reliance" in suggest("relience")
+    assert "Did you mean" not in suggest("Give an overview of Nestle India") + suggest("Overview of IDBI Bank")
 
 
 @pytest.mark.parametrize("url, period", [
@@ -76,7 +105,8 @@ def test_a_bank_gets_no_cash_flow_or_margin_ratios():
     data = made_up({"Total Revenue": (1e11, 9e11), "Net Interest Income": (1e11, 2e11), "Net Income Including Noncontrolling Interests": (4e10, 5e10)})
     facts = metrics.index(yahoo.parse(find_company("HDFC Bank"), ["FY2023", "FY2024"], data))
     found = {c.metric: c.value for c in metrics.calculate(facts, "FY2024") if c.value}
-    assert found == {"net_interest_income_growth": "100.0", "net_profit_growth": "25.0", "return_on_equity": "5.0"}
+    assert found == {"net_interest_income_growth": "100.0", "net_profit_growth": "25.0", "return_on_equity": "5.0",
+                     "net_interest_income_change": "10000", "net_profit_change": "1000"}
 
 
 def test_missing_total_revenue_is_filled_only_when_the_two_rows_agree():

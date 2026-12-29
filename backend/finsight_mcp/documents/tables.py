@@ -11,7 +11,10 @@ from finsight_mcp.documents.extract import trailing_numbers
 TITLE = re.compile(r"x?(consolidated|standalone)?(balancesheets?|statements?ofprofitandloss|statements?ofcashflows?).{0,80}")
 KINDS = {"b": "balance_sheet", "p": "profit_and_loss", "c": "cash_flow"}
 HEAD_ROWS = 10
-_NOTE = re.compile(r"^(?:\d+(?:\.\d+)*(?:\([a-z]+\))?,?|and|&)$", re.I)
+_NOTE = re.compile(r"^(?:[a-z]?\d+(?:\.\d+)*[a-z]?(?:\([a-z]+\))?(?:,\d+[a-z]?)*,?|and|&)$", re.I)
+# "VII. Profit before tax (V - VI)": the number in front and the formula behind are not part of the name.
+_NUMBERING = re.compile(r"^\(?[ivx]+[.)]\s*(?=\S)|^[ivx]+\s+(?=\S)")
+_FORMULA = re.compile(r"\s*\([ivxa-h](?:[ivxa-h\s+±–-]*[ivxa-h])?\)$")
 
 # metric -> (section or None, pattern for the whole row label). The first matching row wins.
 ROWS: dict[str, dict[str, tuple[str | None, str]]] = {
@@ -21,7 +24,7 @@ ROWS: dict[str, dict[str, tuple[str | None, str]]] = {
         "other_income": (None, r"other income(, net)?"),
         "total_income": (None, r"total income"),
         "finance_cost": (None, r"finance costs?"),
-        "depreciation": (None, r"depreciation(,| and) amorti[sz]ation( and impairment)? expenses?"),
+        "depreciation": (None, r"depreciation(,| and) amorti[sz]ation( and impairment)? expenses?|depreciation expenses?"),
         "profit_before_tax": (None, r"profit before (income )?tax(es)?"),
         "tax_expense": (None, r"total tax expenses?"),
         "current_tax": (None, r"current tax"),
@@ -30,10 +33,13 @@ ROWS: dict[str, dict[str, tuple[str | None, str]]] = {
     },
     "balance_sheet": {
         "trade_receivables": ("current assets", r"trade receivables|billed"),
+        "inventories": ("current assets", r"inventories"),
         "unbilled_revenue": ("current assets", r"unbilled( receivables| revenues?)?"),
         "cash_and_equivalents": ("current assets", r"cash and cash equivalents"),
         "current_assets": (None, r"total current assets"),
         "noncurrent_assets": (None, r"total non-current assets"),
+        "assets_held_for_sale": (None, r"(non-current )?assets?( and disposal groups?)?( classified as)? held for sale"),
+        "liabilities_held_for_sale": (None, r"liabilities( directly)?( associated with| classified as| relating to| of)?.* held for sale"),
         "total_assets": (None, r"total assets"),
         "total_equity": (None, r"total equity"),
         "borrowings_noncurrent": ("non-current liabilities", r"(loans and )?borrowings"),
@@ -50,6 +56,7 @@ ROWS: dict[str, dict[str, tuple[str | None, str]]] = {
         "cf_tax_expense": ("operating", r"(income )?tax expenses?"),
         "cf_depreciation": ("operating", r"depreciation(,| and) amorti[sz]ation( and impairment)?( expenses?)?"),
         "change_receivables": ("operating", r"(\(increase\)/decrease in )?trade receivables( and unbilled revenues?)?|billed"),
+        "change_inventories": ("operating", r"(\(increase\)/decrease in )?inventories"),
         "change_unbilled": ("operating", r"(\(increase\)/decrease in )?unbilled( receivables)?( and contract assets)?"),
         "change_loans": ("operating", r"loans and other financial assets"),
         "change_other_assets": ("operating", r"loans, other financial assets and other assets|(\(increase\)/decrease in )?other assets"),
@@ -58,13 +65,13 @@ ROWS: dict[str, dict[str, tuple[str | None, str]]] = {
         "change_other_financial_liabilities": ("operating", r"other financial liabilities"),
         "change_other_liabilities": ("operating", r"(other financial liabilities, )?other liabilities and provisions"),
         "change_contract_liabilities": ("operating", r"(increase/\(decrease\) in )?contract liabilities|unearned and deferred revenues?"),
-        "cash_from_operations": ("operating", r"cash generated from operat(ions|ing activities before taxes)"),
-        "income_taxes_paid": ("operating", r"(income )?taxes paid.*"),
+        "cash_from_operations": ("operating", r"(net )?cash generated from operat(ions|ing activities)( before tax(es)?)?|cash flows? from operating activities post working capital changes"),
+        "income_taxes_paid": ("operating", r"((direct|income) )?tax(es)? paid.*"),
         "operating_cash_flow": (None, r"net cash.* operating activities"),
         "capex": ("investing", r"expenditure on property, plant and equipment.*|payments? for purchase of property, plant and equipment"),
         "investing_cash_flow": (None, r"net cash.* investing activities"),
         "financing_cash_flow": (None, r"net cash.* financing activities"),
-        "net_change_in_cash": (None, r"net (increase|decrease|change|\(decrease\)|increase ?/ ?\(decrease\)|\(decrease\) ?/ ?increase).* cash and cash equivalents.*"),
+        "net_change_in_cash": (None, r"(net )?(increase|decrease|change|\(decrease\)|increase ?/ ?\(decrease\)|\(decrease\) ?/ ?increase).* cash and cash equivalents.*"),
     },
 }
 # When a page has no readable title, these rows together identify the statement.
@@ -115,7 +122,8 @@ def row_label(row: str) -> str:
     tokens = tokens[: len(tokens) - len(values)]
     while tokens and _NOTE.match(tokens[-1]):
         tokens.pop()
-    return re.sub(r"[#*^]", "", " ".join(tokens)).strip(" :").lower()
+    label = re.sub(r"[#*^\x00-\x1f]", "", " ".join(tokens)).strip(" :").lower()
+    return _FORMULA.sub("", _NUMBERING.sub("", label)) or label
 
 
 def _squeeze(text: str) -> str:
@@ -212,12 +220,15 @@ def _parse(kind: str, basis: str, group: list[dict[str, Any]], extra: dict[str, 
         for row in page["rows"]:
             label = row_label(row)
             section = _section(kind, label, section)
-            values = [number(t) for t in trailing_numbers(row)[-2:]]
+            found = trailing_numbers(row)
+            # Four figures in a cash flow: each year has its amount and, beside it, a subtotal.
+            values = [number(t) for t in (found[::2] if kind == "cash_flow" and len(found) == 4 else found[-2:])]
             if len(values) < 2:
                 continue
             if kind == "cash_flow" and section == "operating" and "cash_from_operations" not in done \
-                    and not _squeeze(label).startswith("operatingprofitbefore") and (label or operating) \
-                    and not (values[0] > 2000 and values[0] - values[1] in (1, -1) and not label):
+                    and not re.match(r"operating(profit|cashflows?)before", _squeeze(label)) and (label or operating) \
+                    and not (values[0] > 2000 and values[0] - values[1] in (1, -1) and not label) \
+                    and not (not label and _is_subtotal(values, operating)):
                 operating.append(values)
             for metric, (where, pattern) in ROWS[kind].items():
                 if metric in done or (where and where != section):
@@ -229,6 +240,16 @@ def _parse(kind: str, basis: str, group: list[dict[str, Any]], extra: dict[str, 
                     break
     _check(st, [f"FY{y}" for y in years], operating)
     return st
+
+
+def _is_subtotal(values: list[Decimal], rows: list[list[Decimal]]) -> bool:
+    """True when the row repeats the sum of two or more rows just above it, in both years."""
+    sums = [Decimal(0), Decimal(0)]
+    for n, row in enumerate(reversed(rows), start=1):
+        sums = [s + v for s, v in zip(sums, row, strict=True)]
+        if n > 1 and all(abs(s - v) <= Decimal("0.05") * n for s, v in zip(sums, values, strict=True)) and any(values):
+            return True
+    return False
 
 
 def _section(kind: str, label: str, current: str) -> str:
@@ -249,12 +270,11 @@ def _check(st: Statement, periods: list[str], operating: list[list[Decimal]]) ->
     def compare(name: str, total: str, *parts: str, optional: str | None = None) -> None:
         for period in periods:
             values = [got.get((m, period)) for m in (total, *parts)]
-            if optional:
-                values.append(got.get((optional, period), Decimal(0)))
             if any(v is None for v in values):
                 return
             difference = values[0] - sum(values[1:])  # type: ignore[operator, arg-type]
-            if abs(difference) > tolerance:
+            extra = got.get((optional, period), Decimal(0)) if optional else Decimal(0)  # some count it in, some show it apart
+            if min(abs(difference), abs(difference - extra)) > tolerance:
                 st.problems.append(f"{name} is off by {difference} in {period}")
                 return
         st.passed.append(name)
@@ -262,8 +282,9 @@ def _check(st: Statement, periods: list[str], operating: list[list[Decimal]]) ->
     if st.kind == "balance_sheet":
         compare("assets = equity + liabilities", "total_assets", "equity_and_liabilities")
         compare("equity + liabilities adds up", "equity_and_liabilities", "total_equity", "noncurrent_liabilities",
-                "current_liabilities")
-        compare("current + non-current assets", "total_assets", "current_assets", "noncurrent_assets")
+                "current_liabilities", optional="liabilities_held_for_sale")
+        compare("current + non-current assets", "total_assets", "current_assets", "noncurrent_assets",
+                optional="assets_held_for_sale")
     elif st.kind == "profit_and_loss":
         compare("total income adds up", "total_income", "revenue", "other_income",
                 optional="other_operating_income")

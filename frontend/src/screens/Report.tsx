@@ -48,6 +48,36 @@ export function Report() {
             ))}
           </div>
         </Card>
+        {report.tests && report.tests.length > 0 && (
+          <Card title={report.tests.some((t) => t.verdict.endsWith('your view')) ? 'What the figures say about your view' : 'Explanations tested against the figures'}>
+            <ul className="divide-y divide-line text-sm">
+              {report.tests.map((t) => (
+                <li key={t.name} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
+                  <span className="font-medium">{t.verdict}</span><div>{t.name}. <span className="text-muted"><Cited text={t.text} open={byN} /></span></div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-muted">Code did these tests. Figures can rule out an explanation or show that it is large enough to matter. The reason itself has to come from the filing.</p>
+          </Card>
+        )}
+        {report.promises && report.promises.length > 0 && (
+          <Card title="Plans and what became of them">
+            <ul className="divide-y divide-line text-sm">
+              {report.promises.map((p) => (
+                <li key={p.n + p.quote} className="grid gap-1 py-4 sm:grid-cols-[13rem_1fr]">
+                  <span className="font-medium">{p.outcome}</span>
+                  <div className="space-y-2">
+                    <p className="font-medium">{p.promise}</p>
+                    <p>{p.period}: “{p.quote}” <Citation n={p.n} open={byN} /></p>
+                    {p.outcome_quote && p.outcome_n && <p>Later: “{p.outcome_quote}” <Citation n={p.outcome_n} open={byN} /></p>}
+                    {p.reason && <p className="text-muted">{p.reason}</p>}
+                    {p.figures && <p><Cited text={p.figures} open={byN} /></p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        )}
         {report.charts.length > 0 && <Card title="Charts"><Charts charts={report.charts} /></Card>}
         {report.tables.map((t) => <FigureTable key={t.title} table={t} open={byN} />)}
         {report.claims.length > 0 && (

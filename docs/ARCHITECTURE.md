@@ -31,6 +31,7 @@ Three facts found while preparing this plan shaped the design:
 - Infosys, TCS and Wipro as the only MVP companies (extended to 220 on 2026-12-29 at the user's request)
 - Gemini Flash-Lite as primary provider and Groq as fallback
 - Portfolio features removed from scope
+- Extended on 2026-12-29 with a scanner, cases, challenges, a check of past plans and a watch list. See [INVESTIGATOR_PLAN.md](INVESTIGATOR_PLAN.md). It adds the collections `scans` and `watched`, two screens and two prompts, but no MCP tool and no agent
 
 ## 1. Repository audit
 

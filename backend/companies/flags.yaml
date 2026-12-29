@@ -1,0 +1,13 @@
+# Warnings of the scanner. Each has the points it starts with; the size of the movement can double them.
+# These are starting values. evaluation/backtest.py shows how much they say about the next year.
+profit_up_cash_down: {points: 30, profit_growth_pct: 5, cash_growth_pct: -10}
+revenue_up_cash_down: {points: 15, revenue_growth_pct: 5, cash_growth_pct: -10}
+weak_cash_conversion: {points: 20, below: 0.5}
+receivables_outgrow_revenue: {points: 20, over_revenue_points: 15, min_days: 20, min_growth_pct: 10}
+inventory_outgrows_revenue: {points: 20, over_revenue_points: 20, min_days: 20, min_growth_pct: 10}
+one_off_profit: {points: 20, share_pct: 20}
+debt_jump: {points: 20, growth_pct: 40, min_debt_to_equity: 0.5}
+profit_up_operations_down: {points: 25, profit_growth_pct: 5, operating_growth_pct: -5}
+margin_fall: {points: 10, margin_points: 3}
+lender_profit_up_income_down: {points: 25, profit_growth_pct: 5, income_growth_pct: 0}
+profit_fall: {points: 10, growth_pct: -25}

@@ -63,6 +63,67 @@ def test_a_statement_that_does_not_add_up_is_refused():
     assert not s.ok and s.problems
 
 
+MADE_UP_CASH_FLOW = """Consolidated Statement of Cash Flows
+for the year ended March 31, 2024
+(in crore)
+March 31, 2024 March 31, 2023
+A. Cash flows from operating activities
+Profit before tax 100 90
+Depreciation expense 20 10
+Finance costs 5 25 5 15
+\x07Operating profit before working capital changes 125 105
+Inventories (30) (10)
+Trade receivables (10) 5
+(40) (5)
+Cash generated from operations before tax 85 100
+Direct taxes paid (net of refund) (25) (20)
+Net cash from operating activities (A) 60 80
+B. Cash flows from investing activities
+Net cash used in investing activities (B) (30) (50)
+C. Cash flows from financing activities
+Net cash used in financing activities (C) (10) (20)
+Increase/ (decrease) in cash and cash equivalents (A+B+C) 20 10"""
+MADE_UP_BALANCE_SHEET = """Consolidated Balance Sheet
+as at March 31, 2024
+(in crore)
+March 31, 2024 March 31, 2023
+I. Non-current assets
+Property, plant and equipment 3 F165 500 400
+Total non-current assets 500 400
+II. Current assets
+(a) Inventories 14 F190 90 60
+Total current assets 90 60
+III. Assets held for sale 10 40
+IV. Total assets (I + II + III) 600 500
+Total equity 400 300
+Total non-current liabilities 100 120
+Total current liabilities 93 70
+Liabilities associated with assets held for sale 7 10
+Total equity and liabilities 600 500"""
+
+
+def made_up(text):
+    (s,) = read_statements([{"n": 1, "rows": text.splitlines()}])
+    return s, {(f.metric, f.period): f.value for f in s.figures}
+
+
+def test_other_company_layouts_are_read():
+    s, got = made_up(MADE_UP_CASH_FLOW)
+    assert s.ok and "operating rows add up" in s.passed
+    assert (got["change_inventories", "FY2024"], got["operating_cash_flow", "FY2023"], got["income_taxes_paid", "FY2024"]) == (-30, 80, -25)
+    s, got = made_up(MADE_UP_BALANCE_SHEET)
+    assert s.ok and len(s.passed) == 3 and got["total_assets", "FY2024"] == 600
+
+
+@pytest.mark.parametrize("text, right, wrong", [
+    (MADE_UP_CASH_FLOW, "Inventories (30) (10)", "Inventories (70) (10)"), (MADE_UP_CASH_FLOW, "(40) (5)", "(60) (5)"),
+    (MADE_UP_BALANCE_SHEET, "held for sale 10 40", "held for sale 30 40"), (MADE_UP_BALANCE_SHEET, "liabilities 93 70", "liabilities 63 70")])
+def test_a_wrong_figure_in_any_of_them_is_still_refused(text, right, wrong):
+    assert right in text
+    s, _ = made_up(text.replace(right, wrong, 1))
+    assert not s.ok and s.problems
+
+
 def test_number_formats():
     assert [number(t) for t in ("(279)", "1,46,767", "—", "0.5")] == [-279, 146767, 0, Decimal("0.5")]
     assert trailing_numbers("Depreciation 2.2, 2.4.2 and 2.21 4,225 3,476")[-2:] == ["4,225", "3,476"]

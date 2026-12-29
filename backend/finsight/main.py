@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 from pymongo.errors import PyMongoError
 from starlette.exceptions import HTTPException
 
-from finsight.api import health, research
+from finsight.api import health, research, warnings
 from finsight.config import ToolSettings, get_settings
 from finsight.db import connect, create_indexes
 from finsight.graph.nodes import Deps
@@ -35,7 +35,9 @@ async def running(app: FastAPI, settings: ToolSettings, db: Any, gateway: Gatewa
         await service.pause_interrupted()
         app.state.db, app.state.gateway, app.state.tools, app.state.service = db, gateway, tools, service
         worker = asyncio.create_task(service.work())
+        await service.scan_if_due()
         yield
+        await service.stop_scan()
         worker.cancel()
         with contextlib.suppress(asyncio.CancelledError):
             await worker
@@ -58,6 +60,7 @@ def create_app(lifespan: Any) -> FastAPI:
     app = FastAPI(title="FinSight AI", lifespan=lifespan)
     app.include_router(health.router)
     app.include_router(research.router)
+    app.include_router(warnings.router)
 
     @app.exception_handler(HTTPException)
     async def http_error(_: Request, e: HTTPException) -> JSONResponse:

@@ -1,11 +1,31 @@
 # FinSight AI
 
-FinSight scans 220 large companies listed on the NSE in India for figures that do not fit together, and investigates why. For each question it plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
+An agent that researches Indian listed companies and shows its evidence. It screens 220 large NSE companies for figures that do not fit together, using Yahoo Finance data. Then it investigates why: it plans, reads the annual report where one can be found, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
+
+![ITC's FY2025 profit jump, with each possible explanation tested against the figures](docs/images/itc-case.png)
+
+*A real run on a free model, 5 model calls. Net profit rose by ₹14,301 crore, but a gain of ₹14,455 crore came from a business that was sold or closed. The normal business added ₹524 crore.*
+
+**Built with** Python, FastAPI, LangGraph, MCP, MongoDB, React and TypeScript.
+
+## Results in short
+
+| Test on 20 questions about Infosys, TCS and Wipro | Result |
+| --- | --- |
+| Expected figures cited correctly | 50 of 50 |
+| Quoted passages found on the cited page | 6 of 6 |
+| Trick questions handled | 4 of 4 |
+| Main causes of a cash flow change named in the claims | 3 of 10 |
+| Model calls and time per question, on average | 4.0 calls, 31 seconds |
+
+7 of 9 targets are met. This is the second run, after faults found by the first one were fixed, so it is not an independent test. All numbers, misses and caveats are under [Evaluation](#evaluation).
+
+## What makes it different
 
 - **The model never supplies a number.** Python calculates every figure. The model writes `[[F12]]`, and code inserts the value, unit, year and citation. A sentence with a typed figure is removed.
 - **Replanning is driven by evidence.** If revenue rises while cash flow falls, the next step is the filing, not a guess.
 - **Checks run in code first.** Wrong period, mixed currency, standalone against consolidated, false quotes, and causes that moved the other way are rejected before a model is asked about meaning.
-- **Small budget.** At most 8 model calls per question, on free tiers.
+- **Small budget.** At most 8 model calls per question, on free tiers. Scanning all companies uses none.
 
 This is research output, not investment advice.
 
@@ -21,6 +41,8 @@ This is research output, not investment advice.
 | Watch | Watch Titan and ITC | 0 |
 | Research | Compare revenue growth at TCS, Infosys and Wipro in FY2023 | up to 8 |
 
+![Warnings for all companies, heaviest first](docs/images/warnings.png)
+
 Start with **Scan all companies** on the first page. It takes about one and a half minutes the first time. A warning means "worth checking". It is not proof of wrongdoing and, as [our own test](docs/BACKTEST.md) shows, it does not predict next year's profit.
 
 ## How it works
@@ -31,7 +53,11 @@ question -> Planner -> tools (MCP server) -> Analyst -> Critic -> Writer -> cite
               +------------- replan ------------+----------+
 ```
 
-React and Vite on the front, FastAPI and LangGraph behind it, a separate MCP server with 11 tools, MongoDB for sessions and checkpoints. The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+React and Vite on the front, FastAPI and LangGraph behind it, a separate MCP server with 11 tools, MongoDB for sessions and checkpoints.
+
+**Why a separate MCP server?** The tools download and read files from outside. They run in their own process, which never receives the model keys. The same tools also work in MCP Inspector or another MCP client. The checks on claims stay outside MCP, so that a model cannot skip them.
+
+The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Set up
 
@@ -115,6 +141,8 @@ How to read this:
 
 - 220 companies, up to three per question. Add more with `cd backend && uv run python ../scripts/add_companies.py "TICKER|Everyday name"`. Companies whose reported years are not all April to March, such as Nestlé India and ABB India, are left out.
 - Infosys, TCS and Wipro have filing links checked by hand. For the others, first figures come from Yahoo Finance (usually the last four years), and the annual report is searched for on the company's own site. The report says which of the two an answer rests on.
+- The operating margin depends on the source. For Wipro FY2023 it is 15.4% with SEC data, as the company states, and 14.9% when worked out from its annual report.
+- When asked which of two companies is better, the answer may show both figures without naming one.
 - Annual reports are not always found. Some sites forbid automated downloads or drop the connection. The cause of a change is then left unresolved.
 - Statement figures are used only when the statement adds up. Of ten new companies' reports, six gave checked figures. For the rest the commentary is still read, and the figures stay unconfirmed.
 - Warnings rest on yearly figures from Yahoo Finance, so an error there can cause a false warning. "One-off items" follow Yahoo's classification. Brokers and asset managers get no cash or debt warnings.

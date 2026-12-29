@@ -1,7 +1,9 @@
 # Development status
 
+A log in the order of the work, so early entries describe the state at that time. The latest state is at the end, under "Tests with real models".
+
 ## Blockers and decisions
-- **No `.env` and no LLM or Tavily keys were found (2026-12-29).** Live LLM runs, live web search and the evaluation are not tested. Everything else is.
+- **No `.env` and no LLM or Tavily keys were found (2026-12-29).** Live LLM runs, live web search and the evaluation were not tested at that time. All three were done later, see below.
 - The three documents were in the project root. Copies are tracked in `docs/`; the originals are untouched and ignored by git.
 - infosys.com and tcs.com answer curl with 403 but accept HTTPX with the honest `FinSightAI` user agent, which is what the app uses.
 - "Fail at startup if a key is missing" means at least one LLM provider key. Without Groq there is no fallback; without Tavily, web search is off.
@@ -48,7 +50,7 @@
 ## Phase 6: evaluation
 - Works: 20 questions (6 overview, 6 investigation, 4 comparison, 4 trap), nine metrics with tests, runner with resume and quota stop, four ablation switches, README table.
 - `--check-dataset`: all 54 expected figures and key sentences are printed on the pages named. All are marked `needs_human_review: true`.
-- **Not run: the baseline, the ablations and prompt tuning.** They need a model key. "Done when" is therefore not met yet. Command and steps: `docs/EVALUATION.md`.
+- **Not run in this phase, for lack of a key.** The 20 questions were run later, see the end. The ablations have still not been run, so "Done when" is only partly met. Command and steps: `docs/EVALUATION.md`.
 - Fixes found on the way: two-column pages no longer mix their columns; an overview question that the evidence cannot answer is now unresolved; a comparison with a missing year now replans to the filing (Yahoo has no TCS FY2022).
 
 ## Phase 7: API and frontend
@@ -78,7 +80,7 @@
 | Blocked primary provider switches to the fallback | Passed | Live: invalid Gemini key, Groq finished the run |
 | Stop mid-run and resume repeats at most one step | Passed | Real process kill, above |
 | PDFs older than 24 hours are removed | Passed | `test_cache.py`; runs at start, after sessions and every 30 minutes when idle |
-| Evaluation and ablations come from one command, saved in git | **Not tested** | Ready, not run |
+| Evaluation and ablations come from one command, saved in git | Partly | 20 questions run and saved. Ablations not run |
 | New user can set up from the README alone | Partly | Fresh clone installs, builds and passes the tests; no person has tried it |
 
 After the last extraction and label changes, the live search test passed again and the statement tables of the real filings still reconcile, with Wipro FY2026 refused as before. A fresh clone installs, builds and passes: `160 passed`. That check found that the test data had been left out of git; it is now tracked.

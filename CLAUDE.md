@@ -1,6 +1,6 @@
 # FinSight AI
 
-Agentic financial research on 220 large NSE companies (Infosys, TCS and Wipro set up by hand, the rest in `backend/companies/nse.csv`). It scans them for figures that do not fit together, investigates why, tests opinions and checks past plans. Design: `docs/ARCHITECTURE.md`, scanner and cases: `docs/INVESTIGATOR_PLAN.md`. Build order: `docs/IMPLEMENTATION_PLAN.md`. State: `DEVELOPMENT_STATUS.md`.
+Agentic financial research on 220 large NSE companies (Infosys, TCS and Wipro set up by hand, the rest in `backend/companies/nse.csv`). It scans them for figures that do not fit together, investigates why, tests opinions and checks past plans. Design: `docs/ARCHITECTURE.md`, scanner and cases: `docs/INVESTIGATOR_PLAN.md`. Build order: `docs/IMPLEMENTATION_PLAN.md`. State: `DEVELOPMENT_STATUS.md`. Evaluation results: `docs/EVALUATION.md`.
 
 ## Rules
 - The LLM never calculates or types figures. Python calculates; text refers to `[[F12]]` (fact) or `[[C3]]` (calculation).

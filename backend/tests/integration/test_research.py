@@ -162,7 +162,7 @@ async def test_every_prompt_fits_the_limit(make_service):
     await run(service, "Compare TCS, Infosys and Wipro in FY2023")
     from finsight.agents import profiles as p
     from finsight.llm.gateway import MAX_INPUT_TOKENS, estimate_tokens
-    longest = max(estimate_tokens(p.system_prompt(x)) for x in (p.PLANNER, p.ANALYST, p.CRITIC, p.WRITER))
+    longest = max(estimate_tokens(p.system_prompt(x)) for x in (p.PLANNER, p.ANALYST, p.CRITIC, p.WRITER, p.CHALLENGE_WRITER))
     assert longest + max(map(estimate_tokens, service.llm.prompts)) <= MAX_INPUT_TOKENS + longest
     assert max(map(estimate_tokens, service.llm.prompts)) <= MAX_INPUT_TOKENS
 

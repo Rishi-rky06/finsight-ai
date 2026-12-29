@@ -15,11 +15,13 @@ from finsight.evidence.critic import (
     sentences,
     typed_figures,
 )
+from finsight.evidence.explanations import AGAINST
 from finsight.evidence.store import TOKEN, Evidence, Record, show_number, visible_sets
 from finsight_mcp.analysis.metrics import CASH_FLOW_LINES
 from finsight_mcp.companies import is_lender, load_companies
 
 DISCLAIMER = "Research output, not investment advice."
+NOTHING_AGAINST = "Nothing in the figures and passages read clearly speaks against it. That does not prove the view right."
 NAMES = {
     "revenue": "Revenue", "net_profit": "Net profit", "operating_cash_flow": "Operating cash flow",
     "free_cash_flow": "Free cash flow", "operating_margin": "Operating margin", "net_margin": "Net margin",
@@ -149,6 +151,8 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     titles = {"summary": "Summary", "what_changed_and_why": "What changed and why", "counter_arguments": "Counter-arguments",
               "risks": "Risks"}
     if challenge:  # the evidence against comes first
+        if not texts["counter_arguments"] and not any(t["verdict"] == AGAINST for t in tests or []):
+            texts["counter_arguments"] = NOTHING_AGAINST
         titles |= {"what_changed_and_why": "Evidence for your view", "counter_arguments": "Evidence against your view"}
         texts = {k: texts[k] for k in ("summary", "counter_arguments", "what_changed_and_why", "risks")}
     sections = [{"title": titles[k], "text": insert_figures(t, evidence, cites)} for k, t in texts.items() if t]

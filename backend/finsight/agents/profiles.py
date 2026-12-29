@@ -7,10 +7,10 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from finsight.schemas import AnalystOutput, CriticOutput, ReportDraft, ResearchPlan
+from finsight.schemas import AnalystOutput, ChallengeDraft, CriticOutput, ReportDraft, ResearchPlan
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = "2026-12-29.5"
+PROMPT_VERSION = "2026-12-29.6"
 
 
 @dataclass(frozen=True)
@@ -23,6 +23,7 @@ PLANNER = Profile("planner", ResearchPlan)
 ANALYST = Profile("analyst", AnalystOutput)
 CRITIC = Profile("critic", CriticOutput)
 WRITER = Profile("writer", ReportDraft)
+CHALLENGE_WRITER = Profile("writer_challenge", ChallengeDraft)
 
 
 @lru_cache

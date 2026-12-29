@@ -19,7 +19,15 @@ from finsight_mcp.companies import get_company
 from finsight_mcp.statements import latest_period
 
 LOOK_FOR = ("we plan to expand capacity, target, aim, intend, will invest in the coming years",
-            "outlook: expect to reduce debt, improve margin, capital expenditure planned, guidance for next year")
+            "outlook: expect to reduce debt, improve margin, capital expenditure planned, guidance for next year",
+            "our goal is to reach by 2030, committed to achieve in the next five years",
+            "new plant under construction, expected to be commissioned, will be completed, proposed to set up",
+            "strategy: we aim to grow, launch, enter new markets, over the next three years")
+# Words of someone looking ahead. "Performance targets" belong to share options, not to the company's plans.
+AHEAD = re.compile(r"\b(plan(?:s|ned|ning)? to|aim(?:s|ing)? to|intends? to|(?<!performance )targets?|goals?|on track|under construction|expect(?:s|ed)? to|"
+                   r"proposed? to|committed to|envision(?:s|ed)?|by (?:fy ?|fiscal )?20\d\d|(?:over|in) the (?:next|coming)|"
+                   r"will (?:be|invest|add|expand|set up|launch|complete|reach|increase|reduce))\b", re.I)
+MAX_PASSAGES = 12
 MAX_PROMISES = 5
 Topic = Literal["debt", "capex", "margin", "growth", "other"]
 FIGURES = {"debt": "total_debt", "capex": "capex", "margin": "operating_margin", "growth": "revenue"}
@@ -67,9 +75,27 @@ def years_for(periods: list[str]) -> tuple[str, str]:
 
 
 def is_quoted(quote: str | None, passage: str) -> bool:
-    def plain(text: str) -> str:
-        return re.sub(r"[^a-z0-9%]+", " ", text.lower()).strip()
-    return bool(quote) and len(plain(quote or "").split()) >= 4 and plain(quote or "") in plain(passage)
+    """The same words in the same order. Spaces and marks are ignored, because a PDF splits words at the end of a line."""
+    words = re.findall(r"[a-z0-9%]+", (quote or "").lower())
+    return len(words) >= 4 and "".join(words) in "".join(re.findall(r"[a-z0-9%]+", passage.lower()))
+
+
+def cut_to_page(quote: str, passage: str) -> str | None:
+    """The longest stretch of a joined-up quote that really stands in the passage, with dots where it was cut.
+
+    Pages with two columns break sentences, and models mend them. Only what is printed together may be shown as a quote."""
+    if is_quoted(quote, passage):
+        return quote
+    words = quote.split()
+    runs = [words[i:j] for i in range(len(words)) for j in range(i + 6, len(words) + 1)]
+    best = max((r for r in runs if AHEAD.search(" ".join(r)) and is_quoted(" ".join(r), passage)), key=len, default=None)
+    return None if best is None else f"{'' if best[0] == words[0] else '… '}{' '.join(best)}{'' if best[-1] == words[-1] else ' …'}"
+
+
+def _looking_ahead(refs: list[str], evidence: store.Evidence) -> list[str]:
+    """Passages about the future, those with the most different such words first. The word search alone also finds accounting notes."""
+    words = {r: {" ".join(w.lower().split()) for w in AHEAD.findall(evidence[r]["passage"])} for r in refs}
+    return sorted((r for r in refs if words[r]), key=lambda r: -len(words[r]))[:MAX_PASSAGES]
 
 
 async def run(deps: Deps, session: dict[str, Any]) -> dict[str, Any]:
@@ -104,15 +130,18 @@ async def run(deps: Deps, session: dict[str, Any]) -> dict[str, Any]:
 
     refs = [r for words in LOOK_FOR for r in await tool("research_filings", f"Read what {company.short} planned in {first}", query=words, periods=[first])]
     evidence = await store.load(deps.db, sid)
-    refs = [r for r in dict.fromkeys(refs) if r in evidence and r[0] == "P" and evidence[r]["period"] < last]
+    refs = _looking_ahead([r for r in dict.fromkeys(refs) if r in evidence and r[0] == "P" and evidence[r]["period"] < last], evidence)
     found = await ask(FINDER, Prompt(system_prompt(FINDER), f"Company: {company.name}. Annual report around {first}.",
                                      store.passage_lines(evidence, refs), f"Question: {session['question']}")) if refs else None
     kept: list[Promise] = []
     dropped: list[Promise] = []
     for p in (found.promises if found else [])[:MAX_PROMISES]:
-        ok = p.passage_id in refs and is_quoted(p.quote, evidence[p.passage_id]["passage"])
-        (kept if ok else dropped).append(p)
-    await log_event(deps.db, sid, "analyst", f"Plans found: {len(kept)}. Rejected because the quote is not in the report: {len(dropped)}")
+        # The quote decides: a model that names the wrong passage for real words is corrected.
+        ref = next((r for r in refs if is_quoted(p.quote, evidence[r]["passage"])), p.passage_id)
+        quote = cut_to_page(p.quote, evidence[ref]["passage"]) if ref in refs else None
+        (kept if quote else dropped).append(p.model_copy(update={"passage_id": ref, "quote": quote}) if quote else p)
+    await log_event(deps.db, sid, "analyst", f"Plans found: {len(kept)}. Rejected because the quote is not in the report: {len(dropped)}",
+                    data={"rejected": [{"quote": p.quote, "passage": p.passage_id} for p in dropped]})
 
     later: list[list[str]] = []
     for p in kept:
@@ -151,7 +180,7 @@ def _report(session: dict[str, Any], name: str, first: str, last: str, evidence:
                      "outcome_n": cites.number(ref) if ref else None, "reason": reason, "figures": _figures(p.topic, evidence, first, last, cites)})
     counts = {o: sum(r["outcome"] == o for r in rows) for o in [*OUTCOMES.values()]}
     listed = ", ".join(f"{c} {o.lower()}" for o, c in counts.items() if c)
-    summary = f"{name}'s {first} report: {len(rows)} plans were checked against the {last} report. Result: {listed}." if rows else \
+    summary = f"{name}'s {first} report: {len(rows)} {'plan was' if len(rows) == 1 else 'plans were'} checked against the {last} report. Result: {listed}." if rows else \
         f"No plan with an exact quote was found in {name}'s {first} report."
     limits = ["Only the passages that match the search were read, so a plan can be mentioned elsewhere in the report.",
               "“Not found” does not mean that a plan was dropped or broken."]

@@ -110,6 +110,13 @@ class ReportDraft(Strict):
     risks: str
 
 
+class ChallengeDraft(Strict):
+    summary: str
+    evidence_against: str
+    evidence_for: str
+    risks: str
+
+
 class Budget(BaseModel):
     """What one session may spend, and what it has spent so far."""
 

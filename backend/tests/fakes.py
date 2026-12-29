@@ -118,6 +118,10 @@ class ScriptedLLM:
         return {"summary": claims[0] if claims else "This question is unresolved.",
                 "what_changed_and_why": " ".join(claims[1:]), "counter_arguments": "", "risks": "This rests on one filing."}
 
+    def ChallengeDraft(self, text):
+        d = self.ReportDraft(text)
+        return {"summary": d["summary"], "evidence_against": "", "evidence_for": d["what_changed_and_why"], "risks": d["risks"]}
+
 
 def scripted_yahoo(symbol):
     """Made-up round numbers with the shape of Yahoo's tables."""

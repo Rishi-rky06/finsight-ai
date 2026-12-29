@@ -1,11 +1,17 @@
 """Scans, cases, challenges, plans and watching, with cut filings, made-up provider figures and a scripted model."""
 
+import re
+
 import pytest
 
 from finsight import promises, scan
+from finsight.evidence import report
+from finsight.evidence.explanations import AGAINST
+from finsight.graph import nodes
 from finsight.schemas import ResearchRequest
 from finsight_mcp import companies
 from finsight_mcp.sources import yahoo
+from tests.fakes import ScriptedLLM
 
 
 @pytest.fixture
@@ -131,6 +137,53 @@ async def test_plans_need_quotes_that_are_really_in_the_reports(make_service, db
     assert rows[0]["outcome_quote"] and rows[1]["outcome_quote"] is None and "dropped" in rows[1]["reason"]
     assert "moon" not in str(rows) and session["budget"]["calls"] == 2
     assert any("left out" in x for x in session["report"]["limitations"])
+
+
+async def test_a_challenge_puts_each_side_in_its_own_section(make_service, db):
+    class TwoSided(ScriptedLLM):
+        def ChallengeDraft(self, text):
+            claims = re.findall(r"^- \[[^\]]+\] (.*?) \(evidence:", text, re.M)
+            return {"summary": claims[0], "evidence_against": claims[0], "evidence_for": claims[1], "risks": ""}
+    service = make_service(TwoSided())
+    _, sid = await service.ask(ResearchRequest(question="I think Infosys got stronger in FY2023. Prove me wrong"))
+    assert await service.run(sid) == "done" and "ReportDraft" not in service.llm.calls
+    sections = {s["title"]: s["text"] for s in (await db.sessions.find_one({"_id": sid}))["report"]["sections"]}
+    assert list(sections)[:3] == ["Summary", "Evidence against your view", "Evidence for your view"]
+    assert sections["Evidence against your view"] == sections["Summary"] != sections["Evidence for your view"]
+
+
+def test_an_empty_side_against_is_said_openly():
+    def titles(tests):
+        r = report.build("q", {"summary": "", "what_changed_and_why": "", "counter_arguments": "", "risks": ""}, [], {}, [], [], [], "", [], tests, True)
+        return {s["title"]: s["text"] for s in r["sections"]}
+    assert titles([])["Evidence against your view"] == report.NOTHING_AGAINST
+    assert "Evidence against your view" not in titles([{"name": "Debt rose", "verdict": AGAINST, "text": "It rose."}])
+
+
+def test_a_missing_filing_is_mentioned_even_when_provider_figures_exist():
+    have = {"F1": {"kind": "fact", "company_id": "titan", "period": "FY2025"}}
+    filing, figures = "No filing found for Titan Company Limited covering FY2025", "No yahoo figures found for Titan Company Limited FY2025"
+    assert nodes._still_true([filing, figures], have) == [filing]
+
+
+def test_plans_are_looked_for_in_passages_about_the_future():
+    texts = {"P1": "RSUs vest on achievement of certain performance targets.", "P2": "The plant will be completed by 2030 and we aim to add another.",
+             "P3": "Return on equity 34.0 30.2", "P4": "We plan to open a campus."}
+    assert promises._looking_ahead(list(texts), {k: {"passage": v} for k, v in texts.items()}) == ["P2", "P4"]
+
+
+def test_a_quote_may_be_split_at_a_line_end_but_not_changed():
+    page = "We will open a new plant in the environ-\nment park by 2030, subject to approval."
+    assert promises.is_quoted("open a new plant in the environment park", page)
+    assert not promises.is_quoted("open a new plant in the business park", page)
+    assert not promises.is_quoted("new plant by 2030, subject to approval", page)
+
+
+def test_a_quote_joined_across_columns_is_cut_to_what_is_printed():
+    page = "In this decade we aim to double the output Our offices are open of both plants by 2030."
+    assert promises.cut_to_page("In this decade we aim to double the output of both plants by 2030.", page) == "In this decade we aim to double the output …"
+    assert promises.cut_to_page("we aim to double the output", page) == "we aim to double the output"
+    assert promises.cut_to_page("We plan to sell both plants by 2030", page) is None
 
 
 async def test_the_api_lists_warnings_and_company_pages(make_service, four_companies):

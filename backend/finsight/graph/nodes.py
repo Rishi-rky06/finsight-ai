@@ -12,6 +12,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from finsight.agents.profiles import (
     ANALYST,
+    CHALLENGE_WRITER,
     CRITIC,
     PLANNER,
     WRITER,
@@ -30,7 +31,6 @@ from finsight.schemas import (
     Budget,
     CriticOutput,
     PlanStep,
-    ReportDraft,
     ResearchPlan,
     ToolArgs,
 )
@@ -354,18 +354,20 @@ class Nodes:
         body = ["CHECKED CLAIMS\n" + ("\n".join(lines) or "none"), "FIGURES\n" + store.table(evidence, state["question"], state["plan"]["periods"], 3_000),
                 *_ranked_lines(evidence, state["plan"]),
                 *_tested(state, evidence),
-                *(["The user states an opinion. counter_arguments holds the evidence against it, what_changed_and_why the evidence for it, "
-                   "and summary says how well it holds up."] if state["options"].get("mode") == "challenge" else []),
                 "Explanations considered: " + ("; ".join(state["explanations"]) or "none"),
                 "Other explanations that would fit: " + ("; ".join(alternatives) or "none"),
                 "Unresolved: " + ("; ".join(unresolved) or "none")]
-        prompt = Prompt(system_prompt(WRITER), "\n\n".join(body), question=f"Question: {state['question']}")
+        challenge = state["options"].get("mode") == "challenge"
+        prompt = Prompt(system_prompt(CHALLENGE_WRITER if challenge else WRITER), "\n\n".join(body), question=f"Question: {state['question']}")
         try:
-            draft: ReportDraft = await self.ask(WRITER, state, prompt, budget)
+            draft: dict[str, str] = (await self.ask(CHALLENGE_WRITER if challenge else WRITER, state, prompt, budget)).model_dump()
+            if challenge:
+                draft = {"summary": draft["summary"], "counter_arguments": draft["evidence_against"],
+                         "what_changed_and_why": draft["evidence_for"], "risks": draft["risks"]}
         except (InvalidOutput, BudgetExceeded) as e:
             await self.log(state, "writer_failed", f"The report is built by code instead: {e}")
             return await self._finish(state, None, evidence)
-        return await self._finish(state, draft.model_dump(), evidence)
+        return await self._finish(state, draft, evidence)
 
     @step
     async def code_report(self, state: ResearchState, budget: Budget) -> Update:
@@ -407,7 +409,7 @@ def _still_true(notes: list[str], evidence: store.Evidence) -> list[str]:
         years = re.findall(r"FY\d{4}", note)
         # The longest name, because "Bank of India" is also part of "State Bank of India".
         company = max((c for c in load_companies().values() if c.name in note), key=lambda c: len(c.name), default=None)
-        return note.startswith("No ") and bool(years) and company is not None and all((company.id, y) in have for y in years)
+        return bool(re.match(r"No .*figures", note)) and bool(years) and company is not None and all((company.id, y) in have for y in years)
     return [n for n in notes if not found(n)]
 
 

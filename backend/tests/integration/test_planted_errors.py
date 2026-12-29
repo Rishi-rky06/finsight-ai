@@ -232,3 +232,12 @@ async def test_a_better_source_without_the_year_does_not_hide_the_year(case):
     assert "FY2024" not in store.table(case.evidence, "cash", ["FY2022", "FY2023"])  # both cover these, so the filing wins
     assert "[[F901]]" in store.table(case.evidence, "cash", ["FY2023", "FY2024"])
     assert "FY2024" in str(report.key_figures(case.evidence, ["FY2023", "FY2024"], report.Citations()))
+
+
+async def test_a_partly_read_filing_does_not_hide_the_fuller_source(case):
+    """Seen with Titan: only the balance sheet of the filing passed the checks, and the report came out empty."""
+    for r in case.evidence.values():
+        if r["kind"] == "fact" and r["source"] == "filing" and r["metric"] in store.CORE:
+            r["metric"] = "inventories"
+    ref = case.ref("operating_cash_flow", source="edgar")
+    assert f"[[{ref}]]" in store.table(case.evidence, "cash", ["FY2022", "FY2023"])

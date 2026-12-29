@@ -105,4 +105,14 @@ async def test_resume_and_cancel(api, db):
 
 async def test_options(api):
     body = (await api.get("/api/options")).json()
-    assert [c["id"] for c in body["companies"]] == ["infosys", "tcs", "wipro"] and len(body["periods"]) == 5
+    assert [c["id"] for c in body["companies"]][:3] == ["infosys", "tcs", "wipro"] and len(body["periods"]) == 5
+    assert len(body["companies"]) > 200
+
+
+@pytest.mark.parametrize("question, says", [
+    ("What was the revenue of Relience Industries?", "Did you mean Reliance Industries Limited?"),
+    ("How did Tata Motors do in FY2025?", "Tata Motors can mean"),
+    ("Compare TCS, Infosys, Wipro and Coforge", "at most 3 companies")])
+async def test_a_question_without_clear_companies_is_refused_before_any_model_call(api, question, says):
+    r = await api.post("/api/research", json={"question": question})
+    assert r.status_code == 422 and says in r.json()["message"]

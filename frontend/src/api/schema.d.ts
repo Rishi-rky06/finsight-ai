@@ -250,6 +250,20 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** Coverage */
+        Coverage: {
+            /** Company */
+            company: string;
+            /** Name */
+            name: string;
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "filing" | "edgar" | "yahoo" | "web";
+            /** Text */
+            text: string;
+        };
         /** Driver */
         Driver: {
             /** Name */
@@ -379,6 +393,11 @@ export interface components {
             contradictions: string[];
             /** Unresolved */
             unresolved: string[];
+            /**
+             * Coverage
+             * @default []
+             */
+            coverage: components["schemas"]["Coverage"][];
             /** Limitations */
             limitations: string[];
             /** Stop Reason */

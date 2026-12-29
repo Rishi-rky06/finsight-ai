@@ -42,7 +42,7 @@ async def session_of(db: AsyncDatabase, sid: str) -> dict[str, Any]:
 @router.get("/options")
 async def options() -> Options:
     last = int(latest_period()[2:])
-    return Options(companies=[CompanyOut(id=c.id, name=c.name) for c in load_companies().values()],
+    return Options(companies=[CompanyOut(id=c.id, name=c.short) for c in load_companies().values()],
                    periods=[f"FY{y}" for y in range(last, last - 5, -1)])
 
 

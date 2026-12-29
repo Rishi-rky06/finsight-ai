@@ -2,7 +2,8 @@
 
 import re
 from html import unescape
-from urllib.parse import urljoin, urlsplit
+from typing import Any
+from urllib.parse import unquote, urljoin, urlsplit
 
 from finsight_mcp.companies import Company
 from finsight_mcp.results import DocumentRef
@@ -39,6 +40,44 @@ def guess_period(url: str, text: str) -> str | None:
         if m:
             return f"FY20{m.group(2)}"
     return None
+
+
+_REPORT = re.compile(r"annual[-_ ]*report|annualrep|integrated[-_ ]*(annual[-_ ]*)?report|report[-_ ]*(and|&)[-_ ]*accounts|annual[-_ ]*accounts", re.I)
+_PART = re.compile(r"annexure|board|index|snapshot|presentation|release|chapter|extract|intimation|letter|addendum|corrigendum|half|quarter|q[1-4]\b", re.I)
+
+
+def guess_report(url: str, title: str) -> str | None:
+    """The fiscal year of a full annual report found by a search, or None when it is something else.
+
+    File names vary far more than on the investor pages that parse_links reads, so this accepts more
+    names; verify_report then checks the text of the file."""
+    path = unquote(urlsplit(url).path)
+    name = path.rsplit("/", 1)[-1]
+    if not name.lower().endswith(".pdf") or "subsidiar" in path.lower() or _OTHER.search(name) or _PART.search(name):
+        return None
+    if not _REPORT.search(name):
+        return None
+    period = guess_period(name, "") or guess_period(path, title)
+    if period is None:
+        years = re.findall(r"(?<!\d)20\d\d(?!\d)", name) or re.findall(r"(?<!\d)20\d\d(?!\d)", path)
+        period = f"FY{years[-1]}" if years else None
+    return period if period and int(period[2:]) >= OLDEST else None
+
+
+def verify_report(company: Company, period: str, pages: list[dict[str, Any]]) -> None:
+    """A searched report must be this company's, for this year. Its own text decides, not its file name."""
+    text = " ".join(" ".join(p["text"].lower().split()) for p in pages)
+    names = {re.sub(r" (limited|ltd\.?)$", "", n.lower()) for n in [company.name, *company.aliases]}
+    if max(text.count(form) for n in names for form in (n, n.replace("&", "and"))) < 3:
+        raise ValueError(f"the file does not look like a report of {company.name}")
+    year = int(period[2:])
+    counts = {y: len(re.findall(rf"march,? (?:31(?:st)?,? )?{y}\b", text)) + len(re.findall(rf"\b{y - 1}[-\u2013]{y % 100:02d}\b", text))
+              for y in range(year - 2, year + 3)}
+    best = max(counts, key=lambda y: counts[y])
+    if best != year or counts[year] < 10:
+        raise ValueError(f"the file does not look like the report for {period}")
+    if len(pages) < 40:
+        raise ValueError("the file is too short to be a full annual report")
 
 
 def make_document(company: Company, doc_type: str, period: str, basis: str, title: str, url: str) -> DocumentRef:

@@ -1,10 +1,9 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { useSession, type Report as ReportData, type Source } from '../api/client'
+import { useCompanyName, useSession, type Report as ReportData, type Source } from '../api/client'
 import { Charts } from '../components/Charts'
 import { EvidencePanel } from '../components/EvidencePanel'
 import { Card, Loading, Notice, Problem } from '../components/ui'
-import { companyName } from '../format'
 
 
 export function Report() {
@@ -28,6 +27,13 @@ export function Report() {
             <Link className="text-accent underline" to={`/run/${id}?replay`}>Replay this run</Link>
           </p>
         </header>
+        {report.coverage && report.coverage.length > 0 && (
+          <ul aria-label="What this answer is based on" className="flex flex-wrap gap-2 text-sm">
+            {report.coverage.map((c) => (
+              <li key={c.company} className="rounded-md border border-line px-3 py-1"><span className="font-medium">{c.name}:</span> {c.text}</li>
+            ))}
+          </ul>
+        )}
         {report.partial && <Notice>This is a partial report, built by code from the evidence found before the run paused. <Link className="text-accent underline" to={`/run/${id}`}>Resume the run</Link></Notice>}
         {report.unresolved.length > 0 && (
           <Notice><p className="font-semibold">Unresolved</p><ul className="list-disc pl-5">{report.unresolved.map((u) => <li key={u}>{u}</li>)}</ul></Notice>
@@ -101,6 +107,7 @@ function Cited({ text, open }: { text: string; open: (n: number) => void }) {
 }
 
 function FigureTable({ table, open }: { table: ReportData['tables'][number]; open: (n: number) => void }) {
+  const companyName = useCompanyName()
   const several = new Set(table.rows.map((r) => r.company)).size > 1
   return (
     <Card title={table.title}>

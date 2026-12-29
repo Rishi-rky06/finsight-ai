@@ -4,6 +4,7 @@ from collections.abc import Callable, Iterable
 from decimal import ROUND_HALF_UP, Decimal
 
 from finsight.schemas import FinancialFact
+from finsight_mcp.companies import is_lender
 from finsight_mcp.results import Calculation
 
 
@@ -19,6 +20,9 @@ CASH_FLOW_LINES = (
     "change_other_assets", "change_payables", "change_other_financial_liabilities", "change_other_liabilities",
     "change_payables_and_other", "change_contract_liabilities", "income_taxes_paid",
 )
+# The only calculations that mean the same for a bank or insurer: deposits and loans move its cash flow,
+# and it has no current assets, receivables or operating margin in the usual sense.
+LENDER_METRICS = {"revenue_growth", "net_interest_income_growth", "net_profit_growth", "net_margin", "return_on_equity"}
 DEBT_LINES = ("borrowings", "borrowings_current", "borrowings_noncurrent",
               "lease_liabilities", "lease_liabilities_current", "lease_liabilities_noncurrent")
 
@@ -116,7 +120,7 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
         return facts.get((metric, period))
 
     out: list[Calculation | None] = [growth(facts, m, period) for m in (
-        "revenue", "net_profit", "operating_cash_flow", "trade_receivables")]
+        "revenue", "net_interest_income", "net_profit", "operating_cash_flow", "trade_receivables")]
     out += [
         operating_margin(facts, period),
         _result("net_margin", period, [f("net_profit"), f("revenue")], "%", "net profit / revenue x 100",
@@ -140,13 +144,18 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
         debt_to_equity(facts, period),
     ]
     out += [change(facts, m, period) for m in ("operating_cash_flow", *CASH_FLOW_LINES)]
-    return [c for c in out if c is not None]
+    lender = bool(facts) and is_lender(next(iter(facts.values())).company_id)
+    return [c for c in out if c is not None and (not lender or c.metric in LENDER_METRICS)]
 
 
 def debt_to_equity(facts: Facts, period: str) -> Calculation | None:
     equity = facts.get(("total_equity", period))
+    total = facts.get(("total_debt", period))
+    if total:
+        return _result("debt_to_equity", period, [equity, total], "x", "total debt, leases included / total equity",
+                       lambda e, d: d / e, "0.01")
     debts = [f for m in DEBT_LINES if (f := facts.get((m, period)))]
-    if not debts:
+    if not debts or debts[0].source == "yahoo":  # leases alone would hide the borrowings of most companies
         return None
     warning = None if any(f.metric.startswith("borrowings") for f in debts) else \
         "no borrowings line found; debt is lease liabilities only"

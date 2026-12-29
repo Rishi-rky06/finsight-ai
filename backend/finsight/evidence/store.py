@@ -12,6 +12,7 @@ from pymongo import ASCENDING
 from pymongo.asynchronous.database import AsyncDatabase
 
 from finsight.schemas import now
+from finsight_mcp.companies import load_companies
 from finsight_mcp.facts import AUTHORITY
 
 Record = dict[str, Any]
@@ -70,8 +71,10 @@ async def add_result(db: AsyncDatabase, session_id: str, data: dict[str, Any]) -
 
 def _source_title(f: dict[str, Any]) -> str:
     if f["source"] == "filing":
-        name = " ".join(w.upper() if w in ("tcs", "ar") or w.startswith("fy") else w for w in f["document_id"].split("-"))
-        return f"{name[0].upper()}{name[1:].replace(' AR ', ' annual report ')}, page {f['page']}"
+        words = [w.upper() if w == "ar" or w.startswith("fy") else w for w in f["document_id"].split("-")[1:]]
+        company = load_companies().get(f["company_id"])
+        name = " ".join([company.short if company else f["company_id"], *words])
+        return f"{name.replace(' AR ', ' annual report ')}, page {f['page']}"
     return "SEC EDGAR, Form 20-F data" if f["source"] == "edgar" else "Yahoo Finance (provider data, not confirmed in a filing)"
 
 
@@ -81,17 +84,23 @@ PRIORITY = ["revenue", "operating_cash_flow", "net_profit", "operating_margin", 
             "revenue_growth", "operating_cash_flow_growth", "net_profit_growth", "receivable_days", "net_margin"]
 
 
+CORE = ("revenue", "net_profit", "operating_cash_flow")
+
+
 def visible_sets(evidence: Evidence, periods: list[str]) -> set[tuple]:
-    """One comparable set per company and basis: the one that covers most of the years asked for, then the most
-    authoritative. Showing rupee filing figures next to dollar provider figures only invites mixing them up."""
-    years: dict[tuple, dict[tuple, set[str]]] = {}
+    """One comparable set per company and basis: the one with most of the core figures for the years asked for,
+    then the most authoritative. A filing of which only the balance sheet could be read must not hide revenue and cash flow.
+    Showing rupee filing figures next to dollar provider figures only invites mixing them up."""
+    covered: dict[tuple, dict[tuple, set[tuple[str, str]]]] = {}
     for r in evidence.values():
-        if r["kind"] == "fact" and not r["stale"] and r["metric"] in ("revenue", "operating_cash_flow", "total_assets"):
+        if r["kind"] == "fact" and not r["stale"] and r["metric"] in (*CORE, "total_assets"):
             place = (r["company_id"], r["basis"].replace("unknown", "consolidated"))
-            years.setdefault(place, {}).setdefault((r["authority"], r["currency"], r["source"]), set()).add(r["period"])
+            figures = covered.setdefault(place, {}).setdefault((r["authority"], r["currency"], r["source"]), set())
+            if r["metric"] in CORE and r["period"] in periods:
+                figures.add((r["metric"], r["period"]))
     out = set()
-    for (company, _), sets in years.items():
-        best = max(sets, key=lambda k: (len(sets[k] & set(periods)), k))
+    for (company, _), sets in covered.items():
+        best = max(sets, key=lambda k: (len(sets[k]), k))
         out.add((company, best[2], best[1]))
     return out
 

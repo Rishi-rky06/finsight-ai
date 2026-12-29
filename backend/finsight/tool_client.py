@@ -18,7 +18,7 @@ TOOL_GROUPS: dict[str, set[str]] = {
     "web": {"web_search", "fetch_webpage"},
 }
 SLOW_TOOLS = TOOL_GROUPS["filings"]
-FAST_TIMEOUT, SLOW_TIMEOUT = 15.0, 90.0
+FAST_TIMEOUT, SLOW_TIMEOUT = 15.0, 240.0  # some company sites need minutes to send a report
 _SYSTEM_ENV = ("PATH", "SYSTEMROOT", "TEMP", "TMP", "HOME", "USERPROFILE", "LOCALAPPDATA", "APPDATA")
 
 

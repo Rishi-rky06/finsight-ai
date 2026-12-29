@@ -4,6 +4,7 @@ import asyncio
 from decimal import Decimal
 from typing import Any
 
+import pandas
 import yfinance
 
 from finsight.schemas import FinancialFact
@@ -13,6 +14,7 @@ from finsight_mcp.sources.edgar import UNITS
 
 ROWS: dict[str, tuple[str, str]] = {
     "revenue": ("income", "Total Revenue"),
+    "net_interest_income": ("income", "Net Interest Income"),
     "net_profit": ("income", "Net Income Including Noncontrolling Interests"),
     "profit_before_tax": ("income", "Pretax Income"),
     "operating_profit": ("income", "Operating Income"),
@@ -30,6 +32,7 @@ ROWS: dict[str, tuple[str, str]] = {
     "current_liabilities": ("balance", "Current Liabilities"),
     "trade_receivables": ("balance", "Accounts Receivable"),
     "cash_and_equivalents": ("balance", "Cash And Cash Equivalents"),
+    "total_debt": ("balance", "Total Debt"),
     "lease_liabilities": ("balance", "Capital Lease Obligations"),
 }
 
@@ -45,6 +48,24 @@ def _download(symbol: str) -> dict[str, Any]:
             "cash": ticker.cashflow, "balance": ticker.balance_sheet}
 
 
+def _with_revenue(income: Any) -> Any:
+    """Yahoo leaves "Total Revenue" empty for some companies or years and gives "Operating Revenue" instead.
+
+    That fills the hole only if the two agree wherever both are given."""
+    if income is None or "Operating Revenue" not in income.index:
+        return income
+    other = income.loc["Operating Revenue"]
+    if "Total Revenue" not in income.index:
+        return pandas.concat([income, other.to_frame("Total Revenue").T])
+    total = income.loc["Total Revenue"]
+    both = total.notna() & other.notna()
+    if ((total[both] - other[both]).abs() > 0.001 * total[both].abs()).any():
+        return income
+    income = income.copy()
+    income.loc["Total Revenue"] = total.fillna(other)
+    return income
+
+
 def parse(company: Company, periods: list[str], data: dict[str, Any]) -> list[FinancialFact]:
     """`financialCurrency` is the statement currency; the price currency can differ (INFY.NS)."""
     currency = data["currency"]
@@ -52,7 +73,12 @@ def parse(company: Company, periods: list[str], data: dict[str, Any]) -> list[Fi
         raise ValueError(f"Yahoo gave no usable statement currency for {company.id}")
     unit, scale = UNITS[currency]
     symbol, facts = company.tickers["yahoo"], []
+    data = {**data, "income": _with_revenue(data["income"])}
     for metric, (table, row) in ROWS.items():
+        if metric == "net_interest_income" and (not company.lender or company.insurer):
+            continue
+        if metric in ("revenue", "total_debt") and company.lender:
+            continue  # Yahoo's revenue is after interest paid, unlike the reported one; deposits are not debt
         frame = data[table]
         if frame is None or row not in frame.index:
             continue

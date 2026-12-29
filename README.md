@@ -1,6 +1,6 @@
 # FinSight AI
 
-Ask a financial question about Infosys, TCS or Wipro. FinSight plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
+Ask a financial question about any of 220 large companies listed on the NSE in India. FinSight plans the research, reads official filings, replans when the figures show something unexpected, checks its own claims, and writes a report where every figure opens its source.
 
 - **The model never supplies a number.** Python calculates every figure. The model writes `[[F12]]`, and code inserts the value, unit, year and citation. A sentence with a typed figure is removed.
 - **Replanning is driven by evidence.** If revenue rises while cash flow falls, the next step is the filing, not a guess.
@@ -73,7 +73,11 @@ No evaluation has been run yet.
 
 ## Known limits
 
-- Three companies. Their fiscal year ends in March.
+- 220 companies, up to three per question. Add more with `cd backend && uv run python ../scripts/add_companies.py "TICKER|Everyday name"`. Companies whose reported years are not all April to March, such as Nestlé India and ABB India, are left out.
+- Infosys, TCS and Wipro have filing links checked by hand. For the others, first figures come from Yahoo Finance (usually the last four years), and the annual report is searched for on the company's own site. The report says which of the two an answer rests on.
+- Annual reports are not always found. Some sites forbid automated downloads or drop the connection. The cause of a change is then left unresolved.
+- The table checks were built on IT company reports and refuse many other layouts. Commentary is still read; the figures then stay unconfirmed.
+- For banks, lenders and insurers only net profit, net interest income and return on equity are used.
 - TCS does not file with the SEC, so its first figures come from Yahoo Finance and are labelled as not confirmed until a filing is read.
 - The Wipro FY2026 annual report has a table layout the checks refuse. SEC figures are used for that year.
 - Scanned pages are reported as unreadable. There is no OCR.

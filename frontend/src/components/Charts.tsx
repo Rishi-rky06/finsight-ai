@@ -1,6 +1,6 @@
 import { Bar, BarChart, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { Report } from '../api/client'
-import { companyName } from '../format'
+import { useCompanyName } from '../api/client'
 
 type Chart = Report['charts'][number]
 const full = (v: unknown) => Number(v).toLocaleString('en-US')
@@ -61,6 +61,7 @@ function Drivers({ chart }: { chart: Extract<Chart, { kind: 'drivers' }> }) {
 }
 
 export function Charts({ charts }: { charts: Chart[] }) {
+  const companyName = useCompanyName()
   const several = new Set(charts.map((c) => c.company)).size > 1
   return (
     <div className="space-y-8">

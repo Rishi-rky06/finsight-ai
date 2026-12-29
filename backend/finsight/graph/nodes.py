@@ -35,7 +35,7 @@ from finsight.schemas import (
     ToolArgs,
 )
 from finsight.tool_client import TOOL_GROUPS, ToolClient
-from finsight_mcp.companies import load_companies
+from finsight_mcp.companies import MAX_COMPANIES, is_lender, load_companies
 from finsight_mcp.documents.cache import Cache
 from finsight_mcp.documents.extract import readable_text
 from finsight_mcp.facts import load_facts
@@ -103,7 +103,7 @@ class Nodes:
         allowed = self.deps.tools.allowed(groups)
         body = [f"TOOLS\n{tool_lines(self.deps.tools.descriptions, self.deps.tools.schemas, allowed)}",
                 f"Latest fiscal year with results: {latest_period()}. "
-                f"Companies named by the user: {', '.join(state['company_ids']) or 'none'}. Years: {', '.join(state['periods']) or 'none'}."]
+                f"Companies: {_company_lines(state)}. Years: {', '.join(state['periods']) or 'none'}."]
         if replanning:
             old = state["plan"]
             body += [f"REPLAN. Earlier plan covered {old['company_ids']} {old['periods']}, intent {old['intent']}.",
@@ -377,8 +377,9 @@ def _still_true(notes: list[str], evidence: store.Evidence) -> list[str]:
 
     def found(note: str) -> bool:
         years = re.findall(r"FY\d{4}", note)
-        company = next((c.id for c in load_companies().values() if c.name in note), None)
-        return note.startswith("No ") and bool(years) and all((company, y) in have for y in years)
+        # The longest name, because "Bank of India" is also part of "State Bank of India".
+        company = max((c for c in load_companies().values() if c.name in note), key=lambda c: len(c.name), default=None)
+        return note.startswith("No ") and bool(years) and company is not None and all((company.id, y) in have for y in years)
     return [n for n in notes if not found(n)]
 
 
@@ -405,11 +406,18 @@ def _years(missing: list[tuple[str, str]]) -> str:
     return ", ".join(f"{load_companies()[c].name} {p}" for c, p in missing)
 
 
+def _company_lines(state: ResearchState) -> str:
+    known = load_companies()
+    return "; ".join(f"{c} = {known[c].name}{' (lender or insurer: no cash flow analysis)' if is_lender(c) else ''}"
+                     for c in state["company_ids"]) or "none"
+
+
 def _missing_figures(plan: dict[str, Any], evidence: store.Evidence) -> list[tuple[str, str]]:
-    """Company years that were asked for, have been reported by now, and still have no revenue figure.
+    """Company years that were asked for, have been reported by now, and still have no revenue figure (net profit for a lender).
 
     Companies are compared in rupees, so with several of them a dollar figure does not count."""
-    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact" and r["metric"] == "revenue"
+    have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact"
+            and r["metric"] == ("net_profit" if is_lender(r["company_id"]) else "revenue")
             and (len(plan["company_ids"]) < 2 or r["currency"] == "INR")}
     return [(c, p) for c in plan["company_ids"] for p in plan["periods"] if (c, p) not in have and p <= latest_period()]
 
@@ -437,7 +445,7 @@ def _step(id: str, tool: str, purpose: str, **args: Any) -> PlanStep:
 
 def _tidy(plan: ResearchPlan, state: ResearchState, allowed: set[str]) -> dict[str, Any]:
     """Keep what is valid: known companies, well-formed years, allowed tools, six steps."""
-    known = set(load_companies())
+    known = set(state["company_ids"] or load_companies())  # the question decides the companies, not the model
     companies = [c for c in plan.company_ids if c in known] or state["company_ids"] or state["plan"].get("company_ids", [])
     periods = sorted({p for p in plan.periods if re.fullmatch(r"FY20\d\d", p)}) or state["periods"] or \
         state["plan"].get("periods") or [f"FY{int(latest_period()[2:]) - 1}", latest_period()]
@@ -460,7 +468,7 @@ def _tidy(plan: ResearchPlan, state: ResearchState, allowed: set[str]) -> dict[s
 
 def default_plan(state: ResearchState, plan: dict[str, Any], gaps: list[dict[str, Any]], allowed: set[str]) -> dict[str, Any]:
     """Used when the Planner fails twice or returns nothing usable."""
-    companies = plan.get("company_ids") or state["company_ids"] or list(load_companies())
+    companies = plan.get("company_ids") or state["company_ids"] or list(load_companies())[:MAX_COMPANIES]
     periods = plan.get("periods") or state["periods"] or [f"FY{int(latest_period()[2:]) - 1}", latest_period()]
     why = re.search(r"\b(why|cause|reason|explain)\b", state["question"], re.I)
     intent = plan.get("intent") or ("compare" if len(companies) > 1 else "investigate" if why else "overview")

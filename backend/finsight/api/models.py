@@ -129,6 +129,13 @@ class Audit(BaseModel):
     removed_sentences: list[RemovedSentence]
 
 
+class Coverage(BaseModel):
+    company: str
+    name: str
+    level: Literal["filing", "edgar", "yahoo", "web"]
+    text: str
+
+
 class Report(BaseModel):
     question: str
     written_by: Literal["model", "code"]
@@ -139,6 +146,7 @@ class Report(BaseModel):
     charts: list[TrendChart | DriversChart]
     contradictions: list[str]
     unresolved: list[str]
+    coverage: list[Coverage] = []  # older reports have none
     limitations: list[str]
     stop_reason: str
     sources: list[Source]

@@ -105,3 +105,14 @@ Faults that only real models or a used database showed, all fixed with a test:
 **Not checked live after these fixes:** only the Wipro FY2025 question was repeated with a real model. The others were repeated with the scripted model on live filings.
 
 Known weakness: Nemotron 3.5 Lightning typed figures instead of referring to them, so most of its claims were rejected. The report stays correct but thin. Use it as the last fallback.
+
+## 220 companies (2026-12-29)
+Approved by the user after the MVP. No live model calls were used.
+
+- `backend/companies/nse.csv` holds 217 companies. Names, websites and industries come from Yahoo Finance through `scripts/add_companies.py`, which refuses fiscal years that do not end in March.
+- Real figures were fetched for all 217. FY2023 to FY2025 are complete for 215. HDFC AMC lacks total debt, and Tata Motors (commercial vehicles) has no FY2023.
+- Annual reports were looked for at 12 companies, and 10 were found and read. Asian Paints forbids automated downloads, and L&T's server dropped the connection. Checked statement figures came from 3 of the 10 (Airtel, Titan, Dabur), and all those compared equal Yahoo's.
+- Found files must name the company and the right year in their own text. The next search result is tried when one fails.
+- Faults found with real data and fixed with a test: debt to equity counted only leases, a partly read filing hid the fuller source, and bank revenue meant something else than the reported one. Slow company sites also hit the 90 s tool limit, now 240 s.
+
+**Not done:** no question about a new company has been answered by a real model yet. The evaluation set still covers only Infosys, TCS and Wipro.

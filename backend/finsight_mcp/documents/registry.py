@@ -10,9 +10,9 @@ from pymongo.asynchronous.database import AsyncDatabase
 from pymongo.errors import DuplicateKeyError
 
 from finsight.schemas import now
-from finsight_mcp.companies import Company
+from finsight_mcp.companies import Company, get_company
 from finsight_mcp.documents.cache import Cache, sha256
-from finsight_mcp.documents.discovery import discover
+from finsight_mcp.documents.discovery import discover, verify_report
 from finsight_mcp.documents.extract import extract_pdf
 from finsight_mcp.results import DocumentRef
 from finsight_mcp.web.safe_fetch import FetchError, safe_fetch
@@ -48,11 +48,24 @@ class Registry:
             docs = [_ref(d) async for d in self.db.documents.find({"company_id": company.id, "stale": {"$ne": True}})]
             return docs, notes
 
-    async def add(self, doc: DocumentRef) -> None:
+    async def add(self, doc: DocumentRef) -> bool:
+        """Keep a searched filing. It replaces an earlier find for the same year that could not be used.
+
+        Returns whether the address is now the one to read. A failed address gets another chance after a day."""
+        old = await self.db.documents.find_one({"_id": doc.id})
+        if old:
+            again = old["status"] == "failed" and now() - _aware(old["last_verified_at"]) > RECHECK_CURRENT
+            tried = [] if again else [old["url"], *old.get("tried", [])]
+            if old["status"] != "failed" or doc.url in tried:
+                return False
+            await self.db.documents.update_one({"_id": doc.id}, {"$set": {"url": doc.url, "title": doc.title,
+                                                                          "status": "discovered", "tried": tried}})
+            return True
         await self.db.documents.update_one(
             {"_id": doc.id}, {"$setOnInsert": {**doc.model_dump(exclude={"id", "score", "decision"}), "version": 1,
                                                "discovered_at": now(), "last_verified_at": now(), "stale": False,
                                                "source": "web_search"}}, upsert=True)
+        return True
 
     async def get(self, document_id: str) -> DocumentRef:
         doc = await self.db.documents.find_one({"_id": document_id})
@@ -73,9 +86,11 @@ class Registry:
                 return await self._read(record)
             except (FetchError, ValueError, TimeoutError) as e:
                 reason = str(e) or type(e).__name__
-                if not isinstance(e, FetchError):  # a network problem may pass; a broken file will not
+                # A network problem may pass, a broken file will not. For a searched file another address is tried.
+                if not isinstance(e, FetchError) or record.get("source") == "web_search":
                     await self.db.documents.update_one({"_id": document_id},
-                                                       {"$set": {"status": "failed", "failure_reason": reason}})
+                                                       {"$set": {"status": "failed", "failure_reason": reason,
+                                                                 "last_verified_at": now()}})
                 raise FetchError(f"{record['title']} could not be read: {reason}") from e
 
     async def _read(self, record: dict[str, Any]) -> tuple[DocumentRef, dict[str, Any]]:
@@ -91,6 +106,8 @@ class Registry:
         if pages is None:
             async with asyncio.timeout(EXTRACT_SECONDS):
                 pages = await asyncio.to_thread(extract_pdf, data)
+            if record.get("source") == "web_search":
+                verify_report(get_company(record["company_id"]), record["periods"][-1], pages["pages"])
             self.cache.put("pdf", new_digest, data)
             self.cache.put_json("text", new_digest, pages)
         changes = {"sha256": new_digest, "etag": etag, "status": "ready", "last_verified_at": now(),

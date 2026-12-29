@@ -39,6 +39,11 @@ type Quota = Record<string, { requests_left: number }>
 
 export const useOptions = () =>
   useQuery({ queryKey: ['options'], queryFn: () => api<Schemas['Options']>('/options'), staleTime: Infinity })
+/** Turns a company ID into its name, once the list has loaded. */
+export function useCompanyName() {
+  const { data } = useOptions()
+  return (id: string) => data?.companies.find((c) => c.id === id)?.name ?? id.toUpperCase()
+}
 export const useQuota = () =>
   useQuery({ queryKey: ['quota'], queryFn: () => api<{ quota: Quota }>('/health').then((h) => h.quota) })
 export const useSessions = () => useQuery({ queryKey: ['sessions'], queryFn: () => api<SessionSummary[]>('/research') })

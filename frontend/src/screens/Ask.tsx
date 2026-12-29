@@ -7,6 +7,7 @@ const EXAMPLES = [
   "Why did Infosys's operating cash flow fall in FY2023 while revenue grew?",
   'Give an overview of TCS for FY2023',
   'Compare revenue growth at TCS, Infosys and Wipro in FY2023',
+  'Give an overview of Reliance Industries for FY2025',
 ]
 
 export function Ask() {
@@ -29,7 +30,7 @@ export function Ask() {
       <Card>
         <form onSubmit={submit} className="space-y-5">
           <div>
-            <label htmlFor="question" className="mb-2 block text-lg font-semibold">What do you want to know about Infosys, TCS or Wipro?</label>
+            <label htmlFor="question" className="mb-2 block text-lg font-semibold">What do you want to know about a listed Indian company?</label>
             <textarea id="question" rows={3} required minLength={5} maxLength={500} value={question} onChange={(e) => setQuestion(e.target.value)}
               className="w-full rounded-md border border-line bg-page p-3" />
             <ul className="mt-2 space-y-1 text-sm">
@@ -40,8 +41,7 @@ export function Ask() {
           </div>
           {options.error ? <Problem error={options.error} retry={options.refetch} /> : !options.data ? <Loading what="companies" /> : (
             <div className="flex flex-wrap gap-x-10 gap-y-4">
-              <Checks title="Companies (optional)" items={options.data.companies.map((c) => [c.id, c.name])} chosen={companies}
-                change={(i) => setCompanies(toggle(companies, i))} />
+              <CompanyPicker companies={options.data.companies} chosen={companies} change={(i) => setCompanies(toggle(companies, i))} />
               <Checks title="Fiscal years (optional)" items={options.data.periods.map((p) => [p, p])} chosen={periods}
                 change={(i) => setPeriods(toggle(periods, i))} />
               <fieldset className="text-sm">
@@ -65,6 +65,40 @@ export function Ask() {
         <PastSessions />
       </div>
     </div>
+  )
+}
+
+const MAX_COMPANIES = 3
+
+function CompanyPicker({ companies, chosen, change }: { companies: { id: string; name: string }[]; chosen: string[]; change: (id: string) => void }) {
+  const [text, setText] = useState('')
+  const full = chosen.length >= MAX_COMPANIES
+  const wanted = text.trim().toLowerCase()
+  const found = wanted ? companies.filter((c) => !chosen.includes(c.id) && (c.name.toLowerCase().includes(wanted) || c.id.startsWith(wanted))).slice(0, 6) : []
+  return (
+    <fieldset className="w-full text-sm sm:w-72">
+      <legend className="mb-1 font-medium">Companies (optional, up to {MAX_COMPANIES})</legend>
+      <input type="search" aria-label="Search companies" placeholder={`Search ${companies.length} companies`} value={text} disabled={full}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (found[0]) { change(found[0].id); setText('') } } }}
+        className="w-full rounded-md border border-line bg-page px-3 py-2 disabled:opacity-60" />
+      {wanted && !full && (
+        <ul className="mt-1 rounded-md border border-line">
+          {found.map((c) => (
+            <li key={c.id}><button type="button" className="w-full cursor-pointer px-3 py-1.5 text-left hover:bg-accent-soft"
+              onClick={() => { change(c.id); setText('') }}>{c.name}</button></li>
+          ))}
+          {found.length === 0 && <li className="px-3 py-1.5 text-muted">Not covered. Companies whose fiscal year does not end in March are left out.</li>}
+        </ul>
+      )}
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {chosen.map((id) => {
+          const name = companies.find((c) => c.id === id)?.name ?? id
+          return <li key={id}><button type="button" aria-label={`Remove ${name}`} onClick={() => change(id)}
+            className="cursor-pointer rounded-md bg-accent-soft px-2 py-1 text-accent">{name} ×</button></li>
+        })}
+      </ul>
+    </fieldset>
   )
 }
 

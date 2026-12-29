@@ -19,7 +19,7 @@ from finsight.graph.state import initial_state
 from finsight.graph.workflow import build_graph
 from finsight.llm.gateway import ProvidersUnavailable
 from finsight.schemas import Budget, ResearchRequest, now
-from finsight_mcp.companies import load_companies
+from finsight_mcp.companies import MAX_COMPANIES, load_companies, named_companies, suggest
 
 ACTIVE = ("queued", "running")
 CLEANUP_SECONDS = 1800
@@ -36,11 +36,17 @@ class ResearchService:
         unknown = set(request.company_ids) - set(load_companies())
         if unknown:
             raise ValueError(f"Unknown company: {', '.join(sorted(unknown))}")
+        # Settled before any model is called, so a question about no covered company costs nothing.
+        companies = request.company_ids or named_companies(request.question)
+        if not companies:
+            raise ValueError(f"No covered company is named in the question. {suggest(request.question)}")
+        if len(companies) > MAX_COMPANIES:
+            raise ValueError(f"Ask about at most {MAX_COMPANIES} companies at a time. This question names {len(companies)}.")
         budget = Budget.for_depth(request.depth)
         if options and "max_cycles" in options:
             budget.max_cycles = options["max_cycles"]
         await self.db.sessions.insert_one({
-            "_id": sid, **request.model_dump(), "status": "queued", "created_at": now(), "plan": None, "plans": [],
+            "_id": sid, **request.model_dump(), "company_ids": companies, "status": "queued", "created_at": now(), "plan": None, "plans": [],
             "budget": budget.model_dump(), "report": None, "stop_reason": None, "error": None, "cancel_requested": False,
             "options": options or {}})
         await log_event(self.db, sid, "queued", "Waiting to start")
@@ -119,11 +125,6 @@ class ResearchService:
         await self.db.sessions.update_one({"_id": sid}, {"$set": {"status": status, "updated_at": now(), **fields}})
         await log_event(self.db, sid, "status", summary, data={"status": status})
         return status
-
-
-def named_companies(question: str) -> list[str]:
-    return [c.id for c in load_companies().values()
-            if any(re.search(rf"\b{re.escape(a)}\b", question, re.I) for a in c.aliases)]
 
 
 def named_periods(question: str) -> list[str]:

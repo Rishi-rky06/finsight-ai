@@ -47,7 +47,8 @@ class ScriptedLLM:
 
     def ResearchPlan(self, text):
         question = text.rsplit("Question: ", 1)[1]
-        named = [c for c, w in (("infosys", "infosys"), ("tcs", "tcs"), ("wipro", "wipro")) if w in question.lower()]
+        listed = re.search(r"Companies: (.*)", text)
+        named = re.findall(r"(\w+) = ", listed.group(1)) if listed else ["infosys"]
         years = re.search(r"Years: ([^.]*)\.", text)
         periods = re.findall(r"FY\d{4}", years.group(1)) if years else []
         intent = "compare" if len(named) > 1 else "investigate" if "why" in question.lower() else "overview"

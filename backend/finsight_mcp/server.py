@@ -16,7 +16,7 @@ from finsight.db import connect
 from finsight.schemas import FinancialFact
 from finsight_mcp.analysis import metrics
 from finsight_mcp.analysis.anomalies import detect
-from finsight_mcp.companies import find_company, get_company, load_companies
+from finsight_mcp.companies import find_company, get_company, suggest
 from finsight_mcp.documents.cache import Cache
 from finsight_mcp.results import Calculation, CompanyInfo, Passage, ToolOutput
 from finsight_mcp.sources.filings import Filings, web_passages
@@ -41,7 +41,7 @@ def readable_errors[**P, R](tool: Callable[P, Awaitable[R]]) -> Callable[P, Awai
 
 def build_server(settings: ToolSettings, db: AsyncDatabase) -> MCPServer:
     server = MCPServer("finsight-research", log_level="WARNING",
-                       instructions="Financial statements, filings and metrics for Infosys, TCS and Wipro.")
+                       instructions="Financial statements, filings and metrics for large companies listed on the NSE in India.")
     cache = Cache(settings.cache_dir, settings.cache_max_bytes)
     filings = Filings(db, settings, cache)
 
@@ -59,7 +59,7 @@ def build_server(settings: ToolSettings, db: AsyncDatabase) -> MCPServer:
         """Find a covered company by name, alias or ticker."""
         company = find_company(query)
         if company is None:
-            raise ValueError(f"{query!r} is not covered. Covered: {', '.join(c.name for c in load_companies().values())}")
+            raise ValueError(f"{query!r} is not covered. {suggest(query)}")
         return CompanyInfo(**company.model_dump(include={"id", "name", "tickers", "aliases"}))
 
     @server.tool()

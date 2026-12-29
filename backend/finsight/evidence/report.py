@@ -17,6 +17,7 @@ from finsight.evidence.critic import (
 )
 from finsight.evidence.store import TOKEN, Evidence, Record, show_number, visible_sets
 from finsight_mcp.analysis.metrics import CASH_FLOW_LINES
+from finsight_mcp.companies import is_lender, load_companies
 
 DISCLAIMER = "Research output, not investment advice."
 NAMES = {
@@ -35,10 +36,14 @@ NAMES = {
     "change_other_liabilities": "Other liabilities and provisions", "change_contract_liabilities": "Contract liabilities",
     "income_taxes_paid": "Income taxes paid",
 }
-KEY_FIGURES = ["revenue", "net_profit", "operating_cash_flow", "free_cash_flow", "revenue_growth", "net_profit_growth",
+KEY_FIGURES = ["revenue", "net_interest_income", "net_profit", "operating_cash_flow", "free_cash_flow", "revenue_growth", "net_interest_income_growth",
+               "net_profit_growth",
                "operating_cash_flow_growth", "operating_margin", "net_margin", "cash_conversion", "receivable_days",
                "return_on_equity", "debt_to_equity"]
 
+
+COVERAGE = {"filing": "Company filing read", "edgar": "Official SEC figures only, no filing read",
+            "yahoo": "Basic figures from Yahoo Finance only, no filing read", "web": "Web pages only"}
 
 FALL_BEFORE = r"\b(fell|fall|falling|declined?|decreased?|dropped|down|shrank)( of| by)?\s*$"
 
@@ -148,6 +153,7 @@ def build(question: str, draft: dict[str, str] | None, claims: list[dict[str, An
     return {
         "question": question, "written_by": "code" if by_code else "model", "sections": sections, "claims": shown_claims,
         "tables": tables, "charts": charts(evidence, periods), "contradictions": conflicts, "unresolved": unresolved,
+        "coverage": coverage(evidence),
         "limitations": limitations(evidence, cites, notes, claims, by_code, periods), "stop_reason": stop_reason,
         "sources": [source(n, evidence[ref], evidence, cites) for n, ref in enumerate(cites.order, start=1)],
         "audit": {"rejected_claims": [{"text": c["text"], "reasons": c["problems"] or [c.get("reason") or "not supported"]}
@@ -290,9 +296,27 @@ def limitations(evidence: Evidence, cites: Citations, notes: list[str], claims: 
         out.append("Some figures come from Yahoo Finance and are not confirmed in a filing.")
     if any("not checked" in c["label"] for c in claims):
         out.append("Interpretations marked “meaning not checked” passed the code checks only.")
+    if any(is_lender(r["company_id"]) for r in evidence.values() if r.get("company_id")):
+        out.append("For banks, lenders and insurers, net profit and net interest income are used. Revenue from data providers, cash flow "
+                   "ratios and working capital ratios are left out, because they do not mean the same there.")
     if by_code:
         out.append("This text was assembled by code from checked evidence, without a language model.")
     return out + list(dict.fromkeys(notes))
+
+
+def short_name(company_id: str) -> str:
+    company = load_companies().get(company_id)
+    return company.short if company else company_id
+
+
+def coverage(evidence: Evidence) -> list[dict[str, str]]:
+    """What each company's answer rests on, so that basic figures are not mistaken for a read filing."""
+    out = []
+    for company in sorted({r["company_id"] for r in evidence.values() if r.get("company_id") and r["kind"] != "calculation"}):
+        origins = {r["source"] for r in evidence.values() if r.get("company_id") == company and r["kind"] != "calculation"}
+        level = next((s for s in ("filing", "edgar", "yahoo") if s in origins), "web")
+        out.append({"company": company, "name": short_name(company), "level": level, "text": COVERAGE[level]})
+    return out
 
 
 def code_draft(claims: list[dict[str, Any]], evidence: Evidence, anomalies: list[dict[str, Any]], periods: list[str]) -> dict[str, str]:
@@ -308,7 +332,7 @@ def code_draft(claims: list[dict[str, Any]], evidence: Evidence, anomalies: list
                 up = Decimal(new["value"]) >= Decimal(old["value"])
                 parts.append(f"{name_of(m).lower()} {'rose' if up else 'fell'} from [[{old['ref']}]] to [[{new['ref']}]]")
         if parts:
-            summary.append(f"{company.capitalize() if company != 'tcs' else 'TCS'}: {'; '.join(parts)}.")
+            summary.append(f"{short_name(company)}: {'; '.join(parts)}.")
     effects = drivers(evidence, periods)
     why = counter = ""
     if effects:

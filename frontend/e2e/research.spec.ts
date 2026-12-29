@@ -52,3 +52,22 @@ test('errors are explained', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('alert')).toContainText('The backend cannot be reached.')
 })
+
+test('pick a company from the list, and see what the answer is based on', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('Search companies').fill('relia')
+  await page.getByRole('button', { name: 'Reliance Industries Limited' }).click()
+  await expect(page.getByRole('button', { name: 'Remove Reliance Industries Limited' })).toBeVisible()
+  await page.getByRole('textbox').fill('Give an overview for FY2023')
+  await page.getByRole('button', { name: 'Start research' }).click()
+  await page.getByRole('link', { name: 'Open the report' }).click({ timeout: 20_000 })
+  await expect(page.getByRole('list', { name: 'What this answer is based on' }))
+    .toContainText('Reliance Industries Limited: Basic figures from Yahoo Finance only, no filing read')
+})
+
+test('a question about no covered company is refused with a reason', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('textbox').fill('What was the revenue of Relience Industries?')
+  await page.getByRole('button', { name: 'Start research' }).click()
+  await expect(page.getByRole('alert')).toContainText('Did you mean Reliance Industries Limited?')
+})

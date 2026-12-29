@@ -9,7 +9,7 @@ FinSight AI should be one FastAPI backend, one custom MCP server, one database a
 Three facts found while preparing this plan shaped the design:
 
 - **Free quotas are small.** Groq’s published limits are [100 requests a day and 8,000 tokens a minute](https://console.groq.com/docs/rate-limits) on its general-purpose models. Every call is therefore capped at 6,000 tokens, input and output together, so any call can move to any provider.
-- **NSE has [no free developer API for filings](https://dev.to/datadaemon/is-there-an-nse-india-api-for-corporate-announcements-corporate-actions-and-bulk-deals-json-2d48).** Documents come from company investor-relations sites first, starting with three companies.
+- **NSE has [no free developer API for filings](https://dev.to/datadaemon/is-there-an-nse-india-api-for-corporate-announcements-corporate-actions-and-bulk-deals-json-2d48).** Documents come from company investor-relations sites first, starting with three companies. Extended on 2026-12-29 to 220 (see README, "Known limits").
 - **Yahoo mixes currencies.** For INFY.NS it shows the [price in INR but the statements in USD](https://uk.finance.yahoo.com/quote/INFY.NS/financials). Every figure must carry its currency, unit, period and basis.
 
 ### What changes from the brief
@@ -28,7 +28,7 @@ Three facts found while preparing this plan shaped the design:
 ### Approved decisions
 
 - Three LLM roles for the MVP, with News and Risk added in Phase 8
-- Infosys, TCS and Wipro as the only MVP companies
+- Infosys, TCS and Wipro as the only MVP companies (extended to 220 on 2026-12-29 at the user's request)
 - Gemini Flash-Lite as primary provider and Groq as fallback
 - Portfolio features removed from scope
 
@@ -644,7 +644,7 @@ LangGraph adds its own checkpoint collections, managed by its MongoDB library. S
 
 | Proposed | Decision |
 | --- | --- |
-| `companies` | YAML files, since there are three companies |
+| `companies` | Three YAML files with checked filing links, and `nse.csv` for the rest |
 | `research_tasks`, `agent_outputs` | Inside `sessions` |
 | `source_metadata` | Inside `documents` and `evidence` |
 | `tool_execution_logs` | `events` |

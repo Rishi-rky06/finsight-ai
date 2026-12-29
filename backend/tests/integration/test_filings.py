@@ -9,6 +9,7 @@ from pydantic import SecretStr
 
 from finsight.tool_client import TOOL_GROUPS
 from finsight_mcp.documents import discovery, registry
+from finsight_mcp.documents.cache import Cache
 from finsight_mcp.server import build_server
 from finsight_mcp.web import search as web
 from finsight_mcp.web.safe_fetch import Fetched, FetchError
@@ -115,3 +116,35 @@ async def test_web_search_and_page_reading(tmp_path, monkeypatch):
     monkeypatch.setattr(web, "safe_fetch", fetch)
     page = await web.fetch_webpage("https://e.example/a", web.Cache(tmp_path))
     assert "large contract" in page["text"]
+
+
+async def test_a_searched_report_that_fails_is_replaced_by_the_next_one(db, tmp_path, monkeypatch):
+    """The first hit is another document; the second is the report. The result says a filing was read."""
+    from finsight.config import ToolSettings
+    from finsight_mcp.documents import registry
+    from finsight_mcp.sources import filings
+    from finsight_mcp.web.safe_fetch import Fetched
+    base, searches = "https://www.titancompany.in/", []
+
+    async def search(query, key, domains, limit):
+        searches.append(query)
+        assert domains == ["titancompany.in"]
+        return [{"title": "", "url": base + n} for n in ("Annual-Report-2023-24.pdf", "Titan-Annual-Report-2023-24.pdf",
+                                                         "subsidiaries/Annual-Report-2023-24.pdf")] + \
+            [{"title": "", "url": "https://elsewhere.example/Titan-Annual-Report-2023-24.pdf"}]
+
+    async def fetch(url, **_):
+        return Fetched(url, url.encode(), "application/pdf", None)
+
+    def extract(data):
+        name = "Titan Company Limited" if b"Titan-" in data else "Somebody Else"
+        text = f"{name} revenue grew because of jewellery demand in the year ended March 31, 2024. "
+        return {"unreadable": [], "pages": [{"n": n, "printed": None, "section": None, "text": text, "rows": [text]} for n in range(1, 51)]}
+    monkeypatch.setattr(filings, "web_search", search)
+    monkeypatch.setattr(registry, "safe_fetch", fetch)
+    monkeypatch.setattr(registry, "extract_pdf", extract)
+    service = filings.Filings(db, ToolSettings(), Cache(tmp_path))
+    out = await service.research("why did revenue grow", ["titan"], ["FY2024"], "consolidated", None)
+    assert out.passages and out.passages[0].url.startswith(base + "Titan-Annual-Report-2023-24.pdf")
+    again = await service.research("why did revenue grow", ["titan"], ["FY2024"], "consolidated", None)
+    assert again.downloads == 0 and len(searches) == 1

@@ -12,13 +12,13 @@ An agent that researches Indian listed companies and shows its evidence. It scre
 
 | Test on 20 questions about Infosys, TCS and Wipro | Result |
 | --- | --- |
-| Expected figures cited correctly | 50 of 50 |
+| Expected figures retrieved correctly, with their source | 50 of 50 |
 | Quoted passages found on the cited page | 6 of 6 |
-| Trick questions handled | 4 of 4 |
+| Trick questions handled (false premise, or no data) | 4 of 4 |
 | Main causes of a cash flow change named in the claims | 3 of 10 |
 | Model calls and time per question, on average | 4.0 calls, 31 seconds |
 
-7 of 9 targets are met. This is the second run, after faults found by the first one were fixed, so it is not an independent test. All numbers, misses and caveats are under [Evaluation](#evaluation).
+7 of 9 targets are met. This is the second run, after faults found by the first one were fixed, so it is not an independent test. The scores show whether the right data was found and cited, more than whether the reasoning is right. All numbers, misses and caveats are under [Evaluation](#evaluation).
 
 ## What makes it different
 
@@ -128,13 +128,26 @@ Models: gemini:gemini-3.5-flash-lite. Prompts: 2026-12-29.6, 2026-12-29.7. Commi
 Eight-question runs show a direction, not proof. Interpretation quality also needs a human sample of 30.
 <!-- results:end -->
 
+How it works: code compares each finished report with expected figures, pages and cash flow lines taken from the filings. No model gives scores. The Critic is part of the app, not of the evaluation, but "Claims supported" relies on its verdicts.
+
+What an audit of the scoring found:
+
+- **The scores do not judge reasoning.** When the text of a finished report was replaced by a wrong answer, most scores stayed the same.
+- **Figures** count when they are among the report's sources, with the right value, year and currency. Of the 50, 25 stand in the answer text, 22 are inputs of a calculation that the text cites, and 3 appear only elsewhere in the report, such as its tables.
+- **Claims supported** is close to circular, because claims that the checks reject are removed before counting.
+- **Citation accuracy** nearly always passes, because code copies each passage from the page it cites.
+- **Trap questions** with a false premise are checked by looking for words such as "rose". A wrong answer can pass. The four answers counted here were also read and do handle the trap.
+- The checks may be too strict: several of the 7 claims they rejected over both runs look true.
+
+Next steps would be scores for the answer text and for wrong causes, a count of wrongly rejected claims, questions on companies outside IT, and a separate judge model that is first compared with human scores. None of these exist yet.
+
 How to read this:
 
 - The questions cover Infosys, TCS and Wipro only. The scanner, cases, challenges and past plans are not part of it.
 - `before_fixes` is the first run and `baseline` the current version. Three faults seen in the first run were fixed in between, so the second run shows that those fixes work. It is not an independent test.
 - Eight of the twenty questions had also been tried once or twice while the app was being built.
 - The scores miss some faults, such as an operating margin that depends on the source used. See [docs/EVALUATION.md](docs/EVALUATION.md).
-- "Claims supported" is partly judged by the same model that wrote the claims. No person has reviewed the answers yet.
+- "Claims supported" is partly judged by the same model that wrote the claims. No person has scored the answers, and the expected figures, which a program read from the filings, still need a review by a person.
 - The runs without the Critic, without replanning and without documents have not been done, so it is not shown that these steps help.
 
 ## Known limits

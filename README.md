@@ -132,14 +132,25 @@ How it works: code compares each finished report with expected figures, pages an
 
 What an audit of the scoring found:
 
-- **The scores do not judge reasoning.** When the text of a finished report was replaced by a wrong answer, most scores stayed the same.
+- **The nine scores do not judge reasoning.** When the text of a finished report was replaced by a wrong answer, most of them stayed the same. A separate reasoning score was added for this, see below.
 - **Figures** count when they are among the report's sources, with the right value, year and currency. Of the 50, 25 stand in the answer text, 22 are inputs of a calculation that the text cites, and 3 appear only elsewhere in the report, such as its tables.
 - **Claims supported** is close to circular, because claims that the checks reject are removed before counting.
 - **Citation accuracy** nearly always passes, because code copies each passage from the page it cites.
 - **Trap questions** with a false premise are checked by looking for words such as "rose". A wrong answer can pass. The four answers counted here were also read and do handle the trap.
 - The checks may be too strict: several of the 7 claims they rejected over both runs look true.
 
-Next steps would be scores for the answer text and for wrong causes, a count of wrongly rejected claims, questions on companies outside IT, and a separate judge model that is first compared with human scores. None of these exist yet.
+### Reasoning score
+
+For the four questions that ask why operating cash flow changed, code checks whether the answer names the right causes, says which way they moved, blames nothing that moved the other way, and names the largest cause before small ones. The truth is each filing's own cash flow statement.
+
+| | First run | After the fixes |
+| --- | --- | --- |
+| Whole report | 69% | 94% |
+| Model's own words, without the sentences that code adds | 56% | 75% |
+
+Four questions are far too few for a general claim. The rules were written after these answers had been read, and the model is shown the cash flow lines sorted by size, which makes naming them easier. The score does not judge whether a conclusion follows from the evidence. Every miss is listed in [REASONING.md](evaluation/results/REASONING.md).
+
+Next steps would be a check of the winner in comparisons, a count of wrongly rejected claims, questions on companies outside IT, and a separate judge model that is first compared with human scores. None of these exist yet.
 
 How to read this:
 

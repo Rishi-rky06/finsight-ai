@@ -1,0 +1,448 @@
+{
+ "before_fixes": {
+  "q01": {
+   "report": {
+    "causes": [
+     4,
+     4
+    ],
+    "direction": [
+     4,
+     4
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "working capital",
+     "income taxes paid",
+     "trade payables",
+     "other liabilities and provisions",
+     "loans and other assets"
+    ],
+    "why": []
+   },
+   "own_words": {
+    "causes": [
+     2,
+     4
+    ],
+    "direction": [
+     2,
+     4
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "working capital",
+     "income taxes paid",
+     "trade payables"
+    ],
+    "why": [
+     "not named: other liabilities and provisions, loans and other assets",
+     "largest cause not named: other liabilities and provisions"
+    ]
+   }
+  },
+  "q08": {
+   "report": {
+    "causes": [
+     1,
+     2
+    ],
+    "direction": [
+     1,
+     2
+    ],
+    "no_wrong": [
+     0,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "profit for the year",
+     "working capital",
+     "income taxes paid",
+     "receivables and unbilled revenue",
+     "trade payables",
+     "loans and other assets"
+    ],
+    "why": [
+     "not named: other liabilities and provisions",
+     "moved the other way: loans and other assets",
+     "a small cause comes first: profit for the year"
+    ]
+   },
+   "own_words": {
+    "causes": [
+     1,
+     2
+    ],
+    "direction": [
+     1,
+     2
+    ],
+    "no_wrong": [
+     0,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "profit for the year",
+     "working capital",
+     "income taxes paid",
+     "receivables and unbilled revenue",
+     "trade payables",
+     "loans and other assets"
+    ],
+    "why": [
+     "not named: other liabilities and provisions",
+     "moved the other way: loans and other assets",
+     "a small cause comes first: profit for the year"
+    ]
+   }
+  },
+  "q09": {
+   "report": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "receivables and unbilled revenue",
+     "income taxes paid"
+    ],
+    "why": []
+   },
+   "own_words": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "receivables and unbilled revenue",
+     "income taxes paid"
+    ],
+    "why": []
+   }
+  },
+  "q10": {
+   "report": {
+    "causes": [
+     1,
+     2
+    ],
+    "direction": [
+     1,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "working capital",
+     "receivables and unbilled revenue",
+     "loans and other assets"
+    ],
+    "why": [
+     "not named: unbilled revenue",
+     "largest cause not named: unbilled revenue"
+    ]
+   },
+   "own_words": {
+    "causes": [
+     1,
+     2
+    ],
+    "direction": [
+     1,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "working capital",
+     "receivables and unbilled revenue",
+     "loans and other assets"
+    ],
+    "why": [
+     "not named: unbilled revenue",
+     "largest cause not named: unbilled revenue"
+    ]
+   }
+  }
+ },
+ "baseline": {
+  "q01": {
+   "report": {
+    "causes": [
+     4,
+     4
+    ],
+    "direction": [
+     4,
+     4
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "working capital",
+     "income taxes paid",
+     "trade payables",
+     "other liabilities and provisions",
+     "loans and other assets"
+    ],
+    "why": []
+   },
+   "own_words": {
+    "causes": [
+     2,
+     4
+    ],
+    "direction": [
+     2,
+     4
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "working capital",
+     "income taxes paid",
+     "trade payables"
+    ],
+    "why": [
+     "not named: other liabilities and provisions, loans and other assets",
+     "largest cause not named: other liabilities and provisions"
+    ]
+   }
+  },
+  "q08": {
+   "report": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "profit for the year",
+     "working capital",
+     "income taxes paid",
+     "other liabilities and provisions",
+     "tax expense added back",
+     "receivables and unbilled revenue"
+    ],
+    "why": [
+     "a small cause comes first: profit for the year"
+    ]
+   },
+   "own_words": {
+    "causes": [
+     1,
+     2
+    ],
+    "direction": [
+     1,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     0,
+     1
+    ],
+    "named": [
+     "profit for the year",
+     "working capital",
+     "income taxes paid"
+    ],
+    "why": [
+     "not named: other liabilities and provisions",
+     "a small cause comes first: profit for the year"
+    ]
+   }
+  },
+  "q09": {
+   "report": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "income taxes paid",
+     "working capital",
+     "receivables and unbilled revenue",
+     "loans and other assets",
+     "tax expense added back",
+     "trade payables"
+    ],
+    "why": []
+   },
+   "own_words": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "income taxes paid",
+     "working capital",
+     "receivables and unbilled revenue",
+     "loans and other assets",
+     "tax expense added back",
+     "trade payables"
+    ],
+    "why": []
+   }
+  },
+  "q10": {
+   "report": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "unbilled revenue",
+     "receivables and unbilled revenue",
+     "loans and other assets"
+    ],
+    "why": []
+   },
+   "own_words": {
+    "causes": [
+     2,
+     2
+    ],
+    "direction": [
+     2,
+     2
+    ],
+    "no_wrong": [
+     1,
+     1
+    ],
+    "largest": [
+     1,
+     1
+    ],
+    "named": [
+     "unbilled revenue",
+     "receivables and unbilled revenue",
+     "loans and other assets"
+    ],
+    "why": []
+   }
+  }
+ }
+}

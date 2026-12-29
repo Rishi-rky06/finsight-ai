@@ -35,6 +35,31 @@ Not caught by any metric: q15 shows the same rounded 0.96x for both companies, a
 
 The scoring was not changed after the results were seen. The run paused once, at q14, because Gemini answered HTTP 503 three times, and was continued with the same command. It made 100 model attempts, retries included.
 
+## Reasoning score
+
+`evaluation/reasoning.py` rescores saved answers without a model. The nine metrics in `score.py` are unchanged. Results: [REASONING.md](../evaluation/results/REASONING.md).
+
+```bash
+PYTHONPATH=backend uv run --project backend python -m evaluation.reasoning
+```
+
+| Check | Passes when |
+| --- | --- |
+| Causes | An expected cause is used as a reason, not only listed as moving the other way |
+| Direction | The text or its figure says that the cause moved the way the filing shows |
+| No wrong cause | Nothing is blamed that moved cash the other way, in the filing or in the answer's own figure |
+| Largest | The largest cause is named (or one within 10% of it), and no cause less than half its size comes first |
+
+The score is the mean of the four. An answer in which no cause is recognised fails all four and is marked "read this answer". The truth is in `evaluation/causes.yaml`: 38 pairs of figures from the four cash flow statements, each compared by a program with the page named. A person has not checked them.
+
+Limits:
+
+- It covers q01, q08, q09 and q10 only, so 8 of the 40 saved answers. q11 and q12 also ask why, but about margin and profit.
+- It finds causes with word patterns. An unusual wording can be missed, which lowers the score.
+- The rules were written after the answers had been read. The unit tests use made-up answers, right and wrong.
+- The prompt already lists the cash flow lines by size and the explanations tested by code. A good score shows that the model used them well, not that it found them alone.
+- q08 loses a point because it repeats the company's statement that higher profit was a main reason. Profit rose by 502 crore, cash flow by 10,484.
+
 ## Before you run it
 
 The expected figures were read from the filings by a program and have `needs_human_review: true`. Please compare them with the filings yourself first. This checks only that each figure is printed on the page named, and makes no model calls:

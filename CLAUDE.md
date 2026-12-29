@@ -26,4 +26,5 @@ cd frontend && npm run dev                                       # UI on http://
 cd backend && uv run python -m finsight.cli "question"           # command-line run
 PYTHONPATH=backend uv run --project backend python -m evaluation.backtest      # do warnings predict anything? (no LLM)
 PYTHONPATH=backend uv run --project backend python -m evaluation.run --all   # evaluation (live LLM calls)
+PYTHONPATH=backend uv run --project backend python -m evaluation.reasoning     # reasoning score of the saved answers (no LLM)
 ```

@@ -1,0 +1,62 @@
+# What moved operating cash flow, for the four questions that ask why it changed.
+# Copied from the cash flow statement in each filing: [the year asked about, the year before], signs as printed.
+# A line's effect is the first figure minus the second. Only the main lines are listed, so they do not add up.
+# The expected causes stay in the question files (expected_drivers).
+q01:
+  document: infosys-statements-fy2023
+  page: 6
+  unit: crore
+  operating_cash_flow: [22467, 23885]
+  lines:
+    cf_profit: [24108, 22146]
+    cf_tax_expense: [9214, 7964]
+    cf_depreciation: [4225, 3476]
+    change_receivables: [-7076, -7937]
+    change_other_assets: [-3108, -1914]
+    change_payables: [-279, 1489]
+    change_other_liabilities: [4119, 6938]
+    income_taxes_paid: [-8794, -7612]
+q08:
+  document: infosys-statements-fy2025
+  page: 6
+  unit: crore
+  operating_cash_flow: [35694, 25210]
+  lines:
+    cf_profit: [26750, 26248]
+    cf_tax_expense: [10858, 9740]
+    cf_depreciation: [4812, 4678]
+    change_receivables: [-1769, -2667]
+    change_other_assets: [-1024, -1172]
+    change_payables: [176, 91]
+    change_other_liabilities: [2322, -1334]
+    income_taxes_paid: [-5602, -9231]
+q09:
+  document: infosys-statements-fy2026
+  page: 6
+  unit: crore
+  operating_cash_flow: [33986, 35694]
+  lines:
+    cf_profit: [29474, 26750]
+    cf_tax_expense: [10521, 10858]
+    cf_depreciation: [4902, 4812]
+    change_receivables: [-5177, -1769]
+    change_other_assets: [-2645, -1024]
+    change_payables: [-26, 176]
+    change_other_liabilities: [5209, 2322]
+    income_taxes_paid: [-8648, -5602]
+q10:
+  document: wipro-ar-fy2023
+  page: 238
+  unit: million
+  operating_cash_flow: [130601, 110797]
+  lines:
+    cf_profit: [113665, 122434]
+    cf_tax_expense: [33992, 28974]
+    cf_depreciation: [33402, 30778]
+    change_receivables: [-985, -11833]
+    change_unbilled: [1558, -31396]
+    change_inventories: [162, -256]
+    change_other_assets: [1055, -6530]
+    change_payables_and_other: [-9824, 9695]
+    change_contract_liabilities: [-6522, 3832]
+    income_taxes_paid: [-30218, -25686]

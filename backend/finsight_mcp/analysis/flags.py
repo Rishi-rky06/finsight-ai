@@ -73,7 +73,7 @@ def find(v: Values) -> list[dict[str, Any]]:
 
     conversion, below = v.get("cash_conversion"), limit("weak_cash_conversion", "below")
     if conversion is not None and earned is not None and earned > 0 and conversion < below:
-        flag("weak_cash_conversion", 1 + (below - conversion), f"Operating cash flow was only {conversion} times net profit."
+        flag("weak_cash_conversion", 1 + (below - conversion), f"Operating cash flow was only {round(conversion, 2)} times net profit."
              if conversion >= 0 else "The company reported a profit, but its operations used up cash.")
 
     for rule, growth, days, what in (

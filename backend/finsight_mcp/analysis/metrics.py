@@ -149,7 +149,7 @@ def calculate(facts: Facts, period: str) -> list[Calculation]:
         _result("free_cash_flow", period, [f("operating_cash_flow"), f("capex")], _unit(facts),
                 "operating cash flow - capital expenditure", lambda o, c: o - abs(c), "1"),
         _result("cash_conversion", period, [f("operating_cash_flow"), f("net_profit")], "x",
-                "operating cash flow / net profit", lambda o, p: o / p, "0.01"),
+                "operating cash flow / net profit", lambda o, p: o / p, "0.001"),
         _result("receivable_days", period, [f("trade_receivables"), f("revenue")], "days",
                 "trade receivables at year end / revenue x 365", lambda t, r: t / r * 365, "1"),
         _result("inventory_days", period, [f("inventories"), f("revenue")], "days",

@@ -25,7 +25,7 @@ def test_a_healthy_company_gets_no_warning():
     ({"operating_cash_flow_growth": -30}, "profit_up_cash_down", "fell 30%"),
     ({"operating_cash_flow_growth": -130}, "profit_up_cash_down", "ended below zero"),
     ({"operating_cash_flow_growth": -30, "net_profit_growth": 1}, "revenue_up_cash_down", "Revenue grew 10%"),
-    ({"cash_conversion": 0.2}, "weak_cash_conversion", "0.2 times"),
+    ({"cash_conversion": 0.2}, "weak_cash_conversion", "0.20 times"),
     ({"cash_conversion": -0.2}, "weak_cash_conversion", "used up cash"),
     ({"trade_receivables_growth": 40}, "receivables_outgrow_revenue", "40%"),
     ({"inventories_growth": 60}, "inventory_outgrows_revenue", "60%"),

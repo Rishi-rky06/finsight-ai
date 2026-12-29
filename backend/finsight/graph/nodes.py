@@ -196,10 +196,11 @@ class Nodes:
                               if (a["rule"], a["company_id"], a["period"]) not in seen and a["period"] in plan["periods"])
         await run_all(todo)
         missing = _missing_figures(plan, await store.load(self.deps.db, state["session_id"]))
-        if missing and "extract_financial_tables" in allowed and not state["options"].get("no_documents") \
+        if missing and "missing" not in hashes and "extract_financial_tables" in allowed and not state["options"].get("no_documents") \
                 and not any(s.tool == "extract_financial_tables" for s in todo) and budget.tool_calls < budget.max_tool_calls:
             # Data providers lack some years. The filing has them, and reading it needs no model call.
             budget.tool_calls += 1
+            hashes.append("missing")
             await run_all([_step("missing", "extract_financial_tables", f"Read figures the data provider lacks: {_years(missing)}",
                                  company_ids=sorted({c for c, _ in missing}), periods=plan["periods"], basis=_basis(plan))])
         return {"call_hashes": hashes, "observations": list(dict.fromkeys(notes)), "anomalies": anomalies}
@@ -247,7 +248,8 @@ class Nodes:
                          "critical": True})
         missing = _missing_figures(plan, evidence)
         if missing:  # the filings were tried too, so the report says what is missing
-            gaps.append({"key": MISSING_GAP, "question": f"No {'rupee ' if len(plan['company_ids']) > 1 else ''}figures were found for {_years(missing)}.", "why_it_matters": "",
+            dollars = any(r["kind"] == "fact" and r["currency"] == "USD" for r in evidence.values())
+            gaps.append({"key": MISSING_GAP, "question": f"No {'rupee ' if dollars or len(plan['company_ids']) > 1 else ''}figures were found for {_years(missing)}.", "why_it_matters": "",
                          "suggested_source": "filing", "critical": False, "unresolved": True})
         findings = [{"id": f"c{i}", **f.model_dump()} for i, f in enumerate(out.findings[:6], start=1)]
         await self.log(state, "analyst", f"Findings: {len(findings)}. Open questions: {sum(g['critical'] for g in gaps)}",
@@ -309,7 +311,7 @@ class Nodes:
         blocks = []
         for f in findings:
             refs = list(dict.fromkeys([*checks.refs_in(f["text"]), *f["evidence_ids"]]))
-            figures = [f"{r['ref']}: {r['metric']} {r['period']} {store.show_number(r['value'])} {r['unit']} {r['currency']}"
+            figures = [f"{r['ref']}: {r['metric']} {r['period']} {store.show_number(r['value'], r['unit'])} {r['unit']} {r['currency']}"
                        for r in (evidence[i] for i in refs) if r["kind"] != "passage"]
             passages = store.passage_lines(evidence, [i for i in refs if i[0] == "P"])[:2]
             blocks.append("\n".join([f"CLAIM {f['id']}: {f['text']}", *figures, *passages]))
@@ -445,10 +447,10 @@ def _company_lines(state: ResearchState) -> str:
 def _missing_figures(plan: dict[str, Any], evidence: store.Evidence) -> list[tuple[str, str]]:
     """Company years that were asked for, have been reported by now, and still have no revenue figure (net profit for a lender).
 
-    Companies are compared in rupees, so with several of them a dollar figure does not count."""
+    These companies report in rupees, so a dollar figure from the SEC does not count."""
     have = {(r["company_id"], r["period"]) for r in evidence.values() if r["kind"] == "fact"
             and r["metric"] == ("net_profit" if is_lender(r["company_id"]) else "revenue")
-            and (len(plan["company_ids"]) < 2 or r["currency"] == "INR")}
+            and r["currency"] == "INR"}
     return [(c, p) for c in plan["company_ids"] for p in plan["periods"] if (c, p) not in have and p <= latest_period()]
 
 

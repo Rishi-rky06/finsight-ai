@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from finsight.schemas import AnalystOutput, ChallengeDraft, CriticOutput, ReportDraft, ResearchPlan
 
 PROMPTS = Path(__file__).parent / "prompts"
-PROMPT_VERSION = "2026-12-29.6"
+PROMPT_VERSION = "2026-12-29.7"
 
 
 @dataclass(frozen=True)

@@ -11,6 +11,7 @@ Rules
 - kind: "fact" for a stated figure, "calculation" for a computed one, "interpretation" for a reason or meaning supported by evidence, "hypothesis" for a plausible reason without direct support.
 - evidence_ids lists every ID a finding relies on, passages included. Use only IDs you were given.
 - Explanations already tested by code are settled: never name one that is ruled out as a cause. "Fits the figures" means it is big enough, not that it is the reason; look for the reason in the passages.
+- When companies are compared, the finding that says which one is higher must hold the ID of the figure of each company. If the question asks which one, say it in the first finding.
 - Never mix currencies, or consolidated with standalone, in one finding.
 - At most 6 findings, each one or two sentences. If the question's premise is wrong, say so.
 - Add a gap only for something the question needs and the evidence lacks. critical is true only if the question cannot be answered without it. Reuse no key from the tried list. If everything is explained, return no gaps.

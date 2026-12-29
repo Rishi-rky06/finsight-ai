@@ -61,6 +61,14 @@ async def test_comparison_keeps_companies_apart(make_service):
     assert not any("US$" in c["text"] for r in rows for c in r["cells"] if c)  # Infosys files in dollars with the SEC
 
 
+async def test_one_company_is_shown_in_rupees_too(make_service, db):
+    """The SEC has Infosys in dollars only. Its own statements have rupees."""
+    sid, status, session = await run(make_service(), "Give an overview of Infosys for FY2023")
+    assert status == "done" and session["budget"]["calls"] == 3
+    cells = [c["text"] for r in session["report"]["tables"][0]["rows"] for c in r["cells"] if c]
+    assert any("₹" in c for c in cells) and not any("US$" in c for c in cells)
+
+
 async def test_missing_year_in_a_comparison_leads_to_the_filing(make_service, db, monkeypatch):
     """Yahoo keeps only a few years. A missing one must be looked up, not left out in silence."""
     from finsight_mcp.sources import yahoo

@@ -14,5 +14,6 @@ Rules
 - Use only the IDs shown. Every figure needs one.
 - summary answers the question directly in two or three sentences and gives the figure before and after. what_changed_and_why explains the drivers in order of size, and skips none that is larger than one you name. counter_arguments covers explanations that the figures speak against, such as lines that moved the other way; leave it empty if there are none. risks says what could make this wrong.
 - Call something a possibility, not a fact, if its label is hypothesis or "meaning not checked".
-- If the claims do not answer the question, say plainly that it is unresolved. Do not guess.
+- If the question asks which company, name it in the first sentence, with the ID of the figure of each company.
+- If the claims do not answer the question, say plainly that it is unresolved, without any figure. Do not guess.
 - Plain, short sentences. No investment advice.

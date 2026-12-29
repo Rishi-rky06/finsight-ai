@@ -46,6 +46,9 @@ VARIANTS: dict[str, tuple[dict[str, Any], list[str] | None]] = {
     "baseline": ({}, None), "baseline_repeat": ({}, SUBSET), **{k: (v, SUBSET) for k, v in ABLATIONS.items()}}
 
 
+EARLIER = ["before_fixes"]  # finished runs of an older version, kept to show what changed
+
+
 def load_items(ids: list[str] | None = None) -> list[dict[str, Any]]:
     items = [yaml.safe_load(p.read_text("utf-8")) for p in sorted((HERE / "dataset").glob("*.yaml"))]
     return [i for i in items if ids is None or i["id"] in ids]
@@ -93,7 +96,7 @@ async def run_variant(service: ResearchService, variant: str, items: list[dict[s
             continue
         result = await run_item(service, item, options)
         if result is None:
-            print(f"{variant} {item['id']}: stopped, no quota left. Run the same command tomorrow to continue.")
+            print(f"{variant} {item['id']}: stopped, the model did not answer or the daily quota is used up. Run the same command later to continue.")
             return False
         meta = {"variant": variant, "options": options, "prompt_version": PROMPT_VERSION, "git_commit": git_commit(),
                 "date": now().date().isoformat()}
@@ -104,7 +107,7 @@ async def run_variant(service: ResearchService, variant: str, items: list[dict[s
 
 def table(results: Path) -> str:
     """The results as markdown, with counts and every target marked met or missed."""
-    runs = {v: [json.loads(p.read_text("utf-8")) for p in sorted((results / v).glob("*.json"))] for v in VARIANTS}
+    runs = {v: [json.loads(p.read_text("utf-8")) for p in sorted((results / v).glob("*.json"))] for v in [*EARLIER, *VARIANTS]}
     runs = {v: r for v, r in runs.items() if r}
     if not runs:
         return "No evaluation has been run yet."

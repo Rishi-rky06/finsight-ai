@@ -5,6 +5,7 @@ from decimal import Decimal
 from typing import Any
 
 from finsight.evidence.critic import (
+    NOTHING_FOUND,
     check_basis,
     check_currency,
     check_direction,
@@ -64,7 +65,7 @@ def name_of(metric: str) -> str:
 
 def show(r: Record) -> str:
     """`₹22,467 crore`, `-5.9%`, `US$2,853 million`, `0.93x`."""
-    number, unit = show_number(r["value"]), r["unit"]
+    number, unit = show_number(r["value"], r["unit"]), r["unit"]
     if unit == "%":
         return f"{r['value']}%"
     if unit == "x":
@@ -112,12 +113,25 @@ def insert_figures(text: str, evidence: Evidence, cites: Citations) -> str:
     return " ".join(out)
 
 
+def drop_unrelated(sentence: str, evidence: Evidence) -> str:
+    """"How much X earned is unresolved [[F3]]" must not show X's revenue: that figure is not about what was not found."""
+    if not re.search(NOTHING_FOUND, sentence, re.I):
+        return sentence
+    said = set(re.findall(r"[a-z]{4,}", TOKEN.sub("", sentence).lower()))
+
+    def keep(m: re.Match[str]) -> str:
+        r = evidence.get(m.group(1))
+        about = r is None or r["kind"] == "passage" or said & set(re.findall(r"[a-z]{4,}", name_of(r["metric"]).lower()))
+        return m.group() if about else ""
+    return re.sub(r"\s+([.,;])", r"\1", re.sub(r"[ ,]*,(?=\s*(?:[.,;]|$))", "", " ".join(TOKEN.sub(keep, sentence).split())))
+
+
 def clean(text: str, evidence: Evidence, removed: list[dict[str, str]],
           claims: list[dict[str, Any]] | None = None) -> str:
     """Drop any sentence that types a figure, cites nothing real, mixes units, gets a direction wrong or, when the
     accepted `claims` are given, says something without evidence."""
     kept = []
-    for s in sentences(text):
+    for s in (drop_unrelated(s, evidence) for s in sentences(text)):
         unknown = [r for r in refs_in(s) if r not in evidence]
         records = [evidence[r] for r in refs_in(s) if r in evidence]
         reason = (f"unknown evidence {', '.join(unknown)}" if unknown else

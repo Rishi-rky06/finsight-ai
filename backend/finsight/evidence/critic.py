@@ -39,6 +39,7 @@ _NUMBER_WORDS = (r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|tw
 # Saying that something is missing, or that the question is wrong, needs no source of its own.
 ABSENCE = (r"\b(unresolved|premise|no (mention|evidence|figures?|information|data)|not (mention|answer|contain|found|available|"
            r"provide|disclose|state)\w*|absent|missing)\b")
+NOTHING_FOUND = r"\b(unresolved|no (mention|evidence|figures?|information|data)|not (mention|contain|provide|disclose|state)\w*)\b"
 REASON = CAUSE[:-3] + r"|help\w* by|boosted|thanks to|amid|on the back of|supported by|demand|efficienc\w*)\b"
 
 
@@ -284,7 +285,9 @@ def label(finding: dict[str, Any], evidence: Evidence, verdict: str | None) -> s
     records = [evidence[r] for r in refs if r in evidence]
     if finding["kind"] == "hypothesis":
         return "Hypothesis"
-    if re.search(ABSENCE, finding["text"], re.I) and "premise" not in finding["text"].lower():
+    absent, premise = re.search(ABSENCE, finding["text"], re.I), "premise" in finding["text"].lower()
+    # "The premise is wrong, revenue rose to [[F2]]" is a finding. "The premise is wrong, there is no mention of it" is not.
+    if absent and (not premise or (re.search(NOTHING_FOUND, finding["text"], re.I) and not refs_in(finding["text"]))):
         return "Not found in the evidence read"
     quoted = any(r["kind"] == "passage" for r in records)
     if quoted and verdict in ("partly", "insufficient", "contradicts"):

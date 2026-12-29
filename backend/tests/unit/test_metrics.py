@@ -29,7 +29,7 @@ def test_known_answers():
               other_income=(5, 10), lease_liabilities=(40, 100), change_payables=(30, -10))
     got = m.calculate(f, "FY2023")
     expected = {"revenue_growth": "20.0", "net_profit_growth": "50.0", "operating_cash_flow_growth": "-18.2",
-                "operating_margin": "17.5", "net_margin": "12.5", "free_cash_flow": "60", "cash_conversion": "0.60",
+                "operating_margin": "17.5", "net_margin": "12.5", "free_cash_flow": "60", "cash_conversion": "0.600",
                 "receivable_days": "73", "current_ratio": "2.50", "interest_coverage": "11.0", "return_on_equity": "30.0",
                 "return_on_capital_employed": "28.9", "debt_to_equity": "0.20", "change_payables_effect": "-40"}
     assert {k: value(got, k) for k in expected} == expected

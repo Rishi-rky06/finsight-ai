@@ -128,7 +128,7 @@ def table(evidence: Evidence, question: str, periods: list[str], max_chars: int 
     for (company, basis, currency, source), metrics in blocks.items():
         lines = [f"{company}, {basis}, {currency}, source {source}:"]
         for metric in sorted(metrics, key=relevance):
-            cells = [f"{r['period']} {show_number(r['value'])} {r['unit']} [[{r['ref']}]]"
+            cells = [f"{r['period']} {show_number(r['value'], r['unit'])} {r['unit']} [[{r['ref']}]]"
                      for r in sorted(metrics[metric], key=lambda r: r["period"])]
             line = f"- {metric}: " + "; ".join(cells)
             if sum(map(len, lines)) + len(line) > share:
@@ -138,11 +138,12 @@ def table(evidence: Evidence, question: str, periods: list[str], max_chars: int 
     return "\n".join(out)
 
 
-def show_number(value: str) -> str:
+def show_number(value: str, unit: str = "") -> str:
+    """Ratios keep a third decimal: two companies at 0.962x and 0.960x are not equal."""
     number = Decimal(value)
     if number == number.to_integral_value():
         return f"{int(number):,}"
-    return f"{number:,.2f}".rstrip("0").rstrip(".")
+    return f"{number:,.{3 if unit == 'x' else 2}f}".rstrip("0").rstrip(".")
 
 
 def passage_lines(evidence: Evidence, refs: list[str] | None = None) -> list[str]:
